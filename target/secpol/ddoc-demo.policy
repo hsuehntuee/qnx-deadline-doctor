@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Deadline Doctor demo workload - extra rules for running run_demo.sh on a SECURE-mode image.
+#
+# Only for the demo: sensor_srv, av_fusion, av_actuator, bulk_client, av_sensor and hog are started
+# from the root ssh shell (type user_root_t on an mkqnximage system), and the monitored tasks talk
+# to them. A real system would give its own servers their own types instead.
+# Use together with ddoc.policy; tested with both on 2026-11-24.
+
+# the root shell starts ddocd and the monitored task under their types, and talks to /dev/ddoc
+allow user_root_t self:ability {
+    settypeid:ddocd_t,ddoc_task_t
+    channel_connect:ddocd_t,user_root_t
+    public_channel
+    pathspace
+    priority
+};
+# the demo servers register their names with name_attach()
+allow_attach user_root_t {
+    /dev/name/local/ddoc_sensor
+    /dev/name/local/av_fusion
+    /dev/name/local/av_actuator
+};
+# monitored tasks send to the demo servers (ctrl_loop -> sensor_srv, av_control -> av_actuator)
+allow ddoc_task_t self:ability {
+    channel_connect:user_root_t
+};

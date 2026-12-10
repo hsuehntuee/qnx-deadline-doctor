@@ -1,0 +1,110 @@
++ ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o Port=2222 -o BatchMode=yes -o ConnectTimeout=10 root@127.0.0.1 S=hol; rm -rf /tmp/ddoc/$S; cd ddoc && ./run_demo.sh -s -t 10 -d /tmp/ddoc/$S $S
+run_demo: starting ddocd (snapshots in /tmp/ddoc/hol, log /tmp/ddoc/hol/ddocd.log)
+run_demo: scenario 'hol' for 10 s
+sensor_srv: serving /dev/name/local/ddoc_sensor (chid 1) at prio 10, 150 us/request, priority inheritance enabled
+bulk_client: prio 10, 2000 us requests every 5000 us
+ctrl_loop: prio 60, period 1000 us, budget 800 us, compute 100 us, sensor ddoc_sensor, deadline id 1 (ddocd connected)
+ctrl_loop: done: cycles=9990 misses=2916 (29.19%) max=7471us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":2617370},"snapshots":5,"snapshot_dir":"/tmp/ddoc/hol","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":90,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":217443045760,"last_error":"","deadlines":[{"id":1,"name":"ctrl_loop","pid":2547739,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":2916,"max_us":7471,"last_us":334,"miss_notifications":95,"hist_log2_us":[0,0,0,0,0,0,0,0,6215,1381,1249,1139,6,0,0,0,0,0,0,0,0,0,0,0],"windows":[[8,2834,248,74],[9,3263,252,79],[10,2707,250,73],[11,3174,250,77],[12,2598,250,66],[13,4392,250,76],[14,2786,250,75],[15,2367,250,67],[16,2680,250,76],[17,2503,249,67],[18,2638,250,72],[19,2775,251,75],[20,2741,250,79],[21,2367,249,66],[22,2713,251,74],[23,2624,249,70],[24,2708,251,74],[25,2504,250,79],[26,2510,248,65],[27,2773,252,76],[28,2978,250,74],[29,2429,250,72],[30,3327,250,75],[31,2788,250,69],[32,2447,250,65],[33,2725,248,70],[34,2620,252,73],[35,2657,249,69],[36,2753,251,76],[37,2626,248,66],[38,7471,252,76],[39,2445,250,72]]}]}
+
+=== snapshots in /tmp/ddoc/hol (5 new) ===
+-rw-r--r--  1 root root     369 2026-11-24 17:29 /tmp/ddoc/hol/snap-1.json
+-rw-r--r--  1 root root 1392269 2026-11-24 17:29 /tmp/ddoc/hol/snap-1.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/hol/snap-2.json
+-rw-r--r--  1 root root 2980877 2026-11-24 17:30 /tmp/ddoc/hol/snap-2.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/hol/snap-3.json
+-rw-r--r--  1 root root 2957213 2026-11-24 17:30 /tmp/ddoc/hol/snap-3.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/hol/snap-4.json
+-rw-r--r--  1 root root 3004429 2026-11-24 17:30 /tmp/ddoc/hol/snap-4.kev
+-rw-r--r--  1 root root     370 2026-11-24 17:30 /tmp/ddoc/hol/snap-5.json
+-rw-r--r--  1 root root 2994013 2026-11-24 17:30 /tmp/ddoc/hol/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/hol
+RESULT scenario=hol misses=2916 new_snapshots=5 ring=recording
+sensor_srv[exit]: requests=11160 served_below_client_prio=0 (inheritance on) work=3838500us max_client_prio=60
+bulk_client: exit after 1170 requests
+run_demo: stopping ddocd
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc pull --target root@127.0.0.1:2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=~/.ssh/id_ed25519 --remote-dir /tmp/ddoc/hol --dest /tmp/final/bringup-logs/20261125-012851/snaps/hol
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-4.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-5.kev
+5 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/hol
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc analyze /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-1.kev --html /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-1.html --perfetto /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-1.perfetto.json
+wrote /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-1.html
+wrote /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-1.perfetto.json (open at https://ui.perfetto.dev)
+Deadline Doctor - QNX deadline-miss analysis
+============================================
+Trace    : /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-1.kev
+Span     : 487.328 ms, 2 CPU(s), 33801 events, 143 threads, 1610 IPC transactions
+Snapshot : seq 1  trigger=miss deadline=1 elapsed=2360 us  time=2026-11-24T17:29:59.503Z
+
+Deadlines
+  ID  NAME       THREAD                BUDGET  JOBS  MISSES  MEAN    P99      MAX
+  1   ctrl_loop  ctrl_loop[2547739:1]  800 us  26    10      882 us  2524 us  2524 us
+
+VERDICT: ctrl_loop missed its deadline: 1688 us elapsed vs 800 us budget. Top cause: HEAD_OF_LINE_BLOCKING (1360 us, 81% of the job).
+
+MISS (snapshot trigger): ctrl_loop on ctrl_loop[2547739:1] prio 60
+------------------------------------------------------------------
+  job window : +188.015 ms .. +189.703 ms
+  elapsed    : 1688 us vs budget 800 us  -> 888 us over
+
+  Findings (ranked by blamed time)
+   1. HEAD_OF_LINE_BLOCKING    1360 us   80.6% of job   confidence: high
+      ctrl_loop (prio 60) was SEND-blocked for 1360 us because ddocd/ddoc-resmgr, devb-
+      eide/fsys_resmgr, pipe, procnto-smp-instr/proc_pool_thread, sensor_srv was busy serving
+      bulk_client (prio 10)'s request (head-of-line blocking).
+      * 1360 us of this job's window went to finishing the previous job, which was itself
+        late because of HEAD_OF_LINE_BLOCKING (bulk_client)
+      fix: The server is single-threaded and one long request delays everyone. Give the real-
+      time client its own channel/server thread, add a thread pool (thread_pool_create /
+      multiple MsgReceive threads), or split long requests into bounded chunks.
+
+  Blame tree (where the job's time went)
+    job ctrl_loop[2547739:1] p60 .......................................   1688 us 100.0%
+    +- backlog: previous job late (HEAD_OF_LINE_BLOCKING bulk_client) ..   1360 us  80.6%
+    +- self_execution ctrl_loop p60 ....................................    173 us  10.2%
+    +- blocked_on_server sensor_srv[2535448:1] .........................    154 us   9.1%
+    |  `- server_execution sensor_srv p60 ..............................    154 us   9.1%
+    `- preempted_by ddocd/ddoc-recorder[2457622:2] p40 .................      1 us   0.0%
+
+  Timeline +187.914 ms .. +189.804 ms   (1 column = 26.3 us)
+                                                   B                              D                                 X    
+  ctrl_loop[2547739:1] p60                     |SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRR#######RRRRR####RRRR|
+  bulk_client[2547737:1] p10                   |RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR--------------------------|
+  sensor_srv[2535448:1] p60                    |####################################################......######....####|
+  ddocd/ddoc-recorder[2457622:2] p40           |CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC-zzzzzzzz|
+  devb-eide/fsys_resmgr[65544:14] p10          |................................................................####....|
+  ddocd/ddoc-resmgr[2457622:1] p60             |........................................................------##RRRR....|
+  procnto-smp-instr/proc_pool_thread[1:18] p60 |...............................................................#........|
+  procnto-smp-instr/ipi_cpu_1[1:4] p255        |iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii-iiiiiiiiii|
+  B job begin  D deadline (begin+budget)  X miss reported
+  # running  - ready (preempted)  S send-blocked  R reply-blocked  . receive/other wait  z sleep  M mutex/sem  ' ' no data
+
+Other misses (9):
+   +189.375 ms  ctrl_loop        2352 us / 800 us  top: HEAD_OF_LINE_BLOCKING 2039 us
+   +189.965 ms  ctrl_loop         950 us / 800 us  top: HEAD_OF_LINE_BLOCKING 687 us
+   +193.861 ms  ctrl_loop         837 us / 800 us  top: SLOW_SERVER 572 us
+   +198.395 ms  ctrl_loop        2372 us / 800 us  top: HEAD_OF_LINE_BLOCKING 2057 us
+   +198.810 ms  ctrl_loop        1794 us / 800 us  top: HEAD_OF_LINE_BLOCKING 1379 us
+   +199.169 ms  ctrl_loop        1154 us / 800 us  top: HEAD_OF_LINE_BLOCKING 795 us
+   +207.547 ms  ctrl_loop        2524 us / 800 us  top: HEAD_OF_LINE_BLOCKING 2137 us
+   +207.828 ms  ctrl_loop        1813 us / 800 us  top: HEAD_OF_LINE_BLOCKING 1532 us
+   +208.086 ms  ctrl_loop        1070 us / 800 us  top: HEAD_OF_LINE_BLOCKING 813 us
+
+Warnings:
+  - 2 line(s) not understood (kept out of the analysis)
+  first unparsed lines:
+    34757: " (0x00000a30 0x00000000 0x00000000)
+    96032: " (0x0000000a 0x000cf896 0x0000003c)
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc check /tmp/final/bringup-logs/20261125-012851/snaps/hol --expect HEAD_OF_LINE_BLOCKING
+snap-1.kev              10 misses  HEAD_OF_LINE_BLOCKING 9, SLOW_SERVER 1
+snap-2.kev              51 misses  HEAD_OF_LINE_BLOCKING 49, RELEASE_LATENCY 2
+snap-3.kev              51 misses  HEAD_OF_LINE_BLOCKING 49, UNCLASSIFIED 2
+snap-4.kev              51 misses  HEAD_OF_LINE_BLOCKING 48, RELEASE_LATENCY 2, SLOW_SERVER 1
+snap-5.kev              51 misses  HEAD_OF_LINE_BLOCKING 51
+expect HEAD_OF_LINE_BLOCKING: PASS (HEAD_OF_LINE_BLOCKING in 206/214 misses; 5 snapshot(s))

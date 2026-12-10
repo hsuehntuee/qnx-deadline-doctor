@@ -1,0 +1,104 @@
++ ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o Port=2222 -o BatchMode=yes -o ConnectTimeout=10 root@127.0.0.1 S=preempt; rm -rf /tmp/ddoc/$S; cd ddoc && ./run_demo.sh -s -t 10 -d /tmp/ddoc/$S $S
+run_demo: starting ddocd (snapshots in /tmp/ddoc/preempt, log /tmp/ddoc/preempt/ddocd.log)
+run_demo: scenario 'preempt' for 10 s
+sensor_srv: serving /dev/name/local/ddoc_sensor (chid 1) at prio 10, 150 us/request, priority inheritance enabled
+hog: prio 70, 3 ms burst every 50 ms on CPU 0
+ctrl_loop: prio 60, period 1000 us, budget 800 us, compute 100 us, sensor ddoc_sensor, deadline id 1 (ddocd connected)
+ctrl_loop: done: cycles=9990 misses=878 (8.79%) max=12253us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":3383320},"snapshots":5,"snapshot_dir":"/tmp/ddoc/preempt","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":89,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":286190275904,"last_error":"","deadlines":[{"id":1,"name":"ctrl_loop","pid":3330075,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":878,"max_us":12253,"last_us":347,"miss_notifications":94,"hist_log2_us":[0,0,0,0,0,0,0,0,8646,493,383,442,10,16,0,0,0,0,0,0,0,0,0,0],"windows":[[9,3426,250,21],[10,3445,251,21],[11,3552,249,20],[12,3470,250,21],[13,5141,250,30],[14,3439,250,20],[15,3410,250,20],[16,3675,250,20],[17,3517,250,20],[18,3793,250,21],[19,3515,250,22],[20,3503,250,20],[21,3391,250,23],[22,3494,251,20],[23,3656,249,20],[24,3413,251,33],[25,3466,249,22],[26,3427,250,20],[27,3443,250,21],[28,3545,250,20],[29,3409,250,22],[30,3520,250,21],[31,3460,250,20],[32,3778,250,21],[33,3464,250,22],[34,3544,250,21],[35,3423,250,20],[36,3409,250,20],[37,3580,250,21],[38,3473,250,20],[39,3563,250,25],[40,347,1,0]]}]}
+
+=== snapshots in /tmp/ddoc/preempt (5 new) ===
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/preempt/snap-1.json
+-rw-r--r--  1 root root 1452965 2026-11-24 17:30 /tmp/ddoc/preempt/snap-1.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/preempt/snap-2.json
+-rw-r--r--  1 root root 2724869 2026-11-24 17:30 /tmp/ddoc/preempt/snap-2.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/preempt/snap-3.json
+-rw-r--r--  1 root root 2807333 2026-11-24 17:30 /tmp/ddoc/preempt/snap-3.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/preempt/snap-4.json
+-rw-r--r--  1 root root 2858933 2026-11-24 17:30 /tmp/ddoc/preempt/snap-4.kev
+-rw-r--r--  1 root root     370 2026-11-24 17:30 /tmp/ddoc/preempt/snap-5.json
+-rw-r--r--  1 root root 2858037 2026-11-24 17:30 /tmp/ddoc/preempt/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/preempt
+RESULT scenario=preempt misses=878 new_snapshots=5 ring=recording
+hog: exit after 211 bursts
+sensor_srv[exit]: requests=9990 served_below_client_prio=0 (inheritance on) work=1498500us max_client_prio=60
+run_demo: stopping ddocd
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc pull --target root@127.0.0.1:2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=~/.ssh/id_ed25519 --remote-dir /tmp/ddoc/preempt --dest /tmp/final/bringup-logs/20261125-012851/snaps/preempt
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-4.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-5.kev
+5 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/preempt
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc analyze /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-1.kev --html /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-1.html --perfetto /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-1.perfetto.json
+wrote /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-1.html
+wrote /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-1.perfetto.json (open at https://ui.perfetto.dev)
+Deadline Doctor - QNX deadline-miss analysis
+============================================
+Trace    : /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-1.kev
+Span     : 512.333 ms, 2 CPU(s), 35643 events, 143 threads, 1630 IPC transactions
+Snapshot : seq 1  trigger=miss deadline=1 elapsed=3458 us  time=2026-11-24T17:30:22.591Z
+
+Deadlines
+  ID  NAME       THREAD                BUDGET  JOBS  MISSES  MEAN    P99      MAX
+  1   ctrl_loop  ctrl_loop[3330075:1]  800 us  56    5       558 us  2801 us  3457 us
+
+VERDICT: ctrl_loop missed its deadline: 2801 us elapsed vs 800 us budget. Top cause: PREEMPTION (2458 us, 88% of the job).
+
+MISS (snapshot trigger): ctrl_loop on ctrl_loop[3330075:1] prio 60
+------------------------------------------------------------------
+  job window : +211.600 ms .. +214.401 ms
+  elapsed    : 2801 us vs budget 800 us  -> 2001 us over
+
+  Findings (ranked by blamed time)
+   1. PREEMPTION               2458 us   87.8% of job   confidence: high
+      ctrl_loop (prio 60) was runnable but did not get the CPU for 2458 us: hog (prio 70) ran
+      instead (also sensor_srv 1 us).
+      * 2457 us of this job's window went to finishing the previous job, which was itself
+        late because of PREEMPTION (hog)
+      fix: Check whether the preempting thread really needs a priority above the real-time
+      task; lower it, bound its bursts, move it to another CPU with a runmask (ThreadCtl
+      _NTO_TCTL_RUNMASK), or cap it with an adaptive partitioning (APS) budget.
+
+  Blame tree (where the job's time went)
+    job ctrl_loop[3330075:1] p60 ....................   2801 us 100.0%
+    +- backlog: previous job late (PREEMPTION hog) ..   2457 us  87.7%
+    +- self_execution ctrl_loop p60 .................    189 us   6.8%
+    +- blocked_on_server sensor_srv[3317783:1] ......    153 us   5.5%
+    |  `- server_execution sensor_srv p60 ...........    153 us   5.5%
+    `- preempted_by sensor_srv[3317783:1] p60 .......      1 us   0.0%
+
+  Timeline +211.432 ms .. +214.569 ms   (1 column = 43.6 us)
+                                                   B                  D                                             X    
+  ctrl_loop[3330075:1] p60                     |------------------------------------------------------RRRR####RRRR##RRRR|
+  hog[3330073:1] p70                           |######################################################zzzzzzzzzzzzzzzzzz|
+  sensor_srv[3317783:1] p60                    |.....................................................#####....####..####|
+  devb-eide/fsys_resmgr[65544:15] p10          |...................................................................##...|
+  ddocd/ddoc-resmgr[3239958:1] p60             |............................................................-----#-RR...|
+  procnto-smp-instr/proc_pool_thread[1:17] p21 |........................................................................|
+  ddocd/ddoc-recorder[3239958:2] p40           |CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCzzzzzz|
+  procnto-smp-instr/ipi_cpu_1[1:4] p255        |iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii-iiiiiii|
+  B job begin  D deadline (begin+budget)  X miss reported
+  # running  - ready (preempted)  S send-blocked  R reply-blocked  . receive/other wait  z sleep  M mutex/sem  ' ' no data
+
+Other misses (4):
+   +214.057 ms  ctrl_loop        3457 us / 800 us  top: PREEMPTION 3036 us
+   +214.673 ms  ctrl_loop        2073 us / 800 us  top: PREEMPTION 1802 us
+   +214.930 ms  ctrl_loop        1330 us / 800 us  top: PREEMPTION 1074 us
+   +226.404 ms  ctrl_loop         796 us / 800 us  top: SLOW_SERVER 505 us
+
+Warnings:
+  - 2 line(s) not understood (kept out of the analysis)
+  first unparsed lines:
+    35418: " (0x00000a30 0x00000000 0x00000000)
+    95782: " (0x0000000a 0x000cf896 0x0000003c)
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc check /tmp/final/bringup-logs/20261125-012851/snaps/preempt --expect PREEMPTION
+snap-1.kev               5 misses  PREEMPTION 4, SLOW_SERVER 1
+snap-2.kev              51 misses  PREEMPTION 45, SELF_EXECUTION 6
+snap-3.kev              51 misses  PREEMPTION 47, SLOW_SERVER 3, RELEASE_LATENCY 1
+snap-4.kev              51 misses  PREEMPTION 49, RELEASE_LATENCY 2
+snap-5.kev              51 misses  PREEMPTION 48, RELEASE_LATENCY 2, SLOW_SERVER 1
+expect PREEMPTION: PASS (PREEMPTION in 193/209 misses; 5 snapshot(s))

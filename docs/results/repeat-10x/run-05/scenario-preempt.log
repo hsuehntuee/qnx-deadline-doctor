@@ -1,0 +1,101 @@
++ ssh -i /home/user/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o Port=2222 -o Port=2222 -o BatchMode=yes -o ConnectTimeout=10 root@127.0.0.1 S=preempt; rm -rf /tmp/ddoc/$S; cd ddoc && ./run_demo.sh -s -t 10 -d /tmp/ddoc/$S $S
+run_demo: starting ddocd (snapshots in /tmp/ddoc/preempt, log /tmp/ddoc/preempt/ddocd.log)
+run_demo: scenario 'preempt' for 10 s
+sensor_srv: serving /dev/name/local/ddoc_sensor (chid 1) at prio 10, 150 us/request, priority inheritance enabled
+hog: prio 70, 3 ms burst every 50 ms on CPU 0
+ctrl_loop: prio 60, period 1000 us, budget 800 us, compute 100 us, sensor ddoc_sensor, deadline id 1 (ddocd connected)
+ctrl_loop: done: cycles=9990 misses=844 (8.45%) max=7237us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":28667927},"snapshots":5,"snapshot_dir":"/tmp/ddoc/preempt","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":88,"failed_snapshots":0,"cycles_per_sec":3061435260,"cpus":2,"now_cycles":3455671079292,"last_error":"","deadlines":[{"id":1,"name":"ctrl_loop","pid":28635163,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":844,"max_us":7237,"last_us":435,"miss_notifications":93,"hist_log2_us":[0,0,0,0,0,0,0,2226,6260,709,301,483,11,0,0,0,0,0,0,0,0,0,0,0],"windows":[[8,6516,254,29],[9,3562,249,24],[10,3480,251,20],[11,3621,249,26],[12,3462,251,16],[13,3337,250,16],[14,3459,250,16],[15,3479,250,17],[16,3248,249,15],[17,3319,251,17],[18,3336,249,16],[19,3332,250,15],[20,3287,252,15],[21,3271,249,15],[22,3313,250,15],[23,3272,250,15],[24,3491,250,24],[25,5781,250,25],[26,3464,249,20],[27,3507,251,22],[28,3516,249,23],[29,3660,250,25],[30,3552,251,22],[31,3470,249,23],[32,3486,251,25],[33,3515,250,23],[34,3807,249,25],[35,3532,251,20],[36,3505,250,20],[37,3446,249,21],[38,3540,251,20],[39,3572,250,21]]}]}
+
+=== snapshots in /tmp/ddoc/preempt (5 new) ===
+-rw-r--r--  1 root root     371 2026-12-10 13:04 /tmp/ddoc/preempt/snap-1.json
+-rw-r--r--  1 root root 1337061 2026-12-10 13:04 /tmp/ddoc/preempt/snap-1.kev
+-rw-r--r--  1 root root     372 2026-12-10 13:04 /tmp/ddoc/preempt/snap-2.json
+-rw-r--r--  1 root root 2681333 2026-12-10 13:04 /tmp/ddoc/preempt/snap-2.kev
+-rw-r--r--  1 root root     372 2026-12-10 13:04 /tmp/ddoc/preempt/snap-3.json
+-rw-r--r--  1 root root 2775285 2026-12-10 13:04 /tmp/ddoc/preempt/snap-3.kev
+-rw-r--r--  1 root root     372 2026-12-10 13:04 /tmp/ddoc/preempt/snap-4.json
+-rw-r--r--  1 root root 2845445 2026-12-10 13:04 /tmp/ddoc/preempt/snap-4.kev
+-rw-r--r--  1 root root     372 2026-12-10 13:04 /tmp/ddoc/preempt/snap-5.json
+-rw-r--r--  1 root root 2856181 2026-12-10 13:04 /tmp/ddoc/preempt/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/preempt
+RESULT scenario=preempt misses=844 new_snapshots=5 ring=recording
+sensor_srv[exit]: requests=9990 served_below_client_prio=0 (inheritance on) work=1498500us max_client_prio=60
+hog: exit after 208 bursts
+run_demo: stopping ddocd
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc pull --target root@127.0.0.1:2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=/home/user/.ssh/id_ed25519 --remote-dir /tmp/ddoc/preempt --dest /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt/snap-1.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt/snap-2.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt/snap-3.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt/snap-4.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt/snap-5.kev
+5 new snapshot(s) in /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc analyze /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt/snap-1.kev --html /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt/snap-1.html --perfetto /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt/snap-1.perfetto.json
+wrote /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt/snap-1.html
+wrote /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt/snap-1.perfetto.json (open at https://ui.perfetto.dev)
+Deadline Doctor - QNX deadline-miss analysis
+============================================
+Trace    : /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt/snap-1.kev
+Span     : 491.603 ms, 2 CPU(s), 32301 events, 142 threads, 1558 IPC transactions
+Snapshot : seq 1  trigger=miss deadline=1 elapsed=923 us  time=2026-12-10T13:04:30.412Z
+
+Deadlines
+  ID  NAME       THREAD                 BUDGET  JOBS  MISSES  MEAN    P99      MAX
+  1   ctrl_loop  ctrl_loop[28635163:1]  800 us  30    8       602 us  1550 us  1550 us
+
+VERDICT: ctrl_loop missed its deadline: 915 us elapsed vs 800 us budget. Top cause: RELEASE_LATENCY (298 us, 33% of the job).
+
+MISS (snapshot trigger): ctrl_loop on ctrl_loop[28635163:1] prio 60
+-------------------------------------------------------------------
+  job window : +190.794 ms .. +191.709 ms
+  elapsed    : 915 us vs budget 800 us  -> 115 us over
+
+  Findings (ranked by blamed time)
+   1. RELEASE_LATENCY           298 us   32.6% of job   confidence: high
+      ctrl_loop (prio 60) was released 298 us before its wake-up (timer pulse) reached it:
+      timer / interrupt latency of the platform. Under QEMU this is mostly the virtual timer;
+      on hardware look at interrupt latency and timer resolution.
+      fix: Use a high-resolution timer (timer_settime with TIMER_TOLERANCE below the tick
+      size), keep interrupt latency low on the CPU that delivers the timer, and include the
+      platform's release jitter in the budget. Virtual machines add large timer latency.
+
+  Blame tree (where the job's time went)
+    job ctrl_loop[28635163:1] p60 .....................    915 us 100.0%
+    +- self_execution ctrl_loop p60 ...................    452 us  49.4%
+    +- release_latency (waiting for the timer pulse) ..    298 us  32.6%
+    +- blocked_on_server sensor_srv[28622872:1] .......    155 us  17.0%
+    |  `- server_execution sensor_srv p60 .............    155 us  17.0%
+    `- unaccounted ....................................     10 us   1.1%
+
+  Timeline +190.739 ms .. +191.764 ms   (1 column = 14.2 us)
+                                              B                                                        D       X    
+  ctrl_loop[28635163:1] p60               |.........................##RRRRRRRRRR###################################|
+  sensor_srv[28622872:1] p60              |..........................############..................................|
+  procnto-smp-instr/clock_cpu_0[1:5] p254 |iiiiiiiiiiiiiiiiiiiiii--##iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii|
+  B job begin  D deadline (begin+budget)  X miss reported
+  # running  - ready (preempted)  S send-blocked  R reply-blocked  . receive/other wait  z sleep  M mutex/sem  ' ' no data
+
+Other misses (7):
+   +205.844 ms  ctrl_loop        1038 us / 800 us  top: RELEASE_LATENCY 611 us
+   +207.841 ms  ctrl_loop        1047 us / 800 us  top: RELEASE_LATENCY 455 us
+   +208.788 ms  ctrl_loop        1004 us / 800 us  top: RELEASE_LATENCY 57 us
+   +210.334 ms  ctrl_loop        1550 us / 800 us  top: SLOW_SERVER 1162 us
+   +211.231 ms  ctrl_loop        1446 us / 800 us  top: SLOW_SERVER 1134 us
+   +211.612 ms  ctrl_loop         827 us / 800 us  top: SLOW_SERVER 598 us
+   +212.925 ms  ctrl_loop        1132 us / 800 us  top: RELEASE_LATENCY 845 us
+
+Warnings:
+  - 2 line(s) not understood (kept out of the analysis)
+  first unparsed lines:
+    35637: " (0x00000a30 0x00000000 0x00000000)
+    91844: " (0x0000000a 0x000cf896 0x0000003c)
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc check /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210454/snaps/preempt --expect PREEMPTION
+snap-1.kev               8 misses  RELEASE_LATENCY 5, SLOW_SERVER 3
+snap-2.kev              51 misses  PREEMPTION 49, RELEASE_LATENCY 1, SLOW_SERVER 1
+snap-3.kev              51 misses  PREEMPTION 51
+snap-4.kev              51 misses  PREEMPTION 48, RELEASE_LATENCY 2, SLOW_SERVER 1
+snap-5.kev              51 misses  PREEMPTION 42, SLOW_SERVER 3, SELF_EXECUTION 3, RELEASE_LATENCY 2, UNCLASSIFIED 1
+expect PREEMPTION: PASS (PREEMPTION in 190/212 misses; trigger miss: RELEASE_LATENCY; 5 snapshot(s))

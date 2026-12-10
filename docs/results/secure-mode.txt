@@ -1,0 +1,68 @@
+# Secure-mode secpol run, 2026-11-25T01:32:35+08:00, image built by qemu/build_secure_image.sh from target/secpol/*.policy
+## policy for the two Deadline Doctor types
+allow_attach ddocd_t {
+    /dev/ddoc
+};
+# ... runs the recorder (trace), starts tracelogger (spawn), and serves clients.
+# prot_exec / map_fixed: loading a dynamically linked program at all.
+# No signal / fork / wait: stopping and reaping its own child needs none of them.
+allow ddocd_t self:ability {
+    pathspace
+    public_channel
+    trace
+    spawn
+    prot_exec
+    map_fixed
+};
+
+--
+allow ddoc_task_t self:ability {
+    prot_exec
+    map_fixed
+    priority
+    high_resolution_timer
+    channel_connect:ddocd_t
+};
+## running processes and their types
+ls: /dev/secpolgenerate: No such file or directory
+   20483 proc/boot/slogger2                                                               slogger_t__run   
+   36868 proc/boot/pci-server                                                             pci_server_t     
+   77829 proc/boot/devc-ser8250                                                           devc_t__run      
+   90119 proc/boot/ksh                                                                    console_t        
+   94214 proc/boot/fsevmgr                                                                fsevmgr_t__run   
+  102408 proc/boot/devb-eide                                                              devb_t__run      
+  172041 system/bin/random                                                                random_t__run    
+  188426 system/bin/pipe                                                                  pipe_t__run      
+## eight scenarios with ddocd as ddocd_t and the task as ddoc_task_t
+healthy | cycles=7990 misses=43 (0.54%) max=6199us budget=800us | RESULT scenario=healthy misses=43 new_snapshots=3 ring=recording | expect absent interference: PASS (9 miss(es); top findings: RELEASE_LATENCY x4, SELF_EXECUTION x3, SLOW_SERVER x2) | denials: 0
+inversion | cycles=7988 misses=3033 (37.97%) max=143381us budget=800us | RESULT scenario=inversion misses=3033 new_snapshots=4 ring=recording | expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 155/171 misses; trigger miss: SLOW_SERVER; 4 snapshot(s)) | denials: 0
+hol | cycles=7990 misses=1940 (24.28%) max=5263us budget=800us | RESULT scenario=hol misses=1940 new_snapshots=4 ring=recording | expect HEAD_OF_LINE_BLOCKING: PASS (HEAD_OF_LINE_BLOCKING in 156/159 misses; 4 snapshot(s)) | denials: 0
+preempt | cycles=7990 misses=689 (8.62%) max=5060us budget=800us | RESULT scenario=preempt misses=689 new_snapshots=4 ring=recording | expect PREEMPTION: PASS (PREEMPTION in 143/157 misses; 4 snapshot(s)) | denials: 0
+pipeline-ok | cycles=7990 misses=59 (0.74%) max=9261us budget=800us | RESULT scenario=pipeline-ok misses=59 new_snapshots=3 ring=recording | expect absent interference: PASS (34 miss(es); top findings: RELEASE_LATENCY x30, SLOW_SERVER x4) | denials: 0
+pipeline | cycles=7990 misses=2662 (33.32%) max=9250us budget=800us | RESULT scenario=pipeline misses=2662 new_snapshots=4 ring=recording | expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 165/165 misses; 4 snapshot(s)) | denials: 0
+condvar-ok | cycles=7990 misses=204 (2.55%) max=6350us budget=800us | RESULT scenario=condvar-ok misses=204 new_snapshots=4 ring=recording | expect absent interference: FAIL (84 miss(es); top findings: INTERRUPT_LOAD x1, PREEMPTION x1, RELEASE_LATENCY x69, SELF_EXECUTION x2, SLOW_SERVER x10, UNCLASSIFIED x1) | denials: 0
+condvar | cycles=7990 misses=1908 (23.88%) max=10745us budget=800us | RESULT scenario=condvar misses=1908 new_snapshots=4 ring=recording | expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 149/160 misses; 4 snapshot(s)) | denials: 0
+## ddocd's own ability drop
+17:33:59.716 ddocd: abilities reduced to trace, spawn, connect (locked)
+## negative tests (each must be refused)
+== N1 ddocd_t attaching /dev/ddoc2
+ls: /dev/ddoc2: No such file or directory
+17:34:57.383 ddocd: resmgr_attach(/dev/ddoc2): Permission denied
+== N2 ddoc_task_t running the flight recorder
+17:35:00.409 ddocd: error: posix_spawn(tracelogger): Operation not permitted
+17:35:00.409 ddocd: dispatch_create: Operation not permitted
+== N3 ddocd_t signalling another user process (qconn)
+kill(323598, 15) : Operation not permitted
+rc=1
+  323598 system/bin/qconn                                                                 qconn_t          
+== N4 ddoc_task_t switching to ddocd_t
+rc=1
+== N5 secpolpush at run time
+on: Operation not permitted (./hello)
+secpolpush: failed to push policy: Operation not permitted
+secpolpush: failed to push policy
+rc=1
+
+## condvar-ok re-run twice on the same secure image (the run above blamed 1 of 84 misses on PREEMPTION)
+run 2: RESULT scenario=condvar-ok misses=236; expect absent interference: PASS (31 misses: RELEASE_LATENCY 16, SLOW_SERVER 11, SELF_EXECUTION 2, INTERRUPT_LOAD 1, UNCLASSIFIED 1)
+run 3: RESULT scenario=condvar-ok misses=73; expect absent interference: PASS (63 misses: RELEASE_LATENCY 47, SELF_EXECUTION 9, SLOW_SERVER 4, UNCLASSIFIED 2, INTERRUPT_LOAD 1)

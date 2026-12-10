@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "timestamp": 1795486501, "title": "Stop the VM", "env": {"SHELL": "/bin/bash", "TERM": "xterm"}}
+[0.0, "i", "run_usernet.sh stop"]
+[0.0, "o", "$ run_usernet.sh stop\r\n"]
+[0.033, "o", "stopped\r\n"]

@@ -1,0 +1,109 @@
++ ssh -i /home/user/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o Port=2222 -o Port=2222 -o BatchMode=yes -o ConnectTimeout=10 root@127.0.0.1 S=hol; rm -rf /tmp/ddoc/$S; cd ddoc && ./run_demo.sh -s -t 10 -d /tmp/ddoc/$S $S
+run_demo: starting ddocd (snapshots in /tmp/ddoc/hol, log /tmp/ddoc/hol/ddocd.log)
+run_demo: scenario 'hol' for 10 s
+sensor_srv: serving /dev/name/local/ddoc_sensor (chid 1) at prio 10, 150 us/request, priority inheritance enabled
+ctrl_loop: prio 60, period 1000 us, budget 800 us, compute 100 us, sensor ddoc_sensor, deadline id 1 (ddocd connected)
+bulk_client: prio 10, 2000 us requests every 5000 us
+ctrl_loop: done: cycles=9990 misses=2381 (23.83%) max=7518us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":46899223},"snapshots":5,"snapshot_dir":"/tmp/ddoc/hol","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":91,"failed_snapshots":0,"cycles_per_sec":3061435260,"cpus":2,"now_cycles":5679505237294,"last_error":"","deadlines":[{"id":1,"name":"ctrl_loop","pid":46866459,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":2381,"max_us":7518,"last_us":355,"miss_notifications":96,"hist_log2_us":[0,0,0,0,0,0,0,1,6874,875,2014,215,11,0,0,0,0,0,0,0,0,0,0,0],"windows":[[8,3284,250,69],[9,2289,249,57],[10,2764,250,60],[11,2372,250,58],[12,2116,251,56],[13,2210,250,58],[14,7518,251,69],[15,2348,249,56],[16,3425,249,62],[17,2367,251,59],[18,2171,250,58],[19,2284,249,57],[20,2835,251,58],[21,2370,250,59],[22,4277,250,64],[23,2549,250,59],[24,2362,250,59],[25,2425,250,58],[26,2439,250,58],[27,2579,250,56],[28,2151,249,58],[29,2275,249,55],[30,6566,251,69],[31,3215,251,57],[32,2406,250,57],[33,2156,249,56],[34,2833,251,59],[35,2762,251,63],[36,2461,249,55],[37,2111,250,57],[38,2120,249,56],[39,2952,250,62]]}]}
+
+=== snapshots in /tmp/ddoc/hol (5 new) ===
+-rw-r--r--  1 root root     371 2026-12-10 13:16 /tmp/ddoc/hol/snap-1.json
+-rw-r--r--  1 root root 1406573 2026-12-10 13:16 /tmp/ddoc/hol/snap-1.kev
+-rw-r--r--  1 root root     372 2026-12-10 13:16 /tmp/ddoc/hol/snap-2.json
+-rw-r--r--  1 root root 2897037 2026-12-10 13:16 /tmp/ddoc/hol/snap-2.kev
+-rw-r--r--  1 root root     371 2026-12-10 13:16 /tmp/ddoc/hol/snap-3.json
+-rw-r--r--  1 root root 2928493 2026-12-10 13:16 /tmp/ddoc/hol/snap-3.kev
+-rw-r--r--  1 root root     372 2026-12-10 13:16 /tmp/ddoc/hol/snap-4.json
+-rw-r--r--  1 root root 2911005 2026-12-10 13:16 /tmp/ddoc/hol/snap-4.kev
+-rw-r--r--  1 root root     372 2026-12-10 13:16 /tmp/ddoc/hol/snap-5.json
+-rw-r--r--  1 root root 2917485 2026-12-10 13:16 /tmp/ddoc/hol/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/hol
+RESULT scenario=hol misses=2381 new_snapshots=5 ring=recording
+sensor_srv[exit]: requests=11139 served_below_client_prio=0 (inheritance on) work=3796500us max_client_prio=60
+bulk_client: exit after 1149 requests
+run_demo: stopping ddocd
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc pull --target root@127.0.0.1:2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=/home/user/.ssh/id_ed25519 --remote-dir /tmp/ddoc/hol --dest /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol/snap-1.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol/snap-2.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol/snap-3.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol/snap-4.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol/snap-5.kev
+5 new snapshot(s) in /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc analyze /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol/snap-1.kev --html /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol/snap-1.html --perfetto /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol/snap-1.perfetto.json
+wrote /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol/snap-1.html
+wrote /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol/snap-1.perfetto.json (open at https://ui.perfetto.dev)
+Deadline Doctor - QNX deadline-miss analysis
+============================================
+Trace    : /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol/snap-1.kev
+Span     : 491.859 ms, 2 CPU(s), 34667 events, 143 threads, 1551 IPC transactions
+Snapshot : seq 1  trigger=miss deadline=1 elapsed=861 us  time=2026-12-10T13:16:36.810Z
+
+Deadlines
+  ID  NAME       THREAD                 BUDGET  JOBS  MISSES  MEAN    P99      MAX
+  1   ctrl_loop  ctrl_loop[46866459:1]  800 us  24    6       703 us  2169 us  2169 us
+
+VERDICT: ctrl_loop missed its deadline: 843 us elapsed vs 800 us budget. Top cause: SLOW_SERVER (462 us, 55% of the job).
+
+MISS (snapshot trigger): ctrl_loop on ctrl_loop[46866459:1] prio 60
+-------------------------------------------------------------------
+  job window : +191.134 ms .. +191.977 ms
+  elapsed    : 843 us vs budget 800 us  -> 43 us over
+
+  Findings (ranked by blamed time)
+   1. SLOW_SERVER               462 us   54.7% of job   confidence: high
+      ctrl_loop (prio 60) waited 462 us while sensor_srv (prio 60) did its own work for it (a
+      server request, a critical section holding a lock it needed, or the work a condition
+      variable waited for): more than half the job's budget.
+      * sensor_srv spent 462 us executing this job's request(s); its median service time in
+        this trace is 154 us (3.0x)
+      fix: The server's own work for this request was too long for the client's budget. If its
+      median service time is normal, the slow request hit a slow path or lost CPU time outside
+      QNX (hypervisor, SMI); otherwise make the request cheaper or give the real-time client a
+      budget that covers it.
+   2. RELEASE_LATENCY           222 us   26.4% of job   confidence: high
+      ctrl_loop (prio 60) was released 222 us before its wake-up (timer pulse) reached it:
+      timer / interrupt latency of the platform. Under QEMU this is mostly the virtual timer;
+      on hardware look at interrupt latency and timer resolution.
+      fix: Use a high-resolution timer (timer_settime with TIMER_TOLERANCE below the tick
+      size), keep interrupt latency low on the CPU that delivers the timer, and include the
+      platform's release jitter in the budget. Virtual machines add large timer latency.
+
+  Blame tree (where the job's time went)
+    job ctrl_loop[46866459:1] p60 .....................    843 us 100.0%
+    +- blocked_on_server sensor_srv[46854168:1] .......    462 us  54.8%
+    |  `- server_execution sensor_srv p60 .............    462 us  54.7%
+    +- release_latency (waiting for the timer pulse) ..    222 us  26.4%
+    +- self_execution ctrl_loop p60 ...................    135 us  16.0%
+    `- unaccounted ....................................     24 us   2.9%
+
+  Timeline +191.083 ms .. +192.028 ms   (1 column = 13.1 us)
+                                              B                                                            D   X    
+  ctrl_loop[46866459:1] p60               |.....................-###RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR############|
+  sensor_srv[46854168:1] p60              |........................####################################............|
+  procnto-smp-instr/clock_cpu_0[1:5] p254 |iiiiiiiiiiiiii----####iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii|
+  B job begin  D deadline (begin+budget)  X miss reported
+  # running  - ready (preempted)  S send-blocked  R reply-blocked  . receive/other wait  z sleep  M mutex/sem  ' ' no data
+
+Other misses (5):
+   +197.295 ms  ctrl_loop        2169 us / 800 us  top: HEAD_OF_LINE_BLOCKING 1606 us
+   +197.576 ms  ctrl_loop        1461 us / 800 us  top: HEAD_OF_LINE_BLOCKING 1180 us
+   +199.996 ms  ctrl_loop         871 us / 800 us  top: RELEASE_LATENCY 161 us
+   +206.044 ms  ctrl_loop        1922 us / 800 us  top: HEAD_OF_LINE_BLOCKING 1580 us
+   +206.310 ms  ctrl_loop        1194 us / 800 us  top: HEAD_OF_LINE_BLOCKING 929 us
+
+Warnings:
+  - 2 line(s) not understood (kept out of the analysis)
+  first unparsed lines:
+    35249: " (0x00000a30 0x00000000 0x00000000)
+    94667: " (0x0000000a 0x000cf896 0x0000003c)
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc check /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-211717/snaps/hol --expect HEAD_OF_LINE_BLOCKING
+snap-1.kev               6 misses  HEAD_OF_LINE_BLOCKING 4, SLOW_SERVER 1, RELEASE_LATENCY 1
+snap-2.kev              51 misses  HEAD_OF_LINE_BLOCKING 48, SLOW_SERVER 2, UNCLASSIFIED 1
+snap-3.kev              51 misses  HEAD_OF_LINE_BLOCKING 49, INTERRUPT_LOAD 1, SLOW_SERVER 1
+snap-4.kev              51 misses  HEAD_OF_LINE_BLOCKING 42, SELF_EXECUTION 5, SLOW_SERVER 2, UNCLASSIFIED 1, RELEASE_LATENCY 1
+snap-5.kev              51 misses  HEAD_OF_LINE_BLOCKING 50, SLOW_SERVER 1
+expect HEAD_OF_LINE_BLOCKING: PASS (HEAD_OF_LINE_BLOCKING in 193/210 misses; trigger miss: SLOW_SERVER; 5 snapshot(s))

@@ -1,0 +1,1 @@
+{"seq":1,"kev":"snap-1.kev","time":"2026-11-23T19:33:56.566Z","post_ms":20,"ring_kbytes":8192,"cycles_per_sec":2987933125,"cpus":2,"trigger":{"kind":"miss","deadline_id":1,"name":"ctrl_loop","pid":32485403,"tid":1,"elapsed_us":1954,"budget_us":800,"end_cycles":6790360553539},"deadlines":[{"id":1,"name":"ctrl_loop","pid":32485403,"tid":1,"budget_us":800,"active":true}]}

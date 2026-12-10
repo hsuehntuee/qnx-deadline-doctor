@@ -1,0 +1,26 @@
+target/build/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+*.kev
+bringup-logs/
+stress-logs/
+live-logs/
+snaps/
+tools/media/.frames/
+fuzz-out/
+tools/media/.live-frames/
+fuzz-out2/
+# Python environments and caches (the README quick start creates .venv at the root)
+.venv/
+venv/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+dist/
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+repeat-logs/

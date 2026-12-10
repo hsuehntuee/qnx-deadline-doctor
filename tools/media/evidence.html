@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Evidence slide for the video (shot 8). Render: node --experimental-websocket tools/media/shoot.mjs
+     --url file:///.../tools/media/evidence.html --out docs/submission/media/evidence-slide.png --width 1920 --height 1080
+     Numbers: docs/RESULTS.md, docs/results/, README (all measured on QNX SDP 8.0 in QEMU). -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1920px;height:1080px;background:#0a0d13;color:#eef1f6;font-family:"Segoe UI",system-ui,sans-serif;overflow:hidden}
+h1{font-size:54px;margin:70px 0 0 96px;font-weight:700}
+.sub{font-size:26px;color:#8d97aa;margin:12px 0 0 96px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:56px 96px 0}
+.t{background:#11161f;border:1px solid #222a38;border-radius:20px;padding:30px 32px;min-height:250px;position:relative}
+.t .v{font-size:76px;font-weight:800;line-height:1}
+.t .l{font-size:25px;font-weight:600;margin-top:16px}
+.t .d{font-size:19px;color:#8d97aa;margin-top:8px;line-height:1.35}
+.t .bar{position:absolute;left:0;top:26px;bottom:26px;width:6px;border-radius:3px}
+.red .v{color:#ff8a73}.red .bar{background:#CC3311}.org .v{color:#f5a06b}.org .bar{background:#EE7733}
+.teal .v{color:#33c4b3}.teal .bar{background:#009988}.blue .v{color:#5aa9e0}.blue .bar{background:#0077BB}
+.foot{position:absolute;left:96px;bottom:46px;font-size:20px;color:#5a6376}
+</style></head><body>
+<h1>Does it work? Measured on real QNX 8.0.</h1>
+<div class="sub">QNX SDP 8.0 (8.0.0) · QEMU/KVM · real kernel traces · raw logs for every number in docs/results/</div>
+<div class="grid">
+  <div class="t red"><div class="bar"></div><div class="v">82%</div><div class="l">Inversion via mutex</div><div class="d">170 of 208 misses in the AV pipeline; 97% in 4 of its 5 snapshots</div></div>
+  <div class="t red"><div class="bar"></div><div class="v">93%</div><div class="l">Inversion via condvar</div><div class="d">198 of 212 — the signaller found, though QNX cannot boost it</div></div>
+  <div class="t org"><div class="bar"></div><div class="v">91–96%</div><div class="l">Messages · head-of-line · preemption</div><div class="d">193/211, 206/214, 193/209 misses get the injected cause</div></div>
+  <div class="t blue"><div class="bar"></div><div class="v">1.2 s</div><div class="l">Miss → root cause, live</div><div class="d">median, from the target's own clock</div></div>
+  <div class="t teal"><div class="bar"></div><div class="v">8 / 8</div><div class="l">Scenarios from a fresh clone</div><div class="d">build, boot, run, diagnose: 3 min 25 s</div></div>
+  <div class="t teal"><div class="bar"></div><div class="v">0</div><div class="l">Failed snapshots, 2 × 30 min</div><div class="d">8 vCPUs, 1.8 M jobs and ~300 snapshots per run, flat memory</div></div>
+  <div class="t teal"><div class="bar"></div><div class="v">0</div><div class="l">Crashes in 6,000+ fuzz cases</div><div class="d">damaged traces and .kev files; 4 bugs found first, fixed</div></div>
+  <div class="t blue"><div class="bar"></div><div class="v">5 / 5</div><div class="l">Escalations denied</div><div class="d">QNX security policy in secure mode: ddocd may attach only /dev/ddoc</div></div>
+</div>
+<div class="foot">Deadline Doctor for QNX 8.0 — it tells you why you missed the deadline.</div>
+</body></html>

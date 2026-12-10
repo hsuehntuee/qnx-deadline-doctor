@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ddoc"
+version = "0.1.0"
+description = "Deadline Doctor for QNX 8.0: root-cause analysis of real-time deadline misses from QNX kernel traces"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Deadline Doctor contributors" }]
+keywords = ["qnx", "rtos", "real-time", "tracing", "kernel-trace", "perfetto", "deadline"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: System :: Monitoring",
+]
+# The core package deliberately depends on the standard library only.
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+ddoc = "ddoc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ddoc = ["dashboard.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

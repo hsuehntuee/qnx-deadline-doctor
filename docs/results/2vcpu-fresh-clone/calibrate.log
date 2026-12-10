@@ -1,0 +1,113 @@
++ sh -c traceprinter -f '/tmp/final/bringup-logs/20261125-012851/snaps/inversion/snap-1.kev' -p 'c:0x%016c CPU:%02C %-16Z:%-18z' > '/tmp/final/bringup-logs/20261125-012851/snaps/inversion/snap-1.txt'
++ sh -c traceprinter -f '/tmp/final/bringup-logs/20261125-012851/snaps/inversion/snap-1.kev' > '/tmp/final/bringup-logs/20261125-012851/snaps/inversion/snap-1.default.txt'
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc calibrate /tmp/final/bringup-logs/20261125-012851/snaps/inversion/snap-1.txt
+ddoc calibrate - /tmp/final/bringup-logs/20261125-012851/snaps/inversion/snap-1.txt
+
+  [PASS] A6       event lines recognised
+                  34150 events from 98499 lines; 2 line(s) not understood
+  [PASS] A6/A7    timestamp form
+                  full-width timestamps (c:0x%016c, or QNX 8.0's wide t: form)
+  [PASS] A4       cycle rate in header
+                  2979580080 cycles/s
+  [PASS] A5       CPU count in header
+                  2 CPU(s)
+  [PASS] A11      THREAD TH<STATE> events carry pid/tid
+                  11801 state events, 100% with pid+tid; states seen: CONDVAR, DEAD, INTR, JOIN, MUON_MUTEX, MUTEX, NANOSLEEP, READY, RECEIVE, REPLY, RUNNING, SEM, SEND, SEND_NOTIFY, SIGSUSPEND, SIGWAITINFO
+  [PASS] A12      wide-mode priority on thread events
+                  100% of state events have a priority
+  [PASS] A13      THRUNNING on every context switch
+                  4586 THRUNNING events; 0 switch-outs had to be inferred (0%)
+  [PASS] A14      procnto idle threads (pid 1, prio 0)
+                  2 idle thread(s) recognised
+  [PASS] A15      process / thread names
+                  135/144 threads have a process name, 95 a thread name
+  [PASS] A16      COMM SND_MESSAGE in client context
+                  1602 send events, 100% attributed to a running thread
+  [PASS] A17      COMM REC_MESSAGE in server context
+                  1602 receive events
+  [PASS] A18      reply events
+                  1601 KER_CALL reply + 1601 COMM reply events
+  [PASS] A16-A19  MsgSend transactions reconstructed
+                  1602 transactions, 1601 complete (100%), 0 superseded (rcvid reused before a reply: suggests the reply event is not being recognised)
+  [PASS] A21      interrupts (QNX 8.0 interrupt threads)
+                  100 INT_DELIVER events; 11 interrupt thread(s): devb-eide, devc-ser8250, io-sock/virtio_pci0, procnto-smp-instr/clock_cpu_0 - their running time counts as INTERRUPT_LOAD
+  [PASS] A22/A24  simple user events decoded
+                  78 user events; codes 900=25 901=18 902=7 903=1 910=2; 0 without a code
+  [PASS] A22      d0/d1 integers on 900-902
+                  100% of 50 events have both d0 and d1
+  [PASS] A23/A25  REGISTER string events
+                  2/2 carry an 'id=' string; first: 'id=1 name=ctrl_loop budget_us=800 pid=1781787 tid=1'
+  [PASS] A25      user events attributed to the emitting thread
+                  100% of 900-902 events
+  [PASS] A25      jobs reconstructed (begin/end paired, thread has a timeline)
+                  25 jobs, 25 with a traced begin, 25 on a thread with state data; 7 miss(es) analyzed
+  [PASS] A26      sidecar end_cycles matched a miss
+                  trigger miss located in the trace
+
+Event names not in semantics.py (top 25 of 101):
+     1725  KER_EXIT:MSG_RECEIVEV
+     1465  KER_EXIT:MSG_REPLYV
+      982  SYSTEM:SEND_IPI_64
+      895  KER_EXIT:MSG_SENDV
+      713  KER_EXIT:MSG_SENDVNC
+      434  KER_CALL:CONNECT_DETACH
+      434  KER_EXIT:CONNECT_DETACH
+      340  SYSTEM:IPI_64
+      335  KER_CALL:CONNECT_ATTACH
+      335  KER_EXIT:CONNECT_ATTACH
+      288  SYSTEM:MMAP
+      250  KER_CALL:CONNECT_SERVER_INFO
+      250  KER_EXIT:CONNECT_SERVER_INFO
+      172  COMM:REC_PULSE
+      171  KER_CALL:SIGNAL_PROCMASK
+      171  KER_EXIT:SIGNAL_PROCMASK
+      168  KER_CALL:SYNC_TYPE_DESTROY
+      168  KER_EXIT:SYNC_TYPE_DESTROY
+      165  KER_CALL:CONNECT_CLIENT_INFO
+      165  KER_EXIT:CONNECT_CLIENT_INFO
+      136  KER_EXIT:MSG_ERROR
+      130  SYSTEM:PATHMGR_OPEN
+      120  SYSTEM:MAPNAME_64
+      117  COMM:SND_PULSE_DIS
+       94  KER_CALL:SYNC_CREATE
+
+User events as parsed (first few):
+  USREVENT:EVENT910 {'code': 910, 'str': 'id=1 name=ctrl_loop budget_us=800 pid=1781787 tid=1'}
+  USREVENT:EVENT904 {'code': 904, 'd0': 1, 'd1': 121}
+  USREVENT:EVENT900 {'code': 900, 'd0': 1, 'd1': 800}
+  USREVENT:EVENT901 {'code': 901, 'd0': 1, 'd1': 390}
+  USREVENT:EVENT904 {'code': 904, 'd0': 1, 'd1': 134}
+  USREVENT:EVENT900 {'code': 900, 'd0': 1, 'd1': 800}
+
+Lines the parser did not understand (samples):
+  34903: " (0x00000a30 0x00000000 0x00000000)
+  96275: " (0x0000000a 0x000cf896 0x0000000a)
+
+Event histogram (top 25):
+     4586  THREAD:THRUNNING                   -> thread_state
+     2997  THREAD:THREADY                     -> thread_state
+     1827  THREAD:THRECEIVE                   -> thread_state
+     1738  KER_CALL:MSG_RECEIVEV              -> kcall_receive
+     1725  KER_EXIT:MSG_RECEIVEV              -> other
+     1603  THREAD:THREPLY                     -> thread_state
+     1602  COMM:SND_MESSAGE                   -> ipc_send
+     1602  COMM:REC_MESSAGE                   -> ipc_receive
+     1465  KER_CALL:MSG_REPLYV                -> kcall_reply
+     1465  COMM:REPLY_MESSAGE                 -> ipc_reply
+     1465  KER_EXIT:MSG_REPLYV                -> other
+      982  SYSTEM:SEND_IPI_64                 -> other
+      896  KER_CALL:MSG_SENDV                 -> kcall_send
+      895  KER_EXIT:MSG_SENDV                 -> other
+      713  KER_CALL:MSG_SENDVNC               -> kcall_send
+      713  KER_EXIT:MSG_SENDVNC               -> other
+      448  THREAD:THINTR                      -> thread_state
+      434  KER_CALL:CONNECT_DETACH            -> other
+      434  KER_EXIT:CONNECT_DETACH            -> other
+      340  SYSTEM:IPI_64                      -> other
+      335  KER_CALL:CONNECT_ATTACH            -> other
+      335  KER_EXIT:CONNECT_ATTACH            -> other
+      288  SYSTEM:MMAP                        -> other
+      273  THREAD:THCREATE                    -> thread_create
+      250  KER_CALL:CONNECT_SERVER_INFO       -> other
+
+Overall: PASS.  Map each id to host/CALIBRATION.md; fixes go in semantics.py (names) or traceprinter.py (syntax).

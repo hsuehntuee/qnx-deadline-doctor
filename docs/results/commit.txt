@@ -1,0 +1,2 @@
+9d638ad Audit fixes: least privilege, semaphores, honest overhead, docs, accessibility
+(pre-release commit the 2vcpu-fresh-clone run used; the published history is one squashed commit)

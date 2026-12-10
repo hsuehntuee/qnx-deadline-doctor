@@ -1,0 +1,105 @@
++ ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o Port=2222 -o BatchMode=yes -o ConnectTimeout=10 root@127.0.0.1 S=pipeline; rm -rf /tmp/ddoc/$S; cd ddoc && ./run_demo.sh -s -t 10 -d /tmp/ddoc/$S $S
+run_demo: starting ddocd (snapshots in /tmp/ddoc/pipeline, log /tmp/ddoc/pipeline/ddocd.log)
+run_demo: scenario 'pipeline' for 10 s
+av_fusion: prio 20, 1500 us preprocessing + 400 us in the world-model mutex (protocol PTHREAD_PRIO_NONE - no priority inheritance)
+av_actuator: prio 55, 50 us per command
+av_sensor: prio 50, period 5000 us
+hog: prio 30, 2 ms burst every 5 ms on CPU 0
+av_control: prio 60, period 1000 us, deadline-monitored by libddoc
+av_control: done: cycles=9990 misses=2777 (27.80%) max=15625us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":4878364},"snapshots":5,"snapshot_dir":"/tmp/ddoc/pipeline","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":88,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":422277618126,"last_error":"","deadlines":[{"id":1,"name":"av_control","pid":4796444,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":2777,"max_us":15625,"last_us":229,"miss_notifications":93,"hist_log2_us":[0,0,0,0,0,0,0,4024,1655,1750,1280,1181,83,17,0,0,0,0,0,0,0,0,0,0],"windows":[[9,2471,250,80],[10,2407,250,78],[11,15625,252,57],[12,2590,250,67],[13,2509,250,78],[14,2403,250,66],[15,3692,250,59],[16,2863,249,58],[17,4966,247,80],[18,6786,254,98],[19,5035,250,81],[20,7930,250,88],[21,8429,250,99],[22,6729,250,86],[23,5053,250,72],[24,3481,250,20],[25,2551,250,57],[26,2461,250,65],[27,4243,250,81],[28,2460,250,93],[29,2406,250,68],[30,2403,250,81],[31,3920,250,72],[32,2405,250,80],[33,2393,250,62],[34,2562,250,83],[35,4211,250,72],[36,2414,250,85],[37,2608,250,80],[38,2376,250,70],[39,2421,250,69],[40,229,1,0]]}]}
+
+=== snapshots in /tmp/ddoc/pipeline (5 new) ===
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-1.json
+-rw-r--r--  1 root root 2054135 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-1.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-2.json
+-rw-r--r--  1 root root 3036167 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-2.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-3.json
+-rw-r--r--  1 root root 3077479 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-3.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-4.json
+-rw-r--r--  1 root root 3193879 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-4.kev
+-rw-r--r--  1 root root     372 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-5.json
+-rw-r--r--  1 root root 3099927 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/pipeline
+RESULT scenario=pipeline misses=2777 new_snapshots=5 ring=recording
+av_sensor: sent 2130 frames
+hog: exit after 2104 bursts
+run_demo: stopping ddocd
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc pull --target root@127.0.0.1:2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=~/.ssh/id_ed25519 --remote-dir /tmp/ddoc/pipeline --dest /tmp/final/bringup-logs/20261125-012851/snaps/pipeline
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-4.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-5.kev
+5 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/pipeline
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc analyze /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-1.kev --html /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-1.html --perfetto /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-1.perfetto.json
+wrote /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-1.html
+wrote /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-1.perfetto.json (open at https://ui.perfetto.dev)
+Deadline Doctor - QNX deadline-miss analysis
+============================================
+Trace    : /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-1.kev
+Span     : 781.454 ms, 2 CPU(s), 50816 events, 149 threads, 2178 IPC transactions
+Snapshot : seq 1  trigger=miss deadline=1 elapsed=2243 us  time=2026-11-24T17:31:08.230Z
+
+Deadlines
+  ID  NAME        THREAD                 BUDGET  JOBS  MISSES  MEAN    P99      MAX
+  1   av_control  av_control[4796444:1]  800 us  211   4       276 us  1490 us  2324 us
+
+VERDICT: av_control missed its deadline: 1473 us elapsed vs 800 us budget. Top cause: PRIORITY_INVERSION (1242 us, 84% of the job).
+
+MISS (snapshot trigger): av_control on av_control[4796444:1] prio 60
+--------------------------------------------------------------------
+  job window : +481.020 ms .. +482.493 ms
+  elapsed    : 1473 us vs budget 800 us  -> 673 us over
+
+  Findings (ranked by blamed time)
+   1. PRIORITY_INVERSION       1242 us   84.3% of job   confidence: high
+      av_control (prio 60) was released while its previous job was still held up by a priority
+      inversion (hog (prio 30) preempting what it waited on); that backlog cost this job 1242
+      us. See the previous miss for the chain.
+      * 1242 us of this job's window went to finishing the previous job, which was itself
+        late because of PRIORITY_INVERSION (hog)
+      fix: Let the server inherit its client's priority: do not create the channel with
+      _NTO_CHF_FIXED_PRIORITY, or run the server above every thread that can preempt it. For
+      mutexes keep priority inheritance enabled (PTHREAD_PRIO_INHERIT).
+
+  Blame tree (where the job's time went)
+    job av_control[4796444:1] p60 ...........................   1473 us 100.0%
+    +- backlog: previous job late (PRIORITY_INVERSION hog) ..   1242 us  84.3%
+    +- self_execution av_control p60 ........................    178 us  12.1%
+    +- blocked_on_server av_actuator[4775961:1] .............     53 us   3.6%
+    |  `- server_execution av_actuator p60 ..................     53 us   3.6%
+    `- preempted_by av_actuator[4775961:1] p60 ..............      1 us   0.1%
+
+  Timeline +480.932 ms .. +482.582 ms   (1 column = 22.9 us)
+                                                   B                                  D                             X    
+  av_control[4796444:1] p60                    |MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM#####RR########RR####|
+  hog[4788251:1] p30                           |##########################################zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz|
+  av_actuator[4775961:1] p60                   |.......................................................###........##....|
+  av_fusion/fusion-worker[4763672:2] p20       |------------------------------------------#########---------------------|
+  devb-eide/fsys_resmgr[65544:14] p10          |....................................................................####|
+  ddocd/ddoc-resmgr[4685846:1] p60             |..........................................................------###-RRRR|
+  procnto-smp-instr/proc_pool_thread[1:11] p10 |...................................................................#....|
+  ddocd/ddoc-recorder[4685846:2] p40           |CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC--zzzz|
+  B job begin  D deadline (begin+budget)  X miss reported
+  # running  - ready (preempted)  S send-blocked  R reply-blocked  . receive/other wait  z sleep  M mutex/sem  ' ' no data
+
+Other misses (3):
+   +482.262 ms  av_control       2234 us / 800 us  top: PRIORITY_INVERSION 1798 us
+   +487.351 ms  av_control       2324 us / 800 us  top: PRIORITY_INVERSION 1760 us
+   +487.509 ms  av_control       1490 us / 800 us  top: PRIORITY_INVERSION 1332 us
+
+Warnings:
+  - 1 line(s) not understood (kept out of the analysis)
+  first unparsed lines:
+    35218: " (0x00000a30 0x00000000 0x00000000)
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc check /tmp/final/bringup-logs/20261125-012851/snaps/pipeline --expect PRIORITY_INVERSION
+snap-1.kev               4 misses  PRIORITY_INVERSION 4
+snap-2.kev              51 misses  PRIORITY_INVERSION 48, RELEASE_LATENCY 2, SLOW_SERVER 1
+snap-3.kev              51 misses  PRIORITY_INVERSION 50, SLOW_SERVER 1
+snap-4.kev              51 misses  PRIORITY_INVERSION 17, RELEASE_LATENCY 12, SELF_EXECUTION 11, SLOW_SERVER 7, PREEMPTION 2, UNCLASSIFIED 1, INTERRUPT_LOAD 1
+snap-5.kev              51 misses  PRIORITY_INVERSION 51
+expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 170/208 misses; 5 snapshot(s))

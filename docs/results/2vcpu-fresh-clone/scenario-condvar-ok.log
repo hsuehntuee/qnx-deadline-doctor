@@ -1,0 +1,87 @@
++ ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o Port=2222 -o BatchMode=yes -o ConnectTimeout=10 root@127.0.0.1 S=condvar-ok; rm -rf /tmp/ddoc/$S; cd ddoc && ./run_demo.sh -s -t 10 -d /tmp/ddoc/$S $S
+run_demo: starting ddocd (snapshots in /tmp/ddoc/condvar-ok, log /tmp/ddoc/condvar-ok/ddocd.log)
+run_demo: scenario 'condvar-ok' for 10 s
+hog: prio 30, 2 ms burst every 10 ms on CPU 0
+cv_offload: planner prio 60, period 1000 us, budget 800 us; path-worker prio 60, 200 us per request (handoff by condition variable)
+cv_planner: done: cycles=9990 misses=91 (0.91%) max=8070us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":5632023},"snapshots":4,"snapshot_dir":"/tmp/ddoc/condvar-ok","last_snapshot":"snap-4.kev","post_ms":20,"cooldown_ms":2000,"triggers":4,"dropped_triggers":22,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":491822623870,"last_error":"","deadlines":[{"id":1,"name":"cv_planner","pid":5603354,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":91,"max_us":8070,"last_us":551,"miss_notifications":26,"hist_log2_us":[0,0,0,0,0,0,0,0,8882,1046,24,11,27,0,0,0,0,0,0,0,0,0,0,0],"windows":[[9,713,251,0],[10,988,249,1],[11,678,250,0],[12,5116,250,11],[13,1148,251,2],[14,873,249,1],[15,653,250,0],[16,731,250,0],[17,579,250,0],[18,600,250,0],[19,628,250,0],[20,3523,250,7],[21,836,250,1],[22,902,250,1],[23,1060,250,1],[24,1441,250,6],[25,1201,250,3],[26,979,250,2],[27,676,250,0],[28,1083,251,2],[29,711,249,0],[30,846,250,2],[31,1549,250,4],[32,688,251,0],[33,787,249,0],[34,656,251,0],[35,1082,249,2],[36,1678,250,4],[37,1861,250,2],[38,667,250,0],[39,809,250,1],[40,551,1,0]]}]}
+
+=== snapshots in /tmp/ddoc/condvar-ok (4 new) ===
+-rw-r--r--  1 root root     370 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-1.json
+-rw-r--r--  1 root root 2120091 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-1.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-2.json
+-rw-r--r--  1 root root 3066075 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-2.kev
+-rw-r--r--  1 root root     370 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-3.json
+-rw-r--r--  1 root root 2830875 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-3.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-4.json
+-rw-r--r--  1 root root 4162603 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-4.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/condvar-ok
+RESULT scenario=condvar-ok misses=91 new_snapshots=4 ring=recording
+hog: exit after 1003 bursts
+run_demo: stopping ddocd
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc pull --target root@127.0.0.1:2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=~/.ssh/id_ed25519 --remote-dir /tmp/ddoc/condvar-ok --dest /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok/snap-4.kev
+4 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc analyze /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok/snap-1.kev --html /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok/snap-1.html
+wrote /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok/snap-1.html
+Deadline Doctor - QNX deadline-miss analysis
+============================================
+Trace    : /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok/snap-1.kev
+Span     : 1009.990 ms, 2 CPU(s), 57651 events, 138 threads, 1271 IPC transactions
+Snapshot : seq 1  trigger=miss deadline=1 elapsed=821 us  time=2026-11-24T17:31:32.662Z
+
+Deadlines
+  ID  NAME        THREAD                         BUDGET  JOBS  MISSES  MEAN    P99     MAX
+  1   cv_planner  cv_offload/planner[5603354:1]  800 us  654   1       438 us  648 us  812 us
+
+VERDICT: cv_planner missed its deadline: 812 us elapsed vs 800 us budget. Top cause: RELEASE_LATENCY (480 us, 59% of the job).
+
+MISS (snapshot trigger): cv_planner on cv_offload/planner[5603354:1] prio 60
+----------------------------------------------------------------------------
+  job window : +709.429 ms .. +710.240 ms
+  elapsed    : 812 us vs budget 800 us  -> 12 us over
+
+  Findings (ranked by blamed time)
+   1. RELEASE_LATENCY           480 us   59.1% of job   confidence: high
+      cv_offload/planner (prio 60) was released 480 us before its wake-up (timer pulse) reached
+      it: timer / interrupt latency of the platform. Under QEMU this is mostly the virtual
+      timer; on hardware look at interrupt latency and timer resolution.
+      fix: Use a high-resolution timer (timer_settime with TIMER_TOLERANCE below the tick
+      size), keep interrupt latency low on the CPU that delivers the timer, and include the
+      platform's release jitter in the budget. Virtual machines add large timer latency.
+
+  Blame tree (where the job's time went)
+    job cv_offload/planner[5603354:1] p60 ...........................    812 us 100.0%
+    +- release_latency (waiting for the timer pulse) ................    480 us  59.1%
+    +- condvar_wait signalled by cv_offload/path-worker[5603354:2] ..    202 us  24.9%
+    |  `- server_execution cv_offload/path-worker p60 ...............    202 us  24.9%
+    +- self_execution cv_offload/planner p60 ........................    118 us  14.6%
+    +- preempted_by procnto-smp-instr/clock_cpu_0[1:5] p254 .........      9 us   1.1%
+    +- preempted_by cv_offload/path-worker[5603354:2] p60 ...........      1 us   0.2%
+    `- blocked_on_mutex held by cv_offload/path-worker[5603354:2] ...      1 us   0.1%
+       `- server_execution cv_offload/path-worker p60 ...............      1 us   0.1%
+
+  Timeline +709.380 ms .. +710.289 ms   (1 column = 12.6 us)
+                                              B                                                               DX    
+  cv_offload/planner[5603354:1] p60       |..........................................##CCCCCCCCCCCCCCCC############|
+  cv_offload/path-worker[5603354:2] p60   |CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC################------------|
+  procnto-smp-instr/clock_cpu_0[1:5] p254 |iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii--##iiiiiiiiiiiiiiiiiiiiiiiiiiiii|
+  B job begin  D deadline (begin+budget)  X miss reported
+  # running  - ready (preempted)  S send-blocked  R reply-blocked  . receive/other wait  z sleep  M mutex/sem  ' ' no data
+
+Warnings:
+  - 1 line(s) not understood (kept out of the analysis)
+  first unparsed lines:
+    34976: " (0x00000a30 0x00000000 0x00000000)
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc check /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok --expect-absent interference
+snap-1.kev               1 misses  RELEASE_LATENCY 1
+snap-2.kev              16 misses  SELF_EXECUTION 9, RELEASE_LATENCY 5, SLOW_SERVER 2
+snap-3.kev               9 misses  RELEASE_LATENCY 7, SLOW_SERVER 2
+snap-4.kev              15 misses  RELEASE_LATENCY 12, SLOW_SERVER 3
+expect absent interference: PASS (41 miss(es); top findings: RELEASE_LATENCY x25, SELF_EXECUTION x9, SLOW_SERVER x7)

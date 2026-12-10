@@ -1,0 +1,24 @@
+2026-12-10T20:54:46+08:00 healthy start load average: 0.61, 0.86, 0.88
+2026-12-10T20:55:10+08:00 healthy end load average: 0.61, 0.84, 0.88
+2026-12-10T20:55:17+08:00 healthy wincpu mean=10.5 max=9.8 n=15
+2026-12-10T20:55:18+08:00 inversion start load average: 0.60, 0.83, 0.87
+2026-12-10T20:55:44+08:00 inversion end load average: 0.81, 0.86, 0.88
+2026-12-10T20:55:49+08:00 inversion wincpu mean=13.1 max=9.9 n=15
+2026-12-10T20:55:50+08:00 hol start load average: 0.74, 0.85, 0.88
+2026-12-10T20:56:17+08:00 hol end load average: 0.71, 0.83, 0.87
+2026-12-10T20:56:21+08:00 hol wincpu mean=19.1 max=9.4 n=15
+2026-12-10T20:56:22+08:00 preempt start load average: 0.73, 0.83, 0.87
+2026-12-10T20:56:49+08:00 preempt end load average: 0.70, 0.81, 0.86
+2026-12-10T20:56:53+08:00 preempt wincpu mean=15.9 max=7.5 n=15
+2026-12-10T20:56:54+08:00 pipeline-ok start load average: 0.65, 0.80, 0.86
+2026-12-10T20:57:20+08:00 pipeline-ok end load average: 0.91, 0.85, 0.88
+2026-12-10T20:57:25+08:00 pipeline-ok wincpu mean=13.9 max=9.4 n=15
+2026-12-10T20:57:26+08:00 pipeline start load average: 0.77, 0.82, 0.87
+2026-12-10T20:57:54+08:00 pipeline end load average: 0.84, 0.84, 0.87
+2026-12-10T20:57:57+08:00 pipeline wincpu mean=14.7 max=8.7 n=15
+2026-12-10T20:57:58+08:00 condvar-ok start load average: 0.85, 0.84, 0.87
+2026-12-10T20:58:21+08:00 condvar-ok end load average: 0.77, 0.82, 0.86
+2026-12-10T20:58:29+08:00 condvar-ok wincpu mean=14.1 max=8.4 n=15
+2026-12-10T20:58:30+08:00 condvar start load average: 0.71, 0.81, 0.86
+2026-12-10T20:58:55+08:00 condvar end load average: 0.74, 0.81, 0.86
+2026-12-10T20:59:01+08:00 condvar wincpu mean=11.2 max=7.9 n=15

@@ -1,0 +1,3 @@
+# Keep LF everywhere: the shell scripts and Makefile run in Linux/WSL and on the QNX target.
+* text=auto eol=lf
+*.kev binary

@@ -1,0 +1,109 @@
++ ssh -i /home/user/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o Port=2222 -o Port=2222 -o BatchMode=yes -o ConnectTimeout=10 root@127.0.0.1 S=pipeline; rm -rf /tmp/ddoc/$S; cd ddoc && ./run_demo.sh -s -t 10 -d /tmp/ddoc/$S $S
+run_demo: starting ddocd (snapshots in /tmp/ddoc/pipeline, log /tmp/ddoc/pipeline/ddocd.log)
+run_demo: scenario 'pipeline' for 10 s
+av_fusion: prio 20, 1500 us preprocessing + 400 us in the world-model mutex (protocol PTHREAD_PRIO_NONE - no priority inheritance)
+av_actuator: prio 55, 50 us per command
+av_sensor: prio 50, period 5000 us
+hog: prio 30, 2 ms burst every 5 ms on CPU 0
+av_control: prio 60, period 1000 us, deadline-monitored by libddoc
+av_control: done: cycles=9990 misses=1439 (14.40%) max=5198us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":5013532},"snapshots":5,"snapshot_dir":"/tmp/ddoc/pipeline","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":75,"failed_snapshots":0,"cycles_per_sec":3061435260,"cpus":2,"now_cycles":578162283326,"last_error":"","deadlines":[{"id":1,"name":"av_control","pid":4947996,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":1439,"max_us":5198,"last_us":308,"miss_notifications":80,"hist_log2_us":[0,0,0,0,0,0,0,5000,3180,683,627,496,4,0,0,0,0,0,0,0,0,0,0,0],"windows":[[8,2846,247,24],[9,2785,251,28],[10,2736,249,65],[11,2949,251,34],[12,2694,250,28],[13,2713,251,19],[14,2864,249,16],[15,2746,251,63],[16,4381,248,47],[17,2888,250,42],[18,2821,251,45],[19,2948,251,27],[20,3468,248,68],[21,3338,252,27],[22,2792,248,57],[23,2927,252,24],[24,2703,251,26],[25,2764,248,60],[26,2858,251,54],[27,2870,250,46],[28,2738,250,35],[29,3085,249,33],[30,5198,251,60],[31,2820,249,15],[32,2836,251,42],[33,3703,251,17],[34,2840,248,19],[35,3031,249,66],[36,3795,250,41],[37,2870,253,18],[38,2858,247,45],[39,2827,251,40]]}]}
+
+=== snapshots in /tmp/ddoc/pipeline (5 new) ===
+-rw-r--r--  1 root root     371 2026-12-10 12:48 /tmp/ddoc/pipeline/snap-1.json
+-rw-r--r--  1 root root 2080071 2026-12-10 12:48 /tmp/ddoc/pipeline/snap-1.kev
+-rw-r--r--  1 root root     371 2026-12-10 12:48 /tmp/ddoc/pipeline/snap-2.json
+-rw-r--r--  1 root root 3126647 2026-12-10 12:48 /tmp/ddoc/pipeline/snap-2.kev
+-rw-r--r--  1 root root     371 2026-12-10 12:48 /tmp/ddoc/pipeline/snap-3.json
+-rw-r--r--  1 root root 3179767 2026-12-10 12:48 /tmp/ddoc/pipeline/snap-3.kev
+-rw-r--r--  1 root root     371 2026-12-10 12:48 /tmp/ddoc/pipeline/snap-4.json
+-rw-r--r--  1 root root 3138135 2026-12-10 12:48 /tmp/ddoc/pipeline/snap-4.kev
+-rw-r--r--  1 root root     372 2026-12-10 12:49 /tmp/ddoc/pipeline/snap-5.json
+-rw-r--r--  1 root root 3185751 2026-12-10 12:49 /tmp/ddoc/pipeline/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/pipeline
+RESULT scenario=pipeline misses=1439 new_snapshots=5 ring=recording
+av_sensor: sent 2109 frames
+hog: exit after 2119 bursts
+run_demo: stopping ddocd
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc pull --target root@127.0.0.1:2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=/home/user/.ssh/id_ed25519 --remote-dir /tmp/ddoc/pipeline --dest /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline/snap-1.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline/snap-2.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline/snap-3.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline/snap-4.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline/snap-5.kev
+5 new snapshot(s) in /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc analyze /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline/snap-1.kev --html /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline/snap-1.html --perfetto /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline/snap-1.perfetto.json
+wrote /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline/snap-1.html
+wrote /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline/snap-1.perfetto.json (open at https://ui.perfetto.dev)
+Deadline Doctor - QNX deadline-miss analysis
+============================================
+Trace    : /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline/snap-1.kev
+Span     : 813.496 ms, 2 CPU(s), 51360 events, 150 threads, 2216 IPC transactions
+Snapshot : seq 1  trigger=miss deadline=1 elapsed=2675 us  time=2026-12-10T12:48:50.499Z
+
+Deadlines
+  ID  NAME        THREAD                 BUDGET  JOBS  MISSES  MEAN    P99      MAX
+  1   av_control  av_control[4947996:1]  800 us  242   6       320 us  1903 us  2667 us
+
+VERDICT: av_control missed its deadline: 1903 us elapsed vs 800 us budget. Top cause: PRIORITY_INVERSION (1675 us, 88% of the job).
+         mutex owner confirmed by the kernel trace in 2 of 2 mutex waits blamed (SYNC_MUTEX_LOCK owner field)
+
+MISS (snapshot trigger): av_control on av_control[4947996:1] prio 60
+--------------------------------------------------------------------
+  job window : +513.121 ms .. +515.024 ms
+  elapsed    : 1903 us vs budget 800 us  -> 1103 us over
+
+  Findings (ranked by blamed time)
+   1. PRIORITY_INVERSION       1675 us   88.0% of job   confidence: high
+      av_control (prio 60) was released while its previous job was still held up by a priority
+      inversion (hog (prio 30) preempting what it waited on); that backlog cost this job 1675
+      us. See the previous miss for the chain.
+      * 1675 us of this job's window went to finishing the previous job, which was itself
+        late because of PRIORITY_INVERSION (hog)
+      fix: Let the server inherit its client's priority: do not create the channel with
+      _NTO_CHF_FIXED_PRIORITY, or run the server above every thread that can preempt it. For
+      mutexes keep priority inheritance enabled (PTHREAD_PRIO_INHERIT).
+
+  Blame tree (where the job's time went)
+    job av_control[4947996:1] p60 ...........................   1903 us 100.0%
+    +- backlog: previous job late (PRIORITY_INVERSION hog) ..   1675 us  88.0%
+    +- self_execution av_control p60 ........................    175 us   9.2%
+    +- blocked_on_server av_actuator[4927513:1] .............     52 us   2.7%
+    |  `- server_execution av_actuator p60 ..................     52 us   2.7%
+    `- preempted_by av_actuator[4927513:1] p60 ..............      1 us   0.0%
+
+  Timeline +513.006 ms .. +515.138 ms   (1 column = 29.6 us)
+                                                   B                          D                                     X    
+  av_control[4947996:1] p60                    |MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM####R######RR####|
+  hog[4939803:1] p30                           |###############################################zzzzzzzzzzzzzzzzzzzzzzzzz|
+  av_actuator[4927513:1] p60                   |..........................................................###.....##...#|
+  av_fusion/fusion-worker[4915224:2] p20       |-----------------------------------------------########-----------------|
+  devb-eide/fsys_resmgr[65544:14] p10          |.....................................................................###|
+  ddocd/ddoc-resmgr[4837398:1] p60             |............................................................------##-RRR|
+  procnto-smp-instr/proc_pool_thread[1:14] p40 |........................................................................|
+  ddocd/ddoc-recorder[4837398:2] p40           |CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC-zzzz|
+  B job begin  D deadline (begin+budget)  X miss reported
+  # running  - ready (preempted)  S send-blocked  R reply-blocked  . receive/other wait  z sleep  M mutex/sem  ' ' no data
+
+Other misses (5):
+   +514.796 ms  av_control       2667 us / 800 us  top: PRIORITY_INVERSION 2017 us
+   +515.193 ms  av_control       1072 us / 800 us  top: PRIORITY_INVERSION 903 us
+   +524.700 ms  av_control       2572 us / 800 us  top: PRIORITY_INVERSION 2020 us
+   +524.860 ms  av_control       1739 us / 800 us  top: PRIORITY_INVERSION 1579 us
+   +525.033 ms  av_control        913 us / 800 us  top: PRIORITY_INVERSION 740 us
+
+Warnings:
+  - 1 line(s) not understood (kept out of the analysis)
+  first unparsed lines:
+    34733: " (0x00000a30 0x00000000 0x00000000)
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc check /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-204853/snaps/pipeline --expect PRIORITY_INVERSION
+snap-1.kev               6 misses  PRIORITY_INVERSION 6
+snap-2.kev              51 misses  PRIORITY_INVERSION 47, RELEASE_LATENCY 3, SLOW_SERVER 1
+snap-3.kev              51 misses  PRIORITY_INVERSION 49, SLOW_SERVER 1, RELEASE_LATENCY 1
+snap-4.kev              51 misses  PRIORITY_INVERSION 49, RELEASE_LATENCY 1, SELF_EXECUTION 1
+snap-5.kev              51 misses  PRIORITY_INVERSION 51
+mutex owner confirmed by the kernel trace in 73 of 73 mutex waits blamed (SYNC_MUTEX_LOCK owner field)
+expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 202/210 misses; 5 snapshot(s))

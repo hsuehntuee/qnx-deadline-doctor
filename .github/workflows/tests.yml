@@ -1,0 +1,30 @@
+# Host-side tests: parser, analyzer (incl. real QNX 8.0 trace fixtures), live mode, MCP, robustness.
+# The target C code needs the licensed QNX SDP 8.0 (qcc), so it is built and run in QEMU by
+# qemu/bringup.sh on a developer machine, not here.
+name: tests
+on:
+  push:
+    paths-ignore: ["docs/submission/media/**", "**.md"]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install --quiet "./host[dev]" pyflakes
+      - name: Lint (pyflakes)
+        run: python -m pyflakes host/src host/tools host/tests tools
+      - name: Test
+        working-directory: host
+        run: python -m pytest -q

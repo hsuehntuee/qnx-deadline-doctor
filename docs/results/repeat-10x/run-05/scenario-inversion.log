@@ -1,0 +1,118 @@
++ ssh -i /home/user/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o Port=2222 -o Port=2222 -o BatchMode=yes -o ConnectTimeout=10 root@127.0.0.1 S=inversion; rm -rf /tmp/ddoc/$S; cd ddoc && ./run_demo.sh -s -t 10 -d /tmp/ddoc/$S $S
+run_demo: starting ddocd (snapshots in /tmp/ddoc/inversion, log /tmp/ddoc/inversion/ddocd.log)
+run_demo: scenario 'inversion' for 10 s
+sensor_srv: serving /dev/name/local/ddoc_sensor (chid 1) at prio 10, 150 us/request, priority inheritance DISABLED (_NTO_CHF_FIXED_PRIORITY)
+hog: prio 30, 2 ms burst every 10 ms on CPU 0
+ctrl_loop: prio 60, period 1000 us, budget 800 us, compute 100 us, sensor ddoc_sensor, deadline id 1 (ddocd connected)
+ctrl_loop: done: cycles=9990 misses=2590 (25.93%) max=6697us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":27054103},"snapshots":5,"snapshot_dir":"/tmp/ddoc/inversion","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":93,"failed_snapshots":0,"cycles_per_sec":3061435260,"cpus":2,"now_cycles":3263371413816,"last_error":"","deadlines":[{"id":1,"name":"ctrl_loop","pid":27021339,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":2590,"max_us":6697,"last_us":425,"miss_notifications":98,"hist_log2_us":[0,0,0,0,0,0,0,0,6789,1072,1617,478,34,0,0,0,0,0,0,0,0,0,0,0],"windows":[[8,2680,251,56],[9,3284,249,61],[10,3709,250,79],[11,3013,251,66],[12,3346,249,74],[13,2650,250,58],[14,6174,250,73],[15,3439,250,64],[16,2626,250,57],[17,3433,254,61],[18,2872,246,58],[19,2939,249,58],[20,4852,251,84],[21,2670,250,59],[22,2580,250,62],[23,2983,252,54],[24,2609,249,58],[25,2624,251,58],[26,2651,248,57],[27,2728,252,57],[28,2546,248,54],[29,4765,251,83],[30,4192,249,60],[31,2576,253,60],[32,3207,247,70],[33,3024,252,72],[34,2901,248,69],[35,2826,251,61],[36,2962,249,67],[37,2698,251,64],[38,2811,249,61],[39,6697,250,93]]}]}
+
+=== snapshots in /tmp/ddoc/inversion (5 new) ===
+-rw-r--r--  1 root root     372 2026-12-10 13:03 /tmp/ddoc/inversion/snap-1.json
+-rw-r--r--  1 root root 1358489 2026-12-10 13:03 /tmp/ddoc/inversion/snap-1.kev
+-rw-r--r--  1 root root     372 2026-12-10 13:03 /tmp/ddoc/inversion/snap-2.json
+-rw-r--r--  1 root root 2883289 2026-12-10 13:03 /tmp/ddoc/inversion/snap-2.kev
+-rw-r--r--  1 root root     372 2026-12-10 13:03 /tmp/ddoc/inversion/snap-3.json
+-rw-r--r--  1 root root 2840937 2026-12-10 13:03 /tmp/ddoc/inversion/snap-3.kev
+-rw-r--r--  1 root root     372 2026-12-10 13:03 /tmp/ddoc/inversion/snap-4.json
+-rw-r--r--  1 root root 2927289 2026-12-10 13:03 /tmp/ddoc/inversion/snap-4.kev
+-rw-r--r--  1 root root     372 2026-12-10 13:03 /tmp/ddoc/inversion/snap-5.json
+-rw-r--r--  1 root root 2880809 2026-12-10 13:03 /tmp/ddoc/inversion/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/inversion
+RESULT scenario=inversion misses=2590 new_snapshots=5 ring=recording
+hog: exit after 1016 bursts
+sensor_srv[exit]: requests=9990 served_below_client_prio=9990 (inheritance OFF (-F)) work=1498500us max_client_prio=60
+run_demo: stopping ddocd
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc pull --target root@127.0.0.1:2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=/home/user/.ssh/id_ed25519 --remote-dir /tmp/ddoc/inversion --dest /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion/snap-1.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion/snap-2.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion/snap-3.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion/snap-4.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion/snap-5.kev
+5 new snapshot(s) in /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc analyze /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion/snap-1.kev --html /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion/snap-1.html --perfetto /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion/snap-1.perfetto.json
+wrote /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion/snap-1.html
+wrote /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion/snap-1.perfetto.json (open at https://ui.perfetto.dev)
+Deadline Doctor - QNX deadline-miss analysis
+============================================
+Trace    : /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion/snap-1.kev
+Span     : 502.214 ms, 2 CPU(s), 33035 events, 144 threads, 1556 IPC transactions
+Snapshot : seq 1  trigger=miss deadline=1 elapsed=2555 us  time=2026-12-10T13:03:27.830Z
+
+Deadlines
+  ID  NAME       THREAD                 BUDGET  JOBS  MISSES  MEAN    P99      MAX
+  1   ctrl_loop  ctrl_loop[27021339:1]  800 us  27    7       742 us  2546 us  2546 us
+
+VERDICT: ctrl_loop missed its deadline: 2546 us elapsed vs 800 us budget. Top cause: PRIORITY_INVERSION (2046 us, 80% of the job).
+
+MISS (snapshot trigger): ctrl_loop on ctrl_loop[27021339:1] prio 60
+-------------------------------------------------------------------
+  job window : +200.020 ms .. +202.566 ms
+  elapsed    : 2546 us vs budget 800 us  -> 1746 us over
+
+  Findings (ranked by blamed time)
+   1. PRIORITY_INVERSION       2046 us   80.4% of job   confidence: high
+      ctrl_loop (prio 60) was blocked while sensor_srv was serving it, and the server was
+      preempted for 2046 us by hog (prio 30) - a thread of LOWER priority than ctrl_loop.
+      Classic priority inversion.
+      * hog (prio 30) ran for 2046 us while sensor_srv (prio 10), which ctrl_loop (prio 60)
+        was waiting on, was READY
+      * sensor_srv served ctrl_loop's request at priority 10 (< 60) for 178 us: priority
+        inheritance looks disabled (channel created with _NTO_CHF_FIXED_PRIORITY?)
+      fix: Let the server inherit its client's priority: do not create the channel with
+      _NTO_CHF_FIXED_PRIORITY, or run the server above every thread that can preempt it. For
+      mutexes keep priority inheritance enabled (PTHREAD_PRIO_INHERIT).
+   2. RELEASE_LATENCY           157 us    6.2% of job   confidence: low
+      ctrl_loop (prio 60) was released 157 us before its wake-up (timer pulse) reached it:
+      timer / interrupt latency of the platform. Under QEMU this is mostly the virtual timer;
+      on hardware look at interrupt latency and timer resolution.
+      fix: Use a high-resolution timer (timer_settime with TIMER_TOLERANCE below the tick
+      size), keep interrupt latency low on the CPU that delivers the timer, and include the
+      platform's release jitter in the budget. Virtual machines add large timer latency.
+
+  Blame tree (where the job's time went)
+    job ctrl_loop[27021339:1] p60 ...............................   2546 us 100.0%
+    +- blocked_on_server sensor_srv[27009048:1] .................   2260 us  88.8%
+    |  +- preempted_by hog[27021337:1] p30 ......................   2046 us  80.4%
+    |  +- server_execution sensor_srv p10 .......................    178 us   7.0%
+    |  +- unaccounted ...........................................     19 us   0.7%
+    |  `- preempted_by procnto-smp-instr/clock_cpu_0[1:5] p254 ..     17 us   0.7%
+    +- release_latency (waiting for the timer pulse) ............    157 us   6.2%
+    +- self_execution ctrl_loop p60 .............................    118 us   4.6%
+    `- unaccounted ..............................................     11 us   0.4%
+
+  Timeline +199.867 ms .. +202.719 ms   (1 column = 39.6 us)
+                                                   B                    D                                           X    
+  ctrl_loop[27021339:1] p60                    |........#RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR######S|
+  sensor_srv[27009048:1] p10                   |........####----------------------------------------------------##------|
+  hog[27021337:1] p30                          |zzzzzzzzzzzzz####################################################zzzzzzz|
+  procnto-smp-instr/clock_cpu_0[1:5] p254      |iiiiiii#iiii#iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii|
+  ddocd/ddoc-resmgr[26931222:1] p60            |....................................................................---#|
+  procnto-smp-instr/proc_pool_thread[1:12] p60 |........................................................................|
+  ddocd/ddoc-recorder[26931222:2] p40          |CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC|
+  B job begin  D deadline (begin+budget)  X miss reported
+  # running  - ready (preempted)  S send-blocked  R reply-blocked  . receive/other wait  z sleep  M mutex/sem  ' ' no data
+
+Other misses (6):
+   +203.077 ms  ctrl_loop        2065 us / 800 us  top: PRIORITY_INVERSION 1656 us
+   +203.347 ms  ctrl_loop        1335 us / 800 us  top: PRIORITY_INVERSION 1065 us
+   +212.796 ms  ctrl_loop        1777 us / 800 us  top: PRIORITY_INVERSION 1426 us
+   +213.059 ms  ctrl_loop        1047 us / 800 us  top: PRIORITY_INVERSION 785 us
+   +222.785 ms  ctrl_loop        1762 us / 800 us  top: PRIORITY_INVERSION 1399 us
+   +223.145 ms  ctrl_loop        1134 us / 800 us  top: PRIORITY_INVERSION 773 us
+
+Warnings:
+  - 2 line(s) not understood (kept out of the analysis)
+  first unparsed lines:
+    35403: " (0x00000a30 0x00000000 0x00000000)
+    92740: " (0x0000000a 0x000cf896 0x0000000a)
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc check /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-210350/snaps/inversion --expect PRIORITY_INVERSION
+snap-1.kev               7 misses  PRIORITY_INVERSION 7
+snap-2.kev              51 misses  PRIORITY_INVERSION 49, SLOW_SERVER 1, INTERRUPT_LOAD 1
+snap-3.kev              51 misses  PRIORITY_INVERSION 43, RELEASE_LATENCY 3, UNCLASSIFIED 2, SLOW_SERVER 2, SELF_EXECUTION 1
+snap-4.kev              51 misses  PRIORITY_INVERSION 50, RELEASE_LATENCY 1
+snap-5.kev              51 misses  PRIORITY_INVERSION 50, RELEASE_LATENCY 1
+expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 199/211 misses; 5 snapshot(s))

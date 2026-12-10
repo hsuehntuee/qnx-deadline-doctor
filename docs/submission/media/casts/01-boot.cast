@@ -1,0 +1,10 @@
+{"version": 2, "width": 110, "height": 32, "timestamp": 1795486446, "title": "Boot QNX 8.0 in QEMU and run hello", "env": {"SHELL": "/bin/bash", "TERM": "xterm"}}
+[0.0, "i", "run_usernet.sh start"]
+[0.0, "o", "$ run_usernet.sh start\r\n"]
+[0.12, "o", "QEMU pid 96882; console log ~/qnx800-images/ddoc-x86_64/output/qemu.out\r\nssh: ssh -p 2222 root@127.0.0.1   (TARGET_IP=127.0.0.1 TARGET_PORT=2222 for the other scripts)\r\n"]
+[21.635, "i", "qnx uname -a"]
+[21.635, "o", "$ qnx uname -a\r\n"]
+[21.838, "o", "QNX ddoc-qemu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64\r\n"]
+[21.84, "i", "qnx ddoc/hello"]
+[21.84, "o", "$ qnx ddoc/hello\r\n"]
+[22.01, "o", "hello from QNX 8.0.0 (2026/10/30-09:10:05EDT) on x86pc\r\ncpus=2 cycles_per_sec=3036482151\r\nClockCycles() advances: yes\r\npid=704533 policy=2 priority=10 current=10\r\nTraceEvent(user string event): ok\r\n"]

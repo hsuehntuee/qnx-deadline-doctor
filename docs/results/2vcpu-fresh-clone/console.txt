@@ -1,0 +1,670 @@
+[bringup] logs in /tmp/final/bringup-logs/20261125-012851
+[bringup] stage env: PASS - KVM ok
+make: Entering directory '/tmp/final/target'
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -c -o build/x86_64/obj/lib/ddoc.o lib/ddoc.c
+rm -f build/x86_64/libddoc.a
+ntox86_64-ar rcs build/x86_64/libddoc.a build/x86_64/obj/lib/ddoc.o
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -c -o build/x86_64/obj/ddocd/ddocd.o ddocd/ddocd.c
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -c -o build/x86_64/obj/ddocd/resmgr.o ddocd/resmgr.c
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -c -o build/x86_64/obj/ddocd/recorder.o ddocd/recorder.c
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -c -o build/x86_64/obj/ddocd/state.o ddocd/state.c
+qcc -Vgcc_ntox86_64  -o build/x86_64/ddocd build/x86_64/obj/ddocd/ddocd.o build/x86_64/obj/ddocd/resmgr.o build/x86_64/obj/ddocd/recorder.o build/x86_64/obj/ddocd/state.o 
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -c -o build/x86_64/obj/demo/sensor_srv.o demo/sensor_srv.c
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -c -o build/x86_64/obj/demo/demo_common.o demo/demo_common.c
+qcc -Vgcc_ntox86_64  -o build/x86_64/sensor_srv build/x86_64/obj/demo/sensor_srv.o build/x86_64/obj/demo/demo_common.o 
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -c -o build/x86_64/obj/demo/ctrl_loop.o demo/ctrl_loop.c
+qcc -Vgcc_ntox86_64  -o build/x86_64/ctrl_loop build/x86_64/obj/demo/ctrl_loop.o build/x86_64/obj/demo/demo_common.o build/x86_64/libddoc.a 
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -c -o build/x86_64/obj/demo/hog.o demo/hog.c
+qcc -Vgcc_ntox86_64  -o build/x86_64/hog build/x86_64/obj/demo/hog.o build/x86_64/obj/demo/demo_common.o 
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -c -o build/x86_64/obj/demo/bulk_client.o demo/bulk_client.c
+qcc -Vgcc_ntox86_64  -o build/x86_64/bulk_client build/x86_64/obj/demo/bulk_client.o build/x86_64/obj/demo/demo_common.o 
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -c -o build/x86_64/obj/demo/hello.o demo/hello.c
+qcc -Vgcc_ntox86_64  -o build/x86_64/hello build/x86_64/obj/demo/hello.o 
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -DAV_ROLE=ROLE_SENSOR -c -o build/x86_64/obj/demo/av_sensor.o demo/av_node.c
+qcc -Vgcc_ntox86_64  -o build/x86_64/av_sensor build/x86_64/obj/demo/av_sensor.o build/x86_64/obj/demo/demo_common.o build/x86_64/libddoc.a 
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -DAV_ROLE=ROLE_FUSION -c -o build/x86_64/obj/demo/av_fusion.o demo/av_node.c
+qcc -Vgcc_ntox86_64  -o build/x86_64/av_fusion build/x86_64/obj/demo/av_fusion.o build/x86_64/obj/demo/demo_common.o build/x86_64/libddoc.a 
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -DAV_ROLE=ROLE_CONTROL -c -o build/x86_64/obj/demo/av_control.o demo/av_node.c
+qcc -Vgcc_ntox86_64  -o build/x86_64/av_control build/x86_64/obj/demo/av_control.o build/x86_64/obj/demo/demo_common.o build/x86_64/libddoc.a 
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -DAV_ROLE=ROLE_ACTUATOR -c -o build/x86_64/obj/demo/av_actuator.o demo/av_node.c
+qcc -Vgcc_ntox86_64  -o build/x86_64/av_actuator build/x86_64/obj/demo/av_actuator.o build/x86_64/obj/demo/demo_common.o build/x86_64/libddoc.a 
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -c -o build/x86_64/obj/demo/cv_offload.o demo/cv_offload.c
+qcc -Vgcc_ntox86_64  -o build/x86_64/cv_offload build/x86_64/obj/demo/cv_offload.o build/x86_64/obj/demo/demo_common.o build/x86_64/libddoc.a 
+qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -Iinclude -Idemo -Iddocd -std=c11 -O2 -g -Wall -Wextra -c -o build/x86_64/obj/stream/ddoc_stream.o stream/ddoc_stream.c
+qcc -Vgcc_ntox86_64  -o build/x86_64/ddoc_stream build/x86_64/obj/stream/ddoc_stream.o 
+cp scripts/run_demo.sh build/x86_64/run_demo.sh
+chmod 755 build/x86_64/run_demo.sh
+rm build/x86_64/obj/demo/av_fusion.o build/x86_64/obj/demo/av_control.o build/x86_64/obj/demo/av_sensor.o build/x86_64/obj/demo/av_actuator.o
+make: Leaving directory '/tmp/final/target'
+[bringup] stage build: PASS - 0 warning(s), see build.log
+make: Entering directory '/tmp/final/docs/codelab/src'
+qcc -Vgcc_ntox86_64 -O2 -Wall -o server server.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -o client client.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -o hog hog.c
+make: Leaving directory '/tmp/final/docs/codelab/src'
++ mkqnximage --type=qemu --arch=x86_64 --hostname=ddoc-qemu --ssh-ident=~/.ssh/id_ed25519.pub --data-size=512 --build --clean
+Generating output/build/mount_fs.sh
+Generating output/build/expandfs.sh
+Generating output/build/post_startup.sh
+Generating output/build/start_net.sh
+Generating output/build/startup.sh
+Generating output/build/passwd
+Generating output/build/group
+Generating output/build/shadow
+Generating output/build/ifs.build
+Generating output/build/system.build
+Generating output/build/data.build
+Generating output/build/qemu_options
+Building disk
+Generating system partition . . .
+Generating data partition . . .
+Generating ifs . . .
+Building boot partition . . .
+Building disk . . .
+Target type: qemu
+Architecture: x86_64
+Security: no
+Repositories:
+    
+    ~/qnx800/target/qnx
+
+Options with non-default values:
+
+--data-size='512'
+
+For full list of options, run "mkqnximage --options"
++ set +x
+
+Image ready in ~/qnx800-images/ddoc-x86_64
+Next:  ./run_image.sh        (console)   or   ./run_image.sh -b   (headless)
+[bringup] stage image: PASS - ~/qnx800-images/ddoc-x86_64
+[bringup] QEMU bridge not set up (needs sudo): booting with user-mode networking (run_usernet.sh)
+QEMU pid 138301; console log ~/qnx800-images/ddoc-x86_64/output/qemu.out
+ssh: ssh -p 2222 root@127.0.0.1   (TARGET_IP=127.0.0.1 TARGET_PORT=2222 for the other scripts)
+[bringup] stage boot: PASS - target 127.0.0.1 port 2222 reachable over ssh
+QNX ddoc-qemu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+hello from QNX 8.0.0 (2026/10/30-09:10:05EDT) on x86pc
+cpus=2 cycles_per_sec=2979580080
+ClockCycles() advances: yes
+pid=725013 policy=2 priority=10 current=10
+TraceEvent(user string event): ok
+--- tools
+tracelogger: /system/bin/tracelogger
+tee: /system/bin/tee
+slay: /system/bin/slay
+pidin: /proc/boot/pidin
+on: /proc/boot/on
+--- df
+/dev/hd0t179                515M       18M      497M       4%  /data/          
+--- pidin info
+CPU:X86_64 Release:8.0.0  FreeMem:860MB/1023MB BootTime:Nov 24 17:28:57 UTC 2026
+Processes: 22, Threads: 117
+Processor1: 721582 Intel 686 F6M186S2 2979MHz FPU 
+Processor2: 721582 Intel 686 F6M186S2 2979MHz FPU 
+[bringup] stage hello: PASS - hello from QNX 8.0.0 (2026/10/30-09:10:05EDT) on x86pc
+Deploying 13 files to root@127.0.0.1:ddoc/
+Done.  On the target:  cd ddoc && ./run_demo.sh inversion
+[bringup] stage deploy: PASS - to 127.0.0.1:ddoc
+[bringup] scenario healthy (expect none)
+run_demo: starting ddocd (snapshots in /tmp/ddoc/healthy, log /tmp/ddoc/healthy/ddocd.log)
+run_demo: scenario 'healthy' for 10 s
+sensor_srv: serving /dev/name/local/ddoc_sensor (chid 1) at prio 10, 150 us/request, priority inheritance enabled
+hog: prio 30, 2 ms burst every 10 ms on CPU 0
+ctrl_loop: prio 60, period 1000 us, budget 800 us, compute 100 us, sensor ddoc_sensor, deadline id 1 (ddocd connected)
+ctrl_loop: done: cycles=9990 misses=39 (0.39%) max=3145us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":1171479},"snapshots":4,"snapshot_dir":"/tmp/ddoc/healthy","last_snapshot":"snap-4.kev","post_ms":20,"cooldown_ms":2000,"triggers":4,"dropped_triggers":13,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":81413580959,"last_error":"","deadlines":[{"id":1,"name":"ctrl_loop","pid":1126427,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":39,"max_us":3145,"last_us":402,"miss_notifications":17,"hist_log2_us":[0,0,0,0,0,0,0,0,9554,413,18,5,0,0,0,0,0,0,0,0,0,0,0,0],"windows":[[8,722,250,0],[9,616,249,0],[10,1833,250,5],[11,758,251,0],[12,779,251,0],[13,2250,248,9],[14,783,250,0],[15,710,251,0],[16,621,251,0],[17,610,249,0],[18,817,250,1],[19,844,250,1],[20,1247,250,1],[21,1189,250,1],[22,572,250,0],[23,622,249,0],[24,674,251,0],[25,1255,250,3],[26,746,250,0],[27,979,249,2],[28,703,250,0],[29,634,251,0],[30,654,250,0],[31,2374,250,3],[32,639,249,0],[33,720,251,0],[34,571,250,0],[35,616,250,0],[36,3145,250,7],[37,661,250,0],[38,1046,249,2],[39,564,251,0]]}]}
+
+=== snapshots in /tmp/ddoc/healthy (4 new) ===
+-rw-r--r--  1 root root     367 2026-11-24 17:29 /tmp/ddoc/healthy/snap-1.json
+-rw-r--r--  1 root root 2705541 2026-11-24 17:29 /tmp/ddoc/healthy/snap-1.kev
+-rw-r--r--  1 root root     368 2026-11-24 17:29 /tmp/ddoc/healthy/snap-2.json
+-rw-r--r--  1 root root 2993093 2026-11-24 17:29 /tmp/ddoc/healthy/snap-2.kev
+-rw-r--r--  1 root root     367 2026-11-24 17:29 /tmp/ddoc/healthy/snap-3.json
+-rw-r--r--  1 root root 3424629 2026-11-24 17:29 /tmp/ddoc/healthy/snap-3.kev
+-rw-r--r--  1 root root     367 2026-11-24 17:29 /tmp/ddoc/healthy/snap-4.json
+-rw-r--r--  1 root root 3310133 2026-11-24 17:29 /tmp/ddoc/healthy/snap-4.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/healthy
+RESULT scenario=healthy misses=39 new_snapshots=4 ring=recording
+sensor_srv[exit]: requests=9990 served_below_client_prio=0 (inheritance on) work=1498500us max_client_prio=60
+hog: exit after 1005 bursts
+run_demo: stopping ddocd
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/healthy/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/healthy/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/healthy/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/healthy/snap-4.kev
+4 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/healthy
+snap-1.kev               1 misses  RELEASE_LATENCY 1
+snap-2.kev              16 misses  RELEASE_LATENCY 11, SLOW_SERVER 3, SELF_EXECUTION 1, UNCLASSIFIED 1
+snap-3.kev               5 misses  RELEASE_LATENCY 4, SLOW_SERVER 1
+snap-4.kev               5 misses  RELEASE_LATENCY 4, SLOW_SERVER 1
+expect absent interference: PASS (27 miss(es); top findings: RELEASE_LATENCY x20, SELF_EXECUTION x1, SLOW_SERVER x5, UNCLASSIFIED x1)
+[bringup]   -> PASS RESULT scenario=healthy misses=39 new_snapshots=4 ring=recording; expect absent interference: PASS (27 miss(es); top findings: RELEASE_LATENCY x20, SELF_EXECUTION x1, SLOW_SERVER x5, UNCLASSIFIED x1)
+[bringup] scenario inversion (expect PRIORITY_INVERSION)
+run_demo: starting ddocd (snapshots in /tmp/ddoc/inversion, log /tmp/ddoc/inversion/ddocd.log)
+run_demo: scenario 'inversion' for 10 s
+sensor_srv: serving /dev/name/local/ddoc_sensor (chid 1) at prio 10, 150 us/request, priority inheritance DISABLED (_NTO_CHF_FIXED_PRIORITY)
+hog: prio 30, 2 ms burst every 10 ms on CPU 0
+ctrl_loop: prio 60, period 1000 us, budget 800 us, compute 100 us, sensor ddoc_sensor, deadline id 1 (ddocd connected)
+ctrl_loop: done: cycles=9990 misses=2733 (27.36%) max=8684us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":1814552},"snapshots":5,"snapshot_dir":"/tmp/ddoc/inversion","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":92,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":148198745030,"last_error":"","deadlines":[{"id":1,"name":"ctrl_loop","pid":1781787,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":2733,"max_us":8684,"last_us":361,"miss_notifications":97,"hist_log2_us":[0,0,0,0,0,0,0,0,5644,1944,1190,1135,76,1,0,0,0,0,0,0,0,0,0,0],"windows":[[9,2220,250,54],[10,8684,243,70],[11,7336,257,72],[12,5747,250,70],[13,2330,250,58],[14,2948,250,55],[15,2602,250,57],[16,3254,250,62],[17,2618,250,62],[18,2618,250,66],[19,2468,250,57],[20,7843,250,91],[21,2664,250,63],[22,2414,250,58],[23,2400,250,64],[24,3089,250,56],[25,2990,250,61],[26,2664,250,60],[27,2366,250,59],[28,2592,250,60],[29,3974,250,82],[30,3840,250,63],[31,2621,250,65],[32,3198,250,62],[33,2446,250,65],[34,2820,250,68],[35,2987,250,63],[36,3071,250,77],[37,2704,250,87],[38,5377,250,87],[39,6378,250,125],[40,361,1,0]]}]}
+
+=== snapshots in /tmp/ddoc/inversion (5 new) ===
+-rw-r--r--  1 root root     369 2026-11-24 17:29 /tmp/ddoc/inversion/snap-1.json
+-rw-r--r--  1 root root 1400137 2026-11-24 17:29 /tmp/ddoc/inversion/snap-1.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:29 /tmp/ddoc/inversion/snap-2.json
+-rw-r--r--  1 root root 2939481 2026-11-24 17:29 /tmp/ddoc/inversion/snap-2.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:29 /tmp/ddoc/inversion/snap-3.json
+-rw-r--r--  1 root root 2868073 2026-11-24 17:29 /tmp/ddoc/inversion/snap-3.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:29 /tmp/ddoc/inversion/snap-4.json
+-rw-r--r--  1 root root 2895625 2026-11-24 17:29 /tmp/ddoc/inversion/snap-4.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:29 /tmp/ddoc/inversion/snap-5.json
+-rw-r--r--  1 root root 3005065 2026-11-24 17:29 /tmp/ddoc/inversion/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/inversion
+RESULT scenario=inversion misses=2733 new_snapshots=5 ring=recording
+hog: exit after 1040 bursts
+sensor_srv[exit]: requests=9990 served_below_client_prio=9990 (inheritance OFF (-F)) work=1498500us max_client_prio=60
+run_demo: stopping ddocd
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/inversion/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/inversion/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/inversion/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/inversion/snap-4.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/inversion/snap-5.kev
+5 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/inversion
+snap-1.kev               7 misses  PRIORITY_INVERSION 7
+snap-2.kev              51 misses  PRIORITY_INVERSION 49, RELEASE_LATENCY 2
+snap-3.kev              51 misses  PRIORITY_INVERSION 43, RELEASE_LATENCY 6, UNCLASSIFIED 2
+snap-4.kev              51 misses  PRIORITY_INVERSION 48, RELEASE_LATENCY 2, SLOW_SERVER 1
+snap-5.kev              51 misses  PRIORITY_INVERSION 46, RELEASE_LATENCY 3, SLOW_SERVER 2
+expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 193/211 misses; 5 snapshot(s))
+[bringup]   -> PASS RESULT scenario=inversion misses=2733 new_snapshots=5 ring=recording; expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 193/211 misses; 5 snapshot(s))
+[bringup] scenario hol (expect HEAD_OF_LINE_BLOCKING)
+run_demo: starting ddocd (snapshots in /tmp/ddoc/hol, log /tmp/ddoc/hol/ddocd.log)
+run_demo: scenario 'hol' for 10 s
+sensor_srv: serving /dev/name/local/ddoc_sensor (chid 1) at prio 10, 150 us/request, priority inheritance enabled
+bulk_client: prio 10, 2000 us requests every 5000 us
+ctrl_loop: prio 60, period 1000 us, budget 800 us, compute 100 us, sensor ddoc_sensor, deadline id 1 (ddocd connected)
+ctrl_loop: done: cycles=9990 misses=2916 (29.19%) max=7471us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":2617370},"snapshots":5,"snapshot_dir":"/tmp/ddoc/hol","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":90,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":217443045760,"last_error":"","deadlines":[{"id":1,"name":"ctrl_loop","pid":2547739,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":2916,"max_us":7471,"last_us":334,"miss_notifications":95,"hist_log2_us":[0,0,0,0,0,0,0,0,6215,1381,1249,1139,6,0,0,0,0,0,0,0,0,0,0,0],"windows":[[8,2834,248,74],[9,3263,252,79],[10,2707,250,73],[11,3174,250,77],[12,2598,250,66],[13,4392,250,76],[14,2786,250,75],[15,2367,250,67],[16,2680,250,76],[17,2503,249,67],[18,2638,250,72],[19,2775,251,75],[20,2741,250,79],[21,2367,249,66],[22,2713,251,74],[23,2624,249,70],[24,2708,251,74],[25,2504,250,79],[26,2510,248,65],[27,2773,252,76],[28,2978,250,74],[29,2429,250,72],[30,3327,250,75],[31,2788,250,69],[32,2447,250,65],[33,2725,248,70],[34,2620,252,73],[35,2657,249,69],[36,2753,251,76],[37,2626,248,66],[38,7471,252,76],[39,2445,250,72]]}]}
+
+=== snapshots in /tmp/ddoc/hol (5 new) ===
+-rw-r--r--  1 root root     369 2026-11-24 17:29 /tmp/ddoc/hol/snap-1.json
+-rw-r--r--  1 root root 1392269 2026-11-24 17:29 /tmp/ddoc/hol/snap-1.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/hol/snap-2.json
+-rw-r--r--  1 root root 2980877 2026-11-24 17:30 /tmp/ddoc/hol/snap-2.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/hol/snap-3.json
+-rw-r--r--  1 root root 2957213 2026-11-24 17:30 /tmp/ddoc/hol/snap-3.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/hol/snap-4.json
+-rw-r--r--  1 root root 3004429 2026-11-24 17:30 /tmp/ddoc/hol/snap-4.kev
+-rw-r--r--  1 root root     370 2026-11-24 17:30 /tmp/ddoc/hol/snap-5.json
+-rw-r--r--  1 root root 2994013 2026-11-24 17:30 /tmp/ddoc/hol/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/hol
+RESULT scenario=hol misses=2916 new_snapshots=5 ring=recording
+sensor_srv[exit]: requests=11160 served_below_client_prio=0 (inheritance on) work=3838500us max_client_prio=60
+bulk_client: exit after 1170 requests
+run_demo: stopping ddocd
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-4.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/hol/snap-5.kev
+5 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/hol
+snap-1.kev              10 misses  HEAD_OF_LINE_BLOCKING 9, SLOW_SERVER 1
+snap-2.kev              51 misses  HEAD_OF_LINE_BLOCKING 49, RELEASE_LATENCY 2
+snap-3.kev              51 misses  HEAD_OF_LINE_BLOCKING 49, UNCLASSIFIED 2
+snap-4.kev              51 misses  HEAD_OF_LINE_BLOCKING 48, RELEASE_LATENCY 2, SLOW_SERVER 1
+snap-5.kev              51 misses  HEAD_OF_LINE_BLOCKING 51
+expect HEAD_OF_LINE_BLOCKING: PASS (HEAD_OF_LINE_BLOCKING in 206/214 misses; 5 snapshot(s))
+[bringup]   -> PASS RESULT scenario=hol misses=2916 new_snapshots=5 ring=recording; expect HEAD_OF_LINE_BLOCKING: PASS (HEAD_OF_LINE_BLOCKING in 206/214 misses; 5 snapshot(s))
+[bringup] scenario preempt (expect PREEMPTION)
+run_demo: starting ddocd (snapshots in /tmp/ddoc/preempt, log /tmp/ddoc/preempt/ddocd.log)
+run_demo: scenario 'preempt' for 10 s
+sensor_srv: serving /dev/name/local/ddoc_sensor (chid 1) at prio 10, 150 us/request, priority inheritance enabled
+hog: prio 70, 3 ms burst every 50 ms on CPU 0
+ctrl_loop: prio 60, period 1000 us, budget 800 us, compute 100 us, sensor ddoc_sensor, deadline id 1 (ddocd connected)
+ctrl_loop: done: cycles=9990 misses=878 (8.79%) max=12253us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":3383320},"snapshots":5,"snapshot_dir":"/tmp/ddoc/preempt","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":89,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":286190275904,"last_error":"","deadlines":[{"id":1,"name":"ctrl_loop","pid":3330075,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":878,"max_us":12253,"last_us":347,"miss_notifications":94,"hist_log2_us":[0,0,0,0,0,0,0,0,8646,493,383,442,10,16,0,0,0,0,0,0,0,0,0,0],"windows":[[9,3426,250,21],[10,3445,251,21],[11,3552,249,20],[12,3470,250,21],[13,5141,250,30],[14,3439,250,20],[15,3410,250,20],[16,3675,250,20],[17,3517,250,20],[18,3793,250,21],[19,3515,250,22],[20,3503,250,20],[21,3391,250,23],[22,3494,251,20],[23,3656,249,20],[24,3413,251,33],[25,3466,249,22],[26,3427,250,20],[27,3443,250,21],[28,3545,250,20],[29,3409,250,22],[30,3520,250,21],[31,3460,250,20],[32,3778,250,21],[33,3464,250,22],[34,3544,250,21],[35,3423,250,20],[36,3409,250,20],[37,3580,250,21],[38,3473,250,20],[39,3563,250,25],[40,347,1,0]]}]}
+
+=== snapshots in /tmp/ddoc/preempt (5 new) ===
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/preempt/snap-1.json
+-rw-r--r--  1 root root 1452965 2026-11-24 17:30 /tmp/ddoc/preempt/snap-1.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/preempt/snap-2.json
+-rw-r--r--  1 root root 2724869 2026-11-24 17:30 /tmp/ddoc/preempt/snap-2.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/preempt/snap-3.json
+-rw-r--r--  1 root root 2807333 2026-11-24 17:30 /tmp/ddoc/preempt/snap-3.kev
+-rw-r--r--  1 root root     369 2026-11-24 17:30 /tmp/ddoc/preempt/snap-4.json
+-rw-r--r--  1 root root 2858933 2026-11-24 17:30 /tmp/ddoc/preempt/snap-4.kev
+-rw-r--r--  1 root root     370 2026-11-24 17:30 /tmp/ddoc/preempt/snap-5.json
+-rw-r--r--  1 root root 2858037 2026-11-24 17:30 /tmp/ddoc/preempt/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/preempt
+RESULT scenario=preempt misses=878 new_snapshots=5 ring=recording
+hog: exit after 211 bursts
+sensor_srv[exit]: requests=9990 served_below_client_prio=0 (inheritance on) work=1498500us max_client_prio=60
+run_demo: stopping ddocd
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-4.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/preempt/snap-5.kev
+5 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/preempt
+snap-1.kev               5 misses  PREEMPTION 4, SLOW_SERVER 1
+snap-2.kev              51 misses  PREEMPTION 45, SELF_EXECUTION 6
+snap-3.kev              51 misses  PREEMPTION 47, SLOW_SERVER 3, RELEASE_LATENCY 1
+snap-4.kev              51 misses  PREEMPTION 49, RELEASE_LATENCY 2
+snap-5.kev              51 misses  PREEMPTION 48, RELEASE_LATENCY 2, SLOW_SERVER 1
+expect PREEMPTION: PASS (PREEMPTION in 193/209 misses; 5 snapshot(s))
+[bringup]   -> PASS RESULT scenario=preempt misses=878 new_snapshots=5 ring=recording; expect PREEMPTION: PASS (PREEMPTION in 193/209 misses; 5 snapshot(s))
+[bringup] scenario pipeline-ok (expect none)
+run_demo: starting ddocd (snapshots in /tmp/ddoc/pipeline-ok, log /tmp/ddoc/pipeline-ok/ddocd.log)
+run_demo: scenario 'pipeline-ok' for 10 s
+av_fusion: prio 20, 1500 us preprocessing + 400 us in the world-model mutex (protocol PTHREAD_PRIO_INHERIT)
+av_actuator: prio 55, 50 us per command
+av_sensor: prio 50, period 5000 us
+hog: prio 30, 2 ms burst every 5 ms on CPU 0
+av_control: prio 60, period 1000 us, deadline-monitored by libddoc
+av_control: done: cycles=9990 misses=91 (0.91%) max=10078us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":4157463},"snapshots":4,"snapshot_dir":"/tmp/ddoc/pipeline-ok","last_snapshot":"snap-4.kev","post_ms":20,"cooldown_ms":2000,"triggers":4,"dropped_triggers":30,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":353006038384,"last_error":"","deadlines":[{"id":1,"name":"av_control","pid":4132892,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":91,"max_us":10078,"last_us":228,"miss_notifications":34,"hist_log2_us":[0,0,0,0,0,0,0,6194,3025,724,20,13,7,7,0,0,0,0,0,0,0,0,0,0],"windows":[[8,632,250,0],[9,744,250,0],[10,639,250,0],[11,932,250,1],[12,3589,250,10],[13,848,250,1],[14,1076,250,2],[15,824,250,1],[16,1044,250,2],[17,1933,250,4],[18,951,250,2],[19,1030,250,2],[20,3686,250,5],[21,786,250,0],[22,863,250,1],[23,802,250,1],[24,890,250,3],[25,780,250,0],[26,793,250,0],[27,932,250,5],[28,2926,250,6],[29,830,250,3],[30,775,251,0],[31,860,249,1],[32,1350,250,2],[33,900,250,4],[34,692,250,0],[35,705,250,0],[36,733,250,0],[37,758,250,0],[38,804,250,1],[39,771,250,0]]}]}
+
+=== snapshots in /tmp/ddoc/pipeline-ok (4 new) ===
+-rw-r--r--  1 root root     371 2026-11-24 17:30 /tmp/ddoc/pipeline-ok/snap-1.json
+-rw-r--r--  1 root root 1970205 2026-11-24 17:30 /tmp/ddoc/pipeline-ok/snap-1.kev
+-rw-r--r--  1 root root     370 2026-11-24 17:30 /tmp/ddoc/pipeline-ok/snap-2.json
+-rw-r--r--  1 root root 3857677 2026-11-24 17:30 /tmp/ddoc/pipeline-ok/snap-2.kev
+-rw-r--r--  1 root root     370 2026-11-24 17:30 /tmp/ddoc/pipeline-ok/snap-3.json
+-rw-r--r--  1 root root 4183309 2026-11-24 17:30 /tmp/ddoc/pipeline-ok/snap-3.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:30 /tmp/ddoc/pipeline-ok/snap-4.json
+-rw-r--r--  1 root root 3344333 2026-11-24 17:30 /tmp/ddoc/pipeline-ok/snap-4.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/pipeline-ok
+RESULT scenario=pipeline-ok misses=91 new_snapshots=4 ring=recording
+av_sensor: sent 1999 frames
+hog: exit after 2005 bursts
+run_demo: stopping ddocd
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline-ok/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline-ok/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline-ok/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline-ok/snap-4.kev
+4 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/pipeline-ok
+snap-1.kev               1 misses  SLOW_SERVER 1
+snap-2.kev              30 misses  SELF_EXECUTION 24, RELEASE_LATENCY 3, SLOW_SERVER 2, INTERRUPT_LOAD 1
+snap-3.kev              17 misses  RELEASE_LATENCY 8, SLOW_SERVER 7, INTERRUPT_LOAD 2
+snap-4.kev              17 misses  SLOW_SERVER 11, RELEASE_LATENCY 5, INTERRUPT_LOAD 1
+expect absent interference: PASS (65 miss(es); top findings: INTERRUPT_LOAD x4, RELEASE_LATENCY x16, SELF_EXECUTION x24, SLOW_SERVER x21)
+[bringup]   -> PASS RESULT scenario=pipeline-ok misses=91 new_snapshots=4 ring=recording; expect absent interference: PASS (65 miss(es); top findings: INTERRUPT_LOAD x4, RELEASE_LATENCY x16, SELF_EXECUTION x24, SLOW_SERVER x21)
+[bringup] scenario pipeline (expect PRIORITY_INVERSION)
+run_demo: starting ddocd (snapshots in /tmp/ddoc/pipeline, log /tmp/ddoc/pipeline/ddocd.log)
+run_demo: scenario 'pipeline' for 10 s
+av_fusion: prio 20, 1500 us preprocessing + 400 us in the world-model mutex (protocol PTHREAD_PRIO_NONE - no priority inheritance)
+av_actuator: prio 55, 50 us per command
+av_sensor: prio 50, period 5000 us
+hog: prio 30, 2 ms burst every 5 ms on CPU 0
+av_control: prio 60, period 1000 us, deadline-monitored by libddoc
+av_control: done: cycles=9990 misses=2777 (27.80%) max=15625us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":4878364},"snapshots":5,"snapshot_dir":"/tmp/ddoc/pipeline","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":88,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":422277618126,"last_error":"","deadlines":[{"id":1,"name":"av_control","pid":4796444,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":2777,"max_us":15625,"last_us":229,"miss_notifications":93,"hist_log2_us":[0,0,0,0,0,0,0,4024,1655,1750,1280,1181,83,17,0,0,0,0,0,0,0,0,0,0],"windows":[[9,2471,250,80],[10,2407,250,78],[11,15625,252,57],[12,2590,250,67],[13,2509,250,78],[14,2403,250,66],[15,3692,250,59],[16,2863,249,58],[17,4966,247,80],[18,6786,254,98],[19,5035,250,81],[20,7930,250,88],[21,8429,250,99],[22,6729,250,86],[23,5053,250,72],[24,3481,250,20],[25,2551,250,57],[26,2461,250,65],[27,4243,250,81],[28,2460,250,93],[29,2406,250,68],[30,2403,250,81],[31,3920,250,72],[32,2405,250,80],[33,2393,250,62],[34,2562,250,83],[35,4211,250,72],[36,2414,250,85],[37,2608,250,80],[38,2376,250,70],[39,2421,250,69],[40,229,1,0]]}]}
+
+=== snapshots in /tmp/ddoc/pipeline (5 new) ===
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-1.json
+-rw-r--r--  1 root root 2054135 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-1.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-2.json
+-rw-r--r--  1 root root 3036167 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-2.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-3.json
+-rw-r--r--  1 root root 3077479 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-3.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-4.json
+-rw-r--r--  1 root root 3193879 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-4.kev
+-rw-r--r--  1 root root     372 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-5.json
+-rw-r--r--  1 root root 3099927 2026-11-24 17:31 /tmp/ddoc/pipeline/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/pipeline
+RESULT scenario=pipeline misses=2777 new_snapshots=5 ring=recording
+av_sensor: sent 2130 frames
+hog: exit after 2104 bursts
+run_demo: stopping ddocd
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-4.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/pipeline/snap-5.kev
+5 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/pipeline
+snap-1.kev               4 misses  PRIORITY_INVERSION 4
+snap-2.kev              51 misses  PRIORITY_INVERSION 48, RELEASE_LATENCY 2, SLOW_SERVER 1
+snap-3.kev              51 misses  PRIORITY_INVERSION 50, SLOW_SERVER 1
+snap-4.kev              51 misses  PRIORITY_INVERSION 17, RELEASE_LATENCY 12, SELF_EXECUTION 11, SLOW_SERVER 7, PREEMPTION 2, UNCLASSIFIED 1, INTERRUPT_LOAD 1
+snap-5.kev              51 misses  PRIORITY_INVERSION 51
+expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 170/208 misses; 5 snapshot(s))
+[bringup]   -> PASS RESULT scenario=pipeline misses=2777 new_snapshots=5 ring=recording; expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 170/208 misses; 5 snapshot(s))
+[bringup] scenario condvar-ok (expect none)
+run_demo: starting ddocd (snapshots in /tmp/ddoc/condvar-ok, log /tmp/ddoc/condvar-ok/ddocd.log)
+run_demo: scenario 'condvar-ok' for 10 s
+hog: prio 30, 2 ms burst every 10 ms on CPU 0
+cv_offload: planner prio 60, period 1000 us, budget 800 us; path-worker prio 60, 200 us per request (handoff by condition variable)
+cv_planner: done: cycles=9990 misses=91 (0.91%) max=8070us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":5632023},"snapshots":4,"snapshot_dir":"/tmp/ddoc/condvar-ok","last_snapshot":"snap-4.kev","post_ms":20,"cooldown_ms":2000,"triggers":4,"dropped_triggers":22,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":491822623870,"last_error":"","deadlines":[{"id":1,"name":"cv_planner","pid":5603354,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":91,"max_us":8070,"last_us":551,"miss_notifications":26,"hist_log2_us":[0,0,0,0,0,0,0,0,8882,1046,24,11,27,0,0,0,0,0,0,0,0,0,0,0],"windows":[[9,713,251,0],[10,988,249,1],[11,678,250,0],[12,5116,250,11],[13,1148,251,2],[14,873,249,1],[15,653,250,0],[16,731,250,0],[17,579,250,0],[18,600,250,0],[19,628,250,0],[20,3523,250,7],[21,836,250,1],[22,902,250,1],[23,1060,250,1],[24,1441,250,6],[25,1201,250,3],[26,979,250,2],[27,676,250,0],[28,1083,251,2],[29,711,249,0],[30,846,250,2],[31,1549,250,4],[32,688,251,0],[33,787,249,0],[34,656,251,0],[35,1082,249,2],[36,1678,250,4],[37,1861,250,2],[38,667,250,0],[39,809,250,1],[40,551,1,0]]}]}
+
+=== snapshots in /tmp/ddoc/condvar-ok (4 new) ===
+-rw-r--r--  1 root root     370 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-1.json
+-rw-r--r--  1 root root 2120091 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-1.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-2.json
+-rw-r--r--  1 root root 3066075 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-2.kev
+-rw-r--r--  1 root root     370 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-3.json
+-rw-r--r--  1 root root 2830875 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-3.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-4.json
+-rw-r--r--  1 root root 4162603 2026-11-24 17:31 /tmp/ddoc/condvar-ok/snap-4.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/condvar-ok
+RESULT scenario=condvar-ok misses=91 new_snapshots=4 ring=recording
+hog: exit after 1003 bursts
+run_demo: stopping ddocd
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok/snap-4.kev
+4 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/condvar-ok
+snap-1.kev               1 misses  RELEASE_LATENCY 1
+snap-2.kev              16 misses  SELF_EXECUTION 9, RELEASE_LATENCY 5, SLOW_SERVER 2
+snap-3.kev               9 misses  RELEASE_LATENCY 7, SLOW_SERVER 2
+snap-4.kev              15 misses  RELEASE_LATENCY 12, SLOW_SERVER 3
+expect absent interference: PASS (41 miss(es); top findings: RELEASE_LATENCY x25, SELF_EXECUTION x9, SLOW_SERVER x7)
+[bringup]   -> PASS RESULT scenario=condvar-ok misses=91 new_snapshots=4 ring=recording; expect absent interference: PASS (41 miss(es); top findings: RELEASE_LATENCY x25, SELF_EXECUTION x9, SLOW_SERVER x7)
+[bringup] scenario condvar (expect PRIORITY_INVERSION)
+run_demo: starting ddocd (snapshots in /tmp/ddoc/condvar, log /tmp/ddoc/condvar/ddocd.log)
+run_demo: scenario 'condvar' for 10 s
+hog: prio 30, 2 ms burst every 10 ms on CPU 0
+cv_offload: planner prio 60, period 1000 us, budget 800 us; path-worker prio 20, 200 us per request (handoff by condition variable)
+cv_planner: done: cycles=9990 misses=2505 (25.08%) max=9444us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":6258711},"snapshots":5,"snapshot_dir":"/tmp/ddoc/condvar","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":93,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":557937012309,"last_error":"","deadlines":[{"id":1,"name":"cv_planner","pid":6230041,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":2505,"max_us":9444,"last_us":447,"miss_notifications":98,"hist_log2_us":[0,0,0,0,0,0,0,0,6099,1578,1138,1094,77,4,0,0,0,0,0,0,0,0,0,0],"windows":[[8,3591,250,60],[9,2656,250,61],[10,7220,250,89],[11,2316,250,53],[12,3066,250,59],[13,4987,250,65],[14,2479,250,59],[15,2445,250,61],[16,2268,249,58],[17,2337,251,56],[18,2270,250,56],[19,2208,250,57],[20,4738,250,79],[21,4183,250,65],[22,4357,250,61],[23,2569,250,56],[24,2188,250,56],[25,3394,250,61],[26,2465,250,58],[27,2186,250,58],[28,2203,250,56],[29,9444,250,98],[30,2439,250,55],[31,2205,250,54],[32,2235,250,55],[33,2252,250,61],[34,2457,250,57],[35,2211,250,57],[36,2547,250,55],[37,2567,250,58],[38,2242,250,57],[39,8020,250,102]]}]}
+
+=== snapshots in /tmp/ddoc/condvar (5 new) ===
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/condvar/snap-1.json
+-rw-r--r--  1 root root 1145685 2026-11-24 17:31 /tmp/ddoc/condvar/snap-1.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/condvar/snap-2.json
+-rw-r--r--  1 root root 2600789 2026-11-24 17:31 /tmp/ddoc/condvar/snap-2.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/condvar/snap-3.json
+-rw-r--r--  1 root root 2576229 2026-11-24 17:31 /tmp/ddoc/condvar/snap-3.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:32 /tmp/ddoc/condvar/snap-4.json
+-rw-r--r--  1 root root 2513781 2026-11-24 17:32 /tmp/ddoc/condvar/snap-4.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:32 /tmp/ddoc/condvar/snap-5.json
+-rw-r--r--  1 root root 2680853 2026-11-24 17:32 /tmp/ddoc/condvar/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/condvar
+RESULT scenario=condvar misses=2505 new_snapshots=5 ring=recording
+hog: exit after 1040 bursts
+run_demo: stopping ddocd
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-4.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-5.kev
+5 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/condvar
+snap-1.kev               8 misses  SLOW_SERVER 3, RELEASE_LATENCY 3, UNCLASSIFIED 2
+snap-2.kev              51 misses  PRIORITY_INVERSION 50, SLOW_SERVER 1
+snap-3.kev              51 misses  PRIORITY_INVERSION 51
+snap-4.kev              51 misses  PRIORITY_INVERSION 47, RELEASE_LATENCY 3, UNCLASSIFIED 1
+snap-5.kev              51 misses  PRIORITY_INVERSION 50, RELEASE_LATENCY 1
+expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 198/212 misses; trigger miss: UNCLASSIFIED; 5 snapshot(s))
+[bringup]   -> PASS RESULT scenario=condvar misses=2505 new_snapshots=5 ring=recording; expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 198/212 misses; trigger miss: UNCLASSIFIED; 5 snapshot(s))
+[bringup] stage scenarios: PASS - healthy inversion hol preempt pipeline-ok pipeline condvar-ok condvar
+ddoc calibrate - /tmp/final/bringup-logs/20261125-012851/snaps/inversion/snap-1.txt
+
+  [PASS] A6       event lines recognised
+                  34150 events from 98499 lines; 2 line(s) not understood
+  [PASS] A6/A7    timestamp form
+                  full-width timestamps (c:0x%016c, or QNX 8.0's wide t: form)
+  [PASS] A4       cycle rate in header
+                  2979580080 cycles/s
+  [PASS] A5       CPU count in header
+                  2 CPU(s)
+  [PASS] A11      THREAD TH<STATE> events carry pid/tid
+                  11801 state events, 100% with pid+tid; states seen: CONDVAR, DEAD, INTR, JOIN, MUON_MUTEX, MUTEX, NANOSLEEP, READY, RECEIVE, REPLY, RUNNING, SEM, SEND, SEND_NOTIFY, SIGSUSPEND, SIGWAITINFO
+  [PASS] A12      wide-mode priority on thread events
+                  100% of state events have a priority
+  [PASS] A13      THRUNNING on every context switch
+                  4586 THRUNNING events; 0 switch-outs had to be inferred (0%)
+  [PASS] A14      procnto idle threads (pid 1, prio 0)
+                  2 idle thread(s) recognised
+  [PASS] A15      process / thread names
+                  135/144 threads have a process name, 95 a thread name
+  [PASS] A16      COMM SND_MESSAGE in client context
+                  1602 send events, 100% attributed to a running thread
+  [PASS] A17      COMM REC_MESSAGE in server context
+                  1602 receive events
+  [PASS] A18      reply events
+                  1601 KER_CALL reply + 1601 COMM reply events
+  [PASS] A16-A19  MsgSend transactions reconstructed
+                  1602 transactions, 1601 complete (100%), 0 superseded (rcvid reused before a reply: suggests the reply event is not being recognised)
+  [PASS] A21      interrupts (QNX 8.0 interrupt threads)
+                  100 INT_DELIVER events; 11 interrupt thread(s): devb-eide, devc-ser8250, io-sock/virtio_pci0, procnto-smp-instr/clock_cpu_0 - their running time counts as INTERRUPT_LOAD
+  [PASS] A22/A24  simple user events decoded
+                  78 user events; codes 900=25 901=18 902=7 903=1 910=2; 0 without a code
+  [PASS] A22      d0/d1 integers on 900-902
+                  100% of 50 events have both d0 and d1
+  [PASS] A23/A25  REGISTER string events
+                  2/2 carry an 'id=' string; first: 'id=1 name=ctrl_loop budget_us=800 pid=1781787 tid=1'
+  [PASS] A25      user events attributed to the emitting thread
+                  100% of 900-902 events
+  [PASS] A25      jobs reconstructed (begin/end paired, thread has a timeline)
+                  25 jobs, 25 with a traced begin, 25 on a thread with state data; 7 miss(es) analyzed
+  [PASS] A26      sidecar end_cycles matched a miss
+                  trigger miss located in the trace
+
+Event names not in semantics.py (top 25 of 101):
+     1725  KER_EXIT:MSG_RECEIVEV
+     1465  KER_EXIT:MSG_REPLYV
+      982  SYSTEM:SEND_IPI_64
+      895  KER_EXIT:MSG_SENDV
+      713  KER_EXIT:MSG_SENDVNC
+      434  KER_CALL:CONNECT_DETACH
+      434  KER_EXIT:CONNECT_DETACH
+      340  SYSTEM:IPI_64
+      335  KER_CALL:CONNECT_ATTACH
+      335  KER_EXIT:CONNECT_ATTACH
+      288  SYSTEM:MMAP
+      250  KER_CALL:CONNECT_SERVER_INFO
+      250  KER_EXIT:CONNECT_SERVER_INFO
+      172  COMM:REC_PULSE
+      171  KER_CALL:SIGNAL_PROCMASK
+      171  KER_EXIT:SIGNAL_PROCMASK
+      168  KER_CALL:SYNC_TYPE_DESTROY
+      168  KER_EXIT:SYNC_TYPE_DESTROY
+      165  KER_CALL:CONNECT_CLIENT_INFO
+      165  KER_EXIT:CONNECT_CLIENT_INFO
+      136  KER_EXIT:MSG_ERROR
+      130  SYSTEM:PATHMGR_OPEN
+      120  SYSTEM:MAPNAME_64
+      117  COMM:SND_PULSE_DIS
+       94  KER_CALL:SYNC_CREATE
+
+User events as parsed (first few):
+  USREVENT:EVENT910 {'code': 910, 'str': 'id=1 name=ctrl_loop budget_us=800 pid=1781787 tid=1'}
+  USREVENT:EVENT904 {'code': 904, 'd0': 1, 'd1': 121}
+  USREVENT:EVENT900 {'code': 900, 'd0': 1, 'd1': 800}
+  USREVENT:EVENT901 {'code': 901, 'd0': 1, 'd1': 390}
+  USREVENT:EVENT904 {'code': 904, 'd0': 1, 'd1': 134}
+  USREVENT:EVENT900 {'code': 900, 'd0': 1, 'd1': 800}
+
+Lines the parser did not understand (samples):
+  34903: " (0x00000a30 0x00000000 0x00000000)
+  96275: " (0x0000000a 0x000cf896 0x0000000a)
+
+Event histogram (top 25):
+     4586  THREAD:THRUNNING                   -> thread_state
+     2997  THREAD:THREADY                     -> thread_state
+     1827  THREAD:THRECEIVE                   -> thread_state
+     1738  KER_CALL:MSG_RECEIVEV              -> kcall_receive
+     1725  KER_EXIT:MSG_RECEIVEV              -> other
+     1603  THREAD:THREPLY                     -> thread_state
+     1602  COMM:SND_MESSAGE                   -> ipc_send
+     1602  COMM:REC_MESSAGE                   -> ipc_receive
+     1465  KER_CALL:MSG_REPLYV                -> kcall_reply
+     1465  COMM:REPLY_MESSAGE                 -> ipc_reply
+     1465  KER_EXIT:MSG_REPLYV                -> other
+      982  SYSTEM:SEND_IPI_64                 -> other
+      896  KER_CALL:MSG_SENDV                 -> kcall_send
+      895  KER_EXIT:MSG_SENDV                 -> other
+      713  KER_CALL:MSG_SENDVNC               -> kcall_send
+      713  KER_EXIT:MSG_SENDVNC               -> other
+      448  THREAD:THINTR                      -> thread_state
+      434  KER_CALL:CONNECT_DETACH            -> other
+      434  KER_EXIT:CONNECT_DETACH            -> other
+      340  SYSTEM:IPI_64                      -> other
+      335  KER_CALL:CONNECT_ATTACH            -> other
+      335  KER_EXIT:CONNECT_ATTACH            -> other
+      288  SYSTEM:MMAP                        -> other
+      273  THREAD:THCREATE                    -> thread_create
+      250  KER_CALL:CONNECT_SERVER_INFO       -> other
+
+Overall: PASS.  Map each id to host/CALIBRATION.md; fixes go in semantics.py (names) or traceprinter.py (syntax).
+ddoc calibrate - /tmp/final/bringup-logs/20261125-012851/snaps/inversion/snap-1.default.txt
+
+  [PASS] A6       event lines recognised
+                  34150 events from 98499 lines; 2 line(s) not understood
+  [PASS] A6/A7    timestamp form
+                  full-width timestamps (c:0x%016c, or QNX 8.0's wide t: form)
+  [PASS] A4       cycle rate in header
+                  2979580080 cycles/s
+  [PASS] A5       CPU count in header
+                  2 CPU(s)
+  [PASS] A11      THREAD TH<STATE> events carry pid/tid
+                  11801 state events, 100% with pid+tid; states seen: CONDVAR, DEAD, INTR, JOIN, MUON_MUTEX, MUTEX, NANOSLEEP, READY, RECEIVE, REPLY, RUNNING, SEM, SEND, SEND_NOTIFY, SIGSUSPEND, SIGWAITINFO
+  [PASS] A12      wide-mode priority on thread events
+                  100% of state events have a priority
+  [PASS] A13      THRUNNING on every context switch
+                  4586 THRUNNING events; 0 switch-outs had to be inferred (0%)
+  [PASS] A14      procnto idle threads (pid 1, prio 0)
+                  2 idle thread(s) recognised
+  [PASS] A15      process / thread names
+                  135/144 threads have a process name, 95 a thread name
+  [PASS] A16      COMM SND_MESSAGE in client context
+                  1602 send events, 100% attributed to a running thread
+  [PASS] A17      COMM REC_MESSAGE in server context
+                  1602 receive events
+  [PASS] A18      reply events
+                  1601 KER_CALL reply + 1601 COMM reply events
+  [PASS] A16-A19  MsgSend transactions reconstructed
+                  1602 transactions, 1601 complete (100%), 0 superseded (rcvid reused before a reply: suggests the reply event is not being recognised)
+  [PASS] A21      interrupts (QNX 8.0 interrupt threads)
+                  100 INT_DELIVER events; 11 interrupt thread(s): devb-eide, devc-ser8250, io-sock/virtio_pci0, procnto-smp-instr/clock_cpu_0 - their running time counts as INTERRUPT_LOAD
+  [PASS] A22/A24  simple user events decoded
+                  78 user events; codes 900=25 901=18 902=7 903=1 910=2; 0 without a code
+  [PASS] A22      d0/d1 integers on 900-902
+                  100% of 50 events have both d0 and d1
+  [PASS] A23/A25  REGISTER string events
+                  2/2 carry an 'id=' string; first: 'id=1 name=ctrl_loop budget_us=800 pid=1781787 tid=1'
+  [PASS] A25      user events attributed to the emitting thread
+                  100% of 900-902 events
+  [PASS] A25      jobs reconstructed (begin/end paired, thread has a timeline)
+                  25 jobs, 25 with a traced begin, 25 on a thread with state data; 7 miss(es) analyzed
+
+Event names not in semantics.py (top 25 of 101):
+     1725  KER_EXIT:MSG_RECEIVEV
+     1465  KER_EXIT:MSG_REPLYV
+      982  SYSTEM:SEND_IPI_64
+      895  KER_EXIT:MSG_SENDV
+      713  KER_EXIT:MSG_SENDVNC
+      434  KER_CALL:CONNECT_DETACH
+      434  KER_EXIT:CONNECT_DETACH
+      340  SYSTEM:IPI_64
+      335  KER_CALL:CONNECT_ATTACH
+      335  KER_EXIT:CONNECT_ATTACH
+      288  SYSTEM:MMAP
+      250  KER_CALL:CONNECT_SERVER_INFO
+      250  KER_EXIT:CONNECT_SERVER_INFO
+      172  COMM:REC_PULSE
+      171  KER_CALL:SIGNAL_PROCMASK
+      171  KER_EXIT:SIGNAL_PROCMASK
+      168  KER_CALL:SYNC_TYPE_DESTROY
+      168  KER_EXIT:SYNC_TYPE_DESTROY
+      165  KER_CALL:CONNECT_CLIENT_INFO
+      165  KER_EXIT:CONNECT_CLIENT_INFO
+      136  KER_EXIT:MSG_ERROR
+      130  SYSTEM:PATHMGR_OPEN
+      120  SYSTEM:MAPNAME_64
+      117  COMM:SND_PULSE_DIS
+       94  KER_CALL:SYNC_CREATE
+
+User events as parsed (first few):
+  USREVENT:EVENT910 {'code': 910, 'str': 'id=1 name=ctrl_loop budget_us=800 pid=1781787 tid=1'}
+  USREVENT:EVENT904 {'code': 904, 'd0': 1, 'd1': 121}
+  USREVENT:EVENT900 {'code': 900, 'd0': 1, 'd1': 800}
+  USREVENT:EVENT901 {'code': 901, 'd0': 1, 'd1': 390}
+  USREVENT:EVENT904 {'code': 904, 'd0': 1, 'd1': 134}
+  USREVENT:EVENT900 {'code': 900, 'd0': 1, 'd1': 800}
+
+Lines the parser did not understand (samples):
+  34903: " (0x00000a30 0x00000000 0x00000000)
+  96275: " (0x0000000a 0x000cf896 0x0000000a)
+
+Event histogram (top 25):
+     4586  THREAD:THRUNNING                   -> thread_state
+     2997  THREAD:THREADY                     -> thread_state
+     1827  THREAD:THRECEIVE                   -> thread_state
+     1738  KER_CALL:MSG_RECEIVEV              -> kcall_receive
+     1725  KER_EXIT:MSG_RECEIVEV              -> other
+     1603  THREAD:THREPLY                     -> thread_state
+     1602  COMM:SND_MESSAGE                   -> ipc_send
+     1602  COMM:REC_MESSAGE                   -> ipc_receive
+     1465  KER_CALL:MSG_REPLYV                -> kcall_reply
+     1465  COMM:REPLY_MESSAGE                 -> ipc_reply
+     1465  KER_EXIT:MSG_REPLYV                -> other
+      982  SYSTEM:SEND_IPI_64                 -> other
+      896  KER_CALL:MSG_SENDV                 -> kcall_send
+      895  KER_EXIT:MSG_SENDV                 -> other
+      713  KER_CALL:MSG_SENDVNC               -> kcall_send
+      713  KER_EXIT:MSG_SENDVNC               -> other
+      448  THREAD:THINTR                      -> thread_state
+      434  KER_CALL:CONNECT_DETACH            -> other
+      434  KER_EXIT:CONNECT_DETACH            -> other
+      340  SYSTEM:IPI_64                      -> other
+      335  KER_CALL:CONNECT_ATTACH            -> other
+      335  KER_EXIT:CONNECT_ATTACH            -> other
+      288  SYSTEM:MMAP                        -> other
+      273  THREAD:THCREATE                    -> thread_create
+      250  KER_CALL:CONNECT_SERVER_INFO       -> other
+
+Overall: PASS.  Map each id to host/CALIBRATION.md; fixes go in semantics.py (names) or traceprinter.py (syntax).
+[bringup] stage calibrate: PASS - no FAIL items; check WARNs in calibrate.log
+# Bring-up 20261125-012851
+
+| stage | result | note |
+|---|---|---|
+| env | PASS | KVM ok |
+| build | PASS | 0 warning(s), see build.log |
+| image | PASS | ~/qnx800-images/ddoc-x86_64 |
+| boot | PASS | target 127.0.0.1 port 2222 reachable over ssh |
+| hello | PASS | hello from QNX 8.0.0 (2026/10/30-09:10:05EDT) on x86pc |
+| deploy | PASS | to 127.0.0.1:ddoc |
+| scenarios | PASS | healthy inversion hol preempt pipeline-ok pipeline condvar-ok condvar |
+| calibrate | PASS | no FAIL items; check WARNs in calibrate.log |
+
+| scenario | result | note |
+|---|---|---|
+| healthy | PASS | RESULT scenario=healthy misses=39 new_snapshots=4 ring=recording; expect absent interference: PASS (27 miss(es); top findings: RELEASE_LATENCY x20, SELF_EXECUTION x1, SLOW_SERVER x5, UNCLASSIFIED x1) |
+| inversion | PASS | RESULT scenario=inversion misses=2733 new_snapshots=5 ring=recording; expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 193/211 misses; 5 snapshot(s)) |
+| hol | PASS | RESULT scenario=hol misses=2916 new_snapshots=5 ring=recording; expect HEAD_OF_LINE_BLOCKING: PASS (HEAD_OF_LINE_BLOCKING in 206/214 misses; 5 snapshot(s)) |
+| preempt | PASS | RESULT scenario=preempt misses=878 new_snapshots=5 ring=recording; expect PREEMPTION: PASS (PREEMPTION in 193/209 misses; 5 snapshot(s)) |
+| pipeline-ok | PASS | RESULT scenario=pipeline-ok misses=91 new_snapshots=4 ring=recording; expect absent interference: PASS (65 miss(es); top findings: INTERRUPT_LOAD x4, RELEASE_LATENCY x16, SELF_EXECUTION x24, SLOW_SERVER x21) |
+| pipeline | PASS | RESULT scenario=pipeline misses=2777 new_snapshots=5 ring=recording; expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 170/208 misses; 5 snapshot(s)) |
+| condvar-ok | PASS | RESULT scenario=condvar-ok misses=91 new_snapshots=4 ring=recording; expect absent interference: PASS (41 miss(es); top findings: RELEASE_LATENCY x25, SELF_EXECUTION x9, SLOW_SERVER x7) |
+| condvar | PASS | RESULT scenario=condvar misses=2505 new_snapshots=5 ring=recording; expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 198/212 misses; trigger miss: UNCLASSIFIED; 5 snapshot(s)) |
+
+Logs: one file per stage in this directory. Snapshots, HTML and Perfetto files: snaps/<scenario>/.
+Next steps per stage: docs/FIRST-RUN.md. Record findings in its Findings log.
+stopped

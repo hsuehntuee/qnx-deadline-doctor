@@ -1,0 +1,94 @@
++ ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o Port=2222 -o BatchMode=yes -o ConnectTimeout=10 root@127.0.0.1 S=healthy; rm -rf /tmp/ddoc/$S; cd ddoc && ./run_demo.sh -s -t 10 -d /tmp/ddoc/$S $S
+run_demo: starting ddocd (snapshots in /tmp/ddoc/healthy, log /tmp/ddoc/healthy/ddocd.log)
+run_demo: scenario 'healthy' for 10 s
+sensor_srv: serving /dev/name/local/ddoc_sensor (chid 1) at prio 10, 150 us/request, priority inheritance enabled
+hog: prio 30, 2 ms burst every 10 ms on CPU 0
+ctrl_loop: prio 60, period 1000 us, budget 800 us, compute 100 us, sensor ddoc_sensor, deadline id 1 (ddocd connected)
+ctrl_loop: done: cycles=9990 misses=39 (0.39%) max=3145us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":1171479},"snapshots":4,"snapshot_dir":"/tmp/ddoc/healthy","last_snapshot":"snap-4.kev","post_ms":20,"cooldown_ms":2000,"triggers":4,"dropped_triggers":13,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":81413580959,"last_error":"","deadlines":[{"id":1,"name":"ctrl_loop","pid":1126427,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":39,"max_us":3145,"last_us":402,"miss_notifications":17,"hist_log2_us":[0,0,0,0,0,0,0,0,9554,413,18,5,0,0,0,0,0,0,0,0,0,0,0,0],"windows":[[8,722,250,0],[9,616,249,0],[10,1833,250,5],[11,758,251,0],[12,779,251,0],[13,2250,248,9],[14,783,250,0],[15,710,251,0],[16,621,251,0],[17,610,249,0],[18,817,250,1],[19,844,250,1],[20,1247,250,1],[21,1189,250,1],[22,572,250,0],[23,622,249,0],[24,674,251,0],[25,1255,250,3],[26,746,250,0],[27,979,249,2],[28,703,250,0],[29,634,251,0],[30,654,250,0],[31,2374,250,3],[32,639,249,0],[33,720,251,0],[34,571,250,0],[35,616,250,0],[36,3145,250,7],[37,661,250,0],[38,1046,249,2],[39,564,251,0]]}]}
+
+=== snapshots in /tmp/ddoc/healthy (4 new) ===
+-rw-r--r--  1 root root     367 2026-11-24 17:29 /tmp/ddoc/healthy/snap-1.json
+-rw-r--r--  1 root root 2705541 2026-11-24 17:29 /tmp/ddoc/healthy/snap-1.kev
+-rw-r--r--  1 root root     368 2026-11-24 17:29 /tmp/ddoc/healthy/snap-2.json
+-rw-r--r--  1 root root 2993093 2026-11-24 17:29 /tmp/ddoc/healthy/snap-2.kev
+-rw-r--r--  1 root root     367 2026-11-24 17:29 /tmp/ddoc/healthy/snap-3.json
+-rw-r--r--  1 root root 3424629 2026-11-24 17:29 /tmp/ddoc/healthy/snap-3.kev
+-rw-r--r--  1 root root     367 2026-11-24 17:29 /tmp/ddoc/healthy/snap-4.json
+-rw-r--r--  1 root root 3310133 2026-11-24 17:29 /tmp/ddoc/healthy/snap-4.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/healthy
+RESULT scenario=healthy misses=39 new_snapshots=4 ring=recording
+sensor_srv[exit]: requests=9990 served_below_client_prio=0 (inheritance on) work=1498500us max_client_prio=60
+hog: exit after 1005 bursts
+run_demo: stopping ddocd
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc pull --target root@127.0.0.1:2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=~/.ssh/id_ed25519 --remote-dir /tmp/ddoc/healthy --dest /tmp/final/bringup-logs/20261125-012851/snaps/healthy
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/healthy/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/healthy/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/healthy/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/healthy/snap-4.kev
+4 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/healthy
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc analyze /tmp/final/bringup-logs/20261125-012851/snaps/healthy/snap-1.kev --html /tmp/final/bringup-logs/20261125-012851/snaps/healthy/snap-1.html
+wrote /tmp/final/bringup-logs/20261125-012851/snaps/healthy/snap-1.html
+Deadline Doctor - QNX deadline-miss analysis
+============================================
+Trace    : /tmp/final/bringup-logs/20261125-012851/snaps/healthy/snap-1.kev
+Span     : 1350.391 ms, 2 CPU(s), 67414 events, 142 threads, 2473 IPC transactions
+Snapshot : seq 1  trigger=miss deadline=1 elapsed=843 us  time=2026-11-24T17:29:15.158Z
+
+Deadlines
+  ID  NAME       THREAD                BUDGET  JOBS  MISSES  MEAN    P99     MAX
+  1   ctrl_loop  ctrl_loop[1126427:1]  800 us  891   1       381 us  565 us  697 us
+
+VERDICT: ctrl_loop missed its deadline: 662 us elapsed vs 800 us budget. Top cause: RELEASE_LATENCY (47 us, 7% of the job).
+
+MISS (snapshot trigger): ctrl_loop on ctrl_loop[1126427:1] prio 60
+------------------------------------------------------------------
+  job window : +1047.517 ms .. +1048.179 ms
+  elapsed    : 662 us vs budget 800 us  -> -138 us over
+
+  Findings (ranked by blamed time)
+   1. RELEASE_LATENCY            47 us    7.0% of job   confidence: low
+      ctrl_loop (prio 60) was released 47 us before its wake-up (timer pulse) reached it: timer
+      / interrupt latency of the platform. Under QEMU this is mostly the virtual timer; on
+      hardware look at interrupt latency and timer resolution.
+      fix: Use a high-resolution timer (timer_settime with TIMER_TOLERANCE below the tick
+      size), keep interrupt latency low on the CPU that delivers the timer, and include the
+      platform's release jitter in the budget. Virtual machines add large timer latency.
+   2. INTERRUPT_LOAD             20 us    3.0% of job   confidence: low
+      20 us of the job window went to interrupt handling on the CPU(s) it needed (interrupt
+      threads: procnto-smp-instr/clock_cpu_0).
+      fix: Move work out of ISRs into interrupt service threads (InterruptAttachEvent), look
+      for interrupt storms, or keep the real-time thread off the CPU that takes the interrupt.
+
+  Blame tree (where the job's time went)
+    job ctrl_loop[1126427:1] p60 .............................    662 us 100.0%
+    +- blocked_on_server sensor_srv[1114136:1] ...............    302 us  45.6%
+    |  `- server_execution sensor_srv p60 ....................    301 us  45.5%
+    +- self_execution ctrl_loop p60 ..........................    292 us  44.1%
+    +- release_latency (waiting for the timer pulse) .........     47 us   7.0%
+    +- preempted_by procnto-smp-instr/clock_cpu_0[1:5] p254 ..     20 us   3.0%
+    +- preempted_by sensor_srv[1114136:1] p60 ................      2 us   0.3%
+    `- unaccounted ...........................................      1 us   0.1%
+
+  Timeline +1047.477 ms .. +1048.219 ms   (1 column = 10.3 us)
+                                              B                                                                X    
+  ctrl_loop[1126427:1] p60                |........--###################RRRRRRRRRRRRRRRRRRRRRRRRRRRRR##############|
+  sensor_srv[1114136:1] p60               |.............................#############################..............|
+  procnto-smp-instr/clock_cpu_0[1:5] p254 |------####iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii|
+  B job begin  D deadline (begin+budget)  X miss reported
+  # running  - ready (preempted)  S send-blocked  R reply-blocked  . receive/other wait  z sleep  M mutex/sem  ' ' no data
+
+Warnings:
+  - 2 line(s) not understood (kept out of the analysis)
+  first unparsed lines:
+    35737: " (0x00000a30 0x00000000 0x00000000)
+    96349: " (0x0000000a 0x000cf896 0x0000003c)
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc check /tmp/final/bringup-logs/20261125-012851/snaps/healthy --expect-absent interference
+snap-1.kev               1 misses  RELEASE_LATENCY 1
+snap-2.kev              16 misses  RELEASE_LATENCY 11, SLOW_SERVER 3, SELF_EXECUTION 1, UNCLASSIFIED 1
+snap-3.kev               5 misses  RELEASE_LATENCY 4, SLOW_SERVER 1
+snap-4.kev               5 misses  RELEASE_LATENCY 4, SLOW_SERVER 1
+expect absent interference: PASS (27 miss(es); top findings: RELEASE_LATENCY x20, SELF_EXECUTION x1, SLOW_SERVER x5, UNCLASSIFIED x1)

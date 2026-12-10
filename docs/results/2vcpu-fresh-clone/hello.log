@@ -1,0 +1,21 @@
++ scp -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o Port=2222 -o BatchMode=yes -o ConnectTimeout=10 /tmp/final/target/build/x86_64/hello root@127.0.0.1:/tmp/hello
++ ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o Port=2222 -o BatchMode=yes -o ConnectTimeout=10 root@127.0.0.1 uname -a; /tmp/hello; echo "--- tools"; for t in tracelogger tee slay pidin on; do printf "%s: " $t; command -v $t || echo MISSING; done; echo "--- df"; df -h /tmp 2>/dev/null || df /tmp; echo "--- pidin info"; pidin info 2>/dev/null | head -12
+QNX ddoc-qemu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+hello from QNX 8.0.0 (2026/10/30-09:10:05EDT) on x86pc
+cpus=2 cycles_per_sec=2979580080
+ClockCycles() advances: yes
+pid=725013 policy=2 priority=10 current=10
+TraceEvent(user string event): ok
+--- tools
+tracelogger: /system/bin/tracelogger
+tee: /system/bin/tee
+slay: /system/bin/slay
+pidin: /proc/boot/pidin
+on: /proc/boot/on
+--- df
+/dev/hd0t179                515M       18M      497M       4%  /data/          
+--- pidin info
+CPU:X86_64 Release:8.0.0  FreeMem:860MB/1023MB BootTime:Nov 24 17:28:57 UTC 2026
+Processes: 22, Threads: 117
+Processor1: 721582 Intel 686 F6M186S2 2979MHz FPU 
+Processor2: 721582 Intel 686 F6M186S2 2979MHz FPU 

@@ -1,0 +1,118 @@
+Deadline Doctor repeat campaign: 20261210-204546 (10 run(s), 80 scenario runs)
+Percentages: min / median / max over the runs; 'pooled' sums the counts of all runs.
+
+Fault scenarios: share of analyzed misses whose top finding is the expected cause
+scenario   expected cause         runs  gate PASS  late jobs % (min/med/max)  late pooled           expected-cause share % (min/med/max)  pooled
+---------  ---------------------  ----  ---------  -------------------------  --------------------  ------------------------------------  -----------------
+inversion  PRIORITY_INVERSION     10    10/10      22.57 / 25.51 / 33.19      27299/99900 (27.33%)  85.9 / 96.7 / 99.1                    2027/2115 (95.8%)
+hol        HEAD_OF_LINE_BLOCKING  10    10/10      22.88 / 24.10 / 30.96      25096/99900 (25.12%)  91.9 / 95.8 / 98.6                    1972/2057 (95.9%)
+preempt    PREEMPTION             10    10/10      7.26 / 8.46 / 24.89        9873/99898 (9.88%)    78.4 / 89.4 / 95.7                    1853/2084 (88.9%)
+pipeline   PRIORITY_INVERSION     10    10/10      8.20 / 11.39 / 20.57       13352/99898 (13.37%)  77.8 / 92.3 / 99.4                    1765/1929 (91.5%)
+condvar    PRIORITY_INVERSION     10    10/10      24.05 / 30.01 / 34.60      29486/99891 (29.52%)  91.0 / 95.8 / 99.5                    2027/2125 (95.4%)
+
+Healthy scenarios: analyzed misses blamed on another thread (false blame: PREEMPTION,
+PRIORITY_INVERSION, HEAD_OF_LINE_BLOCKING or SYNC_CONTENTION as top finding)
+scenario     runs  gate PASS  late jobs % (min/med/max)  late pooled         false blame % (min/med/max)  pooled blamed/analyzed  runs with any
+-----------  ----  ---------  -------------------------  ------------------  ---------------------------  ----------------------  -------------
+healthy      10    8/10       0.39 / 0.75 / 0.96         728/99901 (0.73%)   0.0 / 0.0 / 3.1              2/414 (0.5%)            2/10
+pipeline-ok  10    8/10       0.45 / 0.71 / 1.24         734/99900 (0.73%)   0.0 / 0.0 / 4.3              3/376 (0.8%)            2/10
+condvar-ok   10    8/10       0.38 / 1.13 / 2.36         1151/99900 (1.15%)  0.0 / 0.0 / 1.9              1/721 (0.1%)            1/10
+  healthy top findings pooled: RELEASE_LATENCY 226, SLOW_SERVER 157, SELF_EXECUTION 15, UNCLASSIFIED 10, INTERRUPT_LOAD 4, PREEMPTION 2
+  pipeline-ok top findings pooled: SLOW_SERVER 180, RELEASE_LATENCY 155, INTERRUPT_LOAD 22, SELF_EXECUTION 14, PREEMPTION 3, UNCLASSIFIED 2
+  condvar-ok top findings pooled: RELEASE_LATENCY 459, SLOW_SERVER 209, SELF_EXECUTION 22, INTERRUPT_LOAD 17, UNCLASSIFIED 13, PREEMPTION 1
+
+pipeline-ok: mutex owner confirmed by the kernel trace in 188 of 192 mutex waits blamed, 0 differ (pooled)
+pipeline: mutex owner confirmed by the kernel trace in 825 of 830 mutex waits blamed, 0 differ (pooled)
+condvar-ok: mutex owner confirmed by the kernel trace in 167 of 888 mutex waits blamed, 0 differ (pooled)
+Gates: 74/80 scenario runs PASS
+  healthy FAIL in: run-07, run-08
+  pipeline-ok FAIL in: run-06, run-08
+  condvar-ok FAIL in: run-07, run-10
+
+Host load (WSL 1-min load average at the start of each scenario run): min 0.50, median 0.74, max 1.10
+Windows total CPU % during each scenario run (mean of 2 s samples): min 8.7, median 13.9, max 33.6
+  failed runs started at WSL load run-06/pipeline-ok 0.82 (Windows CPU 11%), run-07/condvar-ok 0.69 (Windows CPU 17%), run-07/healthy 0.65 (Windows CPU 11%), run-08/healthy 0.58 (Windows CPU 21%), run-08/pipeline-ok 0.51 (Windows CPU 19%), run-10/condvar-ok 0.84 (Windows CPU 16%)
+
+Per run:
+run     scenario     late/jobs  late %  diagnosis                      gate  load1  win cpu %
+------  -----------  ---------  ------  -----------------------------  ----  -----  ---------
+run-01  healthy      90/9990    0.90    0/52 blamed another thread     PASS  1.00   11
+run-01  inversion    2255/9990  22.57   203/211 PRIORITY_INVERSION     PASS  0.99   11
+run-01  hol          2323/9990  23.25   153/158 HEAD_OF_LINE_BLOCKING  PASS  0.99   12
+run-01  preempt      846/9990   8.47    191/208 PREEMPTION             PASS  0.77   12
+run-01  pipeline-ok  87/9990    0.87    0/45 blamed another thread     PASS  0.91   13
+run-01  pipeline     1439/9990  14.40   202/210 PRIORITY_INVERSION     PASS  0.80   16
+run-01  condvar-ok   113/9990   1.13    0/57 blamed another thread     PASS  1.10   10
+run-01  condvar      3256/9990  32.59   204/214 PRIORITY_INVERSION     PASS  0.79   12
+run-02  healthy      53/9990    0.53    0/35 blamed another thread     PASS  0.86   10
+run-02  inversion    3097/9990  31.00   209/213 PRIORITY_INVERSION     PASS  0.64   12
+run-02  hol          2286/9990  22.88   206/210 HEAD_OF_LINE_BLOCKING  PASS  0.83   12
+run-02  preempt      725/9990   7.26    184/208 PREEMPTION             PASS  0.77   11
+run-02  pipeline-ok  63/9990    0.63    0/40 blamed another thread     PASS  0.78   12
+run-02  pipeline     862/9990   8.63    147/156 PRIORITY_INVERSION     PASS  0.79   12
+run-02  condvar-ok   55/9990    0.55    0/33 blamed another thread     PASS  0.92   9
+run-02  condvar      2403/9990  24.05   200/212 PRIORITY_INVERSION     PASS  0.68   11
+run-03  healthy      79/9990    0.79    0/40 blamed another thread     PASS  0.61   10
+run-03  inversion    3190/9990  31.93   183/213 PRIORITY_INVERSION     PASS  0.60   13
+run-03  hol          2342/9990  23.44   202/210 HEAD_OF_LINE_BLOCKING  PASS  0.74   19
+run-03  preempt      885/9990   8.86    174/208 PREEMPTION             PASS  0.73   16
+run-03  pipeline-ok  54/9990    0.54    0/25 blamed another thread     PASS  0.65   14
+run-03  pipeline     1108/9988  11.09   178/206 PRIORITY_INVERSION     PASS  0.77   15
+run-03  condvar-ok   157/9990   1.57    0/89 blamed another thread     PASS  0.85   14
+run-03  condvar      3195/9990  31.98   207/213 PRIORITY_INVERSION     PASS  0.71   11
+run-04  healthy      39/9990    0.39    0/22 blamed another thread     PASS  0.87   14
+run-04  inversion    2400/9990  24.02   205/210 PRIORITY_INVERSION     PASS  0.66   13
+run-04  hol          2374/9990  23.76   208/211 HEAD_OF_LINE_BLOCKING  PASS  0.67   12
+run-04  preempt      867/9990   8.68    195/208 PREEMPTION             PASS  0.55   14
+run-04  pipeline-ok  45/9990    0.45    0/28 blamed another thread     PASS  0.54   14
+run-04  pipeline     1959/9990  19.61   161/162 PRIORITY_INVERSION     PASS  0.70   13
+run-04  condvar-ok   76/9990    0.76    0/58 blamed another thread     PASS  0.74   16
+run-04  condvar      3218/9990  32.21   213/214 PRIORITY_INVERSION     PASS  0.67   10
+run-05  healthy      66/9990    0.66    0/36 blamed another thread     PASS  0.67   12
+run-05  inversion    2590/9990  25.93   199/211 PRIORITY_INVERSION     PASS  0.72   21
+run-05  hol          2452/9990  24.54   201/210 HEAD_OF_LINE_BLOCKING  PASS  0.75   18
+run-05  preempt      844/9990   8.45    190/212 PREEMPTION             PASS  0.81   20
+run-05  pipeline-ok  100/9990   1.00    0/64 blamed another thread     PASS  0.63   24
+run-05  pipeline     1851/9990  18.53   195/212 PRIORITY_INVERSION     PASS  0.64   18
+run-05  condvar-ok   127/9990   1.27    0/85 blamed another thread     PASS  0.77   14
+run-05  condvar      2537/9990  25.40   192/211 PRIORITY_INVERSION     PASS  0.91   14
+run-06  healthy      96/9990    0.96    0/36 blamed another thread     PASS  0.81   10
+run-06  inversion    2381/9990  23.83   202/209 PRIORITY_INVERSION     PASS  0.74   16
+run-06  hol          2506/9990  25.09   200/210 HEAD_OF_LINE_BLOCKING  PASS  0.65   16
+run-06  preempt      901/9990   9.02    186/208 PREEMPTION             PASS  0.73   10
+run-06  pipeline-ok  78/9990    0.78    1/34 blamed another thread     FAIL  0.82   11
+run-06  pipeline     1049/9990  10.50   161/207 PRIORITY_INVERSION     PASS  0.82   13
+run-06  condvar-ok   149/9990   1.49    0/89 blamed another thread     PASS  0.82   13
+run-06  condvar      3457/9990  34.60   197/213 PRIORITY_INVERSION     PASS  0.63   12
+run-07  healthy      85/9990    0.85    1/47 blamed another thread     FAIL  0.65   11
+run-07  inversion    3316/9990  33.19   206/213 PRIORITY_INVERSION     PASS  0.53   12
+run-07  hol          2905/9990  29.08   203/212 HEAD_OF_LINE_BLOCKING  PASS  0.72   15
+run-07  preempt      740/9990   7.41    185/208 PREEMPTION             PASS  0.75   16
+run-07  pipeline-ok  55/9990    0.55    0/32 blamed another thread     PASS  0.55   16
+run-07  pipeline     819/9990   8.20    183/206 PRIORITY_INVERSION     PASS  0.59   19
+run-07  condvar-ok   87/9990    0.87    1/54 blamed another thread     FAIL  0.69   17
+run-07  condvar      2722/9990  27.25   196/212 PRIORITY_INVERSION     PASS  0.72   18
+run-08  healthy      59/9991    0.59    1/32 blamed another thread     FAIL  0.58   21
+run-08  inversion    2506/9990  25.09   203/211 PRIORITY_INVERSION     PASS  0.63   17
+run-08  hol          2381/9990  23.83   193/210 HEAD_OF_LINE_BLOCKING  PASS  0.58   16
+run-08  preempt      797/9990   7.98    199/208 PREEMPTION             PASS  0.50   16
+run-08  pipeline-ok  81/9990    0.81    2/46 blamed another thread     FAIL  0.51   19
+run-08  pipeline     2055/9990  20.57   203/207 PRIORITY_INVERSION     PASS  0.69   21
+run-08  condvar-ok   113/9990   1.13    0/76 blamed another thread     PASS  0.78   17
+run-08  condvar      2648/9990  26.51   204/212 PRIORITY_INVERSION     PASS  0.72   15
+run-09  healthy      71/9990    0.71    0/55 blamed another thread     PASS  0.59   13
+run-09  inversion    2330/9990  23.32   209/211 PRIORITY_INVERSION     PASS  0.55   14
+run-09  hol          3093/9990  30.96   202/213 HEAD_OF_LINE_BLOCKING  PASS  0.77   16
+run-09  preempt      782/9990   7.83    186/208 PREEMPTION             PASS  0.73   15
+run-09  pipeline-ok  47/9990    0.47    0/25 blamed another thread     PASS  0.89   14
+run-09  pipeline     1168/9990  11.69   192/208 PRIORITY_INVERSION     PASS  1.04   13
+run-09  condvar-ok   38/9990    0.38    0/25 blamed another thread     PASS  1.06   14
+run-09  condvar      3250/9981  32.56   208/213 PRIORITY_INVERSION     PASS  0.77   14
+run-10  healthy      90/9990    0.90    0/59 blamed another thread     PASS  0.85   15
+run-10  inversion    3234/9990  32.37   208/213 PRIORITY_INVERSION     PASS  0.77   12
+run-10  hol          2434/9990  24.36   204/213 HEAD_OF_LINE_BLOCKING  PASS  0.79   15
+run-10  preempt      2486/9988  24.89   163/208 PREEMPTION             PASS  0.73   34
+run-10  pipeline-ok  124/9990   1.24    0/37 blamed another thread     PASS  0.92   24
+run-10  pipeline     1042/9990  10.43   143/155 PRIORITY_INVERSION     PASS  0.97   19
+run-10  condvar-ok   236/9990   2.36    0/155 blamed another thread    FAIL  0.84   16
+run-10  condvar      2800/9990  28.03   206/211 PRIORITY_INVERSION     PASS  0.73   20

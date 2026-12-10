@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deadline Doctor · Live</title>
+<!-- Layout and visual rules follow the dashboard-designer guide (MIT, github.com/nickcrew/claude-cortex):
+     real-time monitoring archetype, F-pattern, hero KPI top-left, insight titles, grey for context,
+     colour-blind-safe palette (Paul Tol), details on click only. -->
+<style>
+:root{
+  --bg:#0a0d13;--panel:#11161f;--panel2:#161c27;--line:#222a38;--fg:#eef1f6;--muted:#8d97aa;--dim:#808a9e;
+  --ok:#009988;--warn:#EE7733;--bad:#CC3311;--blue:#0077BB;--ctx:#5c6578;
+  --k-PRIORITY_INVERSION:#CC3311;--k-PREEMPTION:#EE7733;--k-HEAD_OF_LINE_BLOCKING:#EE3377;--k-SYNC_CONTENTION:#AA4499;
+  --k-SLOW_SERVER:#0077BB;--k-RELEASE_LATENCY:#6f7a8e;--k-SELF_EXECUTION:#009988;--k-INTERRUPT_LOAD:#33BBEE;--k-UNCLASSIFIED:#6b7488}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:15px/1.35 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
+.num{font-variant-numeric:tabular-nums}
+.app{display:grid;grid-template-rows:58px auto minmax(0,1fr) minmax(0,.78fr) 30px;gap:14px;height:100vh;padding:0 22px 0}
+header{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);margin:0 -22px;padding:0 22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;white-space:nowrap}
+.logo svg{width:28px;height:28px}
+.live{font-size:12px;font-weight:800;letter-spacing:1.4px;padding:4px 9px;border-radius:5px;background:var(--bad);color:#fff}
+.live.replay{background:var(--warn);color:#1b0d00}.live.off{background:var(--dim)}
+.insight{font-size:19px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.insight b{font-weight:700}
+.conn{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--dim)}
+.dot.on{background:var(--ok);box-shadow:0 0 0 4px rgba(0,153,136,.2)}
+.dot.bad{background:var(--bad)}
+.kpis{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.2fr 1fr;gap:14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px 10px;position:relative;overflow:hidden;min-width:0}
+.tile .lab{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+.tile .lab svg{width:15px;height:15px;opacity:.85}
+.tile .val{font-size:32px;font-weight:700;margin-top:4px;white-space:nowrap;line-height:1.1}
+.tile .val small{font-size:17px;font-weight:600;color:var(--muted);margin-left:3px}
+.tile .cmp{font-size:13px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .cmp b{font-weight:600}
+.tile canvas.spark{position:absolute;right:14px;bottom:30px;width:34%;height:30px;opacity:.95}
+.tile .cmp{max-width:100%}
+.hero{display:flex;align-items:center;gap:18px}
+.lamp{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--dim);transition:background .4s,box-shadow .4s}
+.lamp svg{width:34px;height:34px}
+.lamp.ok{background:var(--ok);box-shadow:0 0 0 8px rgba(0,153,136,.16)}
+.lamp.warn{background:var(--warn);box-shadow:0 0 0 8px rgba(238,119,51,.18)}
+.lamp.bad{background:var(--bad);box-shadow:0 0 0 8px rgba(204,51,17,.22);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(204,51,17,.08)}}
+.hero .val{font-size:30px}
+.causeval{display:flex;align-items:center;gap:10px}
+.cicon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--kc,var(--ctx))}
+.cicon svg{width:21px;height:21px}
+.row{display:grid;gap:14px;min-height:0}
+.r1{grid-template-columns:2.15fr 1fr}.r2{grid-template-columns:1.5fr 1fr 1fr}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.ptitle{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptitle .sub{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+.pbody{flex:1;min-height:0;position:relative;margin-top:8px}
+canvas.fill{position:absolute;inset:0;width:100%;height:100%}
+.donut{display:flex;align-items:center;gap:18px;height:100%}
+.donut svg{height:100%;max-height:230px;width:48%;flex:none}
+.legend{display:flex;flex-direction:column;gap:9px;min-width:0;flex:1}
+.lg{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+.lg i{width:12px;height:12px;border-radius:3px;flex:none;background:var(--kc)}
+.lg span{flex:1;overflow:hidden;text-overflow:ellipsis}.lg b{font-weight:600}
+.lg.dimmed{color:var(--muted)}
+.rcc{cursor:pointer;display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center}
+.rcc .top{display:flex;align-items:center;gap:14px}
+.rcc .cicon{width:48px;height:48px;border-radius:12px}.rcc .cicon svg{width:30px;height:30px}
+.rcc .kind{font-size:22px;font-weight:700;line-height:1.1}
+.rcc .kmeta{font-size:13px;color:var(--muted);margin-top:2px}
+.rcc .lat{margin-left:auto;text-align:right}
+.rcc .lat .big{font-size:26px;font-weight:700;color:var(--fg)}
+.rcc .lat .small{font-size:12px;color:var(--muted)}
+.chainsvg{width:100%;height:96px}
+.fixchip{align-self:flex-start;font-size:14px;font-weight:600;padding:6px 12px;border-radius:8px;background:rgba(0,153,136,.14);color:#7fe0d3;border:1px solid rgba(0,153,136,.4)}
+.empty{color:var(--muted);font-size:15px;display:grid;place-items:center;height:100%;text-align:center}
+.heat{width:100%;height:100%}
+.hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:7px;align-content:start}
+.ht{height:40px;border-radius:9px;display:grid;place-items:center;cursor:pointer;background:var(--kc);transition:transform .15s;animation:pop .45s ease-out}
+.ht:hover,.ht:focus-visible{transform:scale(1.08)}.ht:focus-visible,.rcc:focus-visible{outline:2px solid #eef1f6;outline-offset:3px}.ht svg{width:20px;height:20px}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+footer{display:flex;align-items:center;gap:18px;font-size:12px;color:var(--dim);border-top:1px solid var(--line);margin:0 -22px;padding:0 22px}
+footer .grow{flex:1}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,92vw);background:var(--panel2);border-left:1px solid var(--line);
+  transform:translateX(102%);transition:transform .28s ease;padding:22px 24px;overflow:auto;z-index:5}
+.drawer.on{transform:none}
+.drawer h3{margin:0 0 4px;font-size:22px}.drawer .meta{color:var(--muted);font-size:13px}
+.drawer p{font-size:15px;color:#cfd6e3}.drawer ul{padding-left:18px;color:#b4bdcc;font-size:14px}
+.drawer .fix{background:rgba(0,153,136,.12);border:1px solid rgba(0,153,136,.35);border-radius:10px;padding:10px 12px;font-size:14px;color:#c9efe9}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{font:inherit;font-size:14px;color:var(--fg);background:#1f2738;border:1px solid #2d3850;border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--blue)}.btn.pri{background:#0d3a5c;border-color:var(--blue)}
+.x{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--muted);font-size:26px;cursor:pointer}
+.tip{position:fixed;pointer-events:none;background:#000c;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;display:none;z-index:6;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="none" stroke="#0077BB" stroke-width="2.6"/><path d="M16 7v9l6 4" stroke="#eef1f6" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M4 22h5l2-4 3 8 2-5h12" stroke="#CC3311" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>Deadline Doctor</div>
+  <span id="live" class="live off">OFFLINE</span>
+  <div class="insight" id="insight">Waiting for the target…</div>
+  <div class="conn"><span id="cdot" class="dot"></span><span id="conn">connecting</span></div>
+</header>
+
+<section class="kpis">
+  <div class="tile hero"><div class="lamp" id="lamp"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" id="lampicon"><path d="M5 12l5 5L19 7"/></svg></div>
+    <div style="min-width:0"><div class="lab">Deadline status</div><div class="val" id="k-status">–</div><div class="cmp" id="k-status-s">&nbsp;</div></div></div>
+  <div class="tile"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20L20 4M7 7h.01M17 17h.01"/></svg>Miss rate · 5 s</div><div class="val num" id="k-rate">–</div><div class="cmp" id="k-rate-s">&nbsp;</div><canvas class="spark" id="sp-rate"></canvas></div>
+  <div class="tile"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Worst latency · 5 s</div><div class="val num" id="k-lat">–</div><div class="cmp" id="k-lat-s">&nbsp;</div><canvas class="spark" id="sp-lat"></canvas></div>
+  <div class="tile"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Top root cause · 60 s</div><div class="causeval" style="margin-top:6px"><div class="cicon" id="k-cause-i"></div><div style="min-width:0"><div class="val" id="k-cause" style="font-size:21px">–</div><div class="cmp" id="k-cause-s">&nbsp;</div></div></div></div>
+  <div class="tile"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Miss → diagnosis</div><div class="val num" id="k-ttd">–</div><div class="cmp" id="k-ttd-s">&nbsp;</div><canvas class="spark" id="sp-ttd"></canvas></div>
+</section>
+
+<section class="row r1">
+  <div class="panel"><div class="ptitle" id="t-lat">Job latency vs deadline</div><div class="pbody"><canvas class="fill" id="lat" role="img" aria-label="Strip chart of job latency against the deadline over the last two minutes; diagnosed misses are marked by cause"></canvas></div></div>
+  <div class="panel"><div class="ptitle" id="t-donut">Root causes · last 60 s</div><div class="pbody"><div class="donut"><svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Share of root causes among diagnosed misses in the last minute"></svg><div class="legend" id="legend"></div></div></div></div>
+</section>
+
+<section class="row r2">
+  <div class="panel"><div class="ptitle" id="t-card">Latest root cause</div><div class="pbody" id="card"><div class="empty">No deadline miss diagnosed yet.<br>The flight recorder is armed.</div></div></div>
+  <div class="panel"><div class="ptitle" id="t-heat">Who took the time · 2 min</div><div class="pbody"><svg class="heat" id="heat" role="img" aria-label="Threads that took the time, last two minutes"></svg></div></div>
+  <div class="panel"><div class="ptitle" id="t-hist">Diagnosed snapshots</div><div class="pbody"><div class="hist" id="hist"></div></div></div>
+</section>
+
+<footer><span id="f-src">source: –</span><span class="grow"></span><span id="f-upd">last updated –</span><span>QNX 8.0 · kernel trace flight recorder · details: click a card, marker or tile</span></footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-label="Root-cause details"><button class="x" id="dx" aria-label="close">×</button><div id="dbody"></div></aside>
+<div class="tip" id="tip"></div>
+
+<script>
+"use strict";
+const KINDS=["PRIORITY_INVERSION","PREEMPTION","HEAD_OF_LINE_BLOCKING","SYNC_CONTENTION","INTERRUPT_LOAD","SELF_EXECUTION","SLOW_SERVER","RELEASE_LATENCY","UNCLASSIFIED"];
+const KT={PRIORITY_INVERSION:"Priority inversion",PREEMPTION:"Preemption",HEAD_OF_LINE_BLOCKING:"Head-of-line blocking",SYNC_CONTENTION:"Lock contention",INTERRUPT_LOAD:"Interrupt load",SELF_EXECUTION:"Own execution",SLOW_SERVER:"Slow server",RELEASE_LATENCY:"Platform latency",UNCLASSIFIED:"Unclassified"};
+const INTERF=new Set(["PRIORITY_INVERSION","PREEMPTION","HEAD_OF_LINE_BLOCKING","SYNC_CONTENTION"]);
+const css=getComputedStyle(document.documentElement);
+const kc=k=>css.getPropertyValue("--k-"+k).trim()||"#6b7488";
+const C={ok:"#009988",warn:"#EE7733",bad:"#CC3311",blue:"#0077BB",ctx:"#5c6578",grid:"#1c2330",fg:"#eef1f6",muted:"#8d97aa"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fus=us=>us==null?"–":(us>=10000?(us/1000).toFixed(1)+" ms":us>=1000?(us/1000).toFixed(2)+" ms":Math.round(us)+" µs");
+const hms=t=>new Date(t*1000).toLocaleTimeString("en-GB",{hour12:false});
+const VIA={mutex:"via mutex",condvar:"via condvar",semaphore:"via semaphore",message:"via message passing"};
+const IP={
+ PRIORITY_INVERSION:'<path d="M7 20V8M3 12l4-4 4 4"/><path d="M17 4v12M13 12l4 4 4-4"/>',
+ PREEMPTION:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ HEAD_OF_LINE_BLOCKING:'<rect x="3" y="9" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="17" y="9" width="4" height="6" rx="1"/>',
+ SYNC_CONTENTION:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+ INTERRUPT_LOAD:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+ SELF_EXECUTION:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+ SLOW_SERVER:'<path d="M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10"/>',
+ RELEASE_LATENCY:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/>',
+ UNCLASSIFIED:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4M12 17h.01"/>'};
+const LIGHT=new Set(["PREEMPTION","INTERRUPT_LOAD","SELF_EXECUTION"]);   // dark icon on light fills (contrast >= 3:1)
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="${LIGHT.has(k)?"#0a0d13":"#fff"}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${IP[k]||IP.UNCLASSIFIED}</svg>`;
+
+let S={samples:[],windows:[],cards:[],events:[],causes:{},totals:{},latency:{},status:{},connected:false,replay:false,label:""};
+let lastUpd=0;
+
+const now=()=>Date.now()/1000;
+function sum(sec,from=0){const t=now();let j=0,m=0;for(const x of S.samples){const a=t-x.t;if(a<from||a>=from+sec)continue;j+=x.jobs;m+=x.misses;}return [j,m];}
+function winMax(sec){const t=now();let mx=0;for(const w of S.windows)if(t-w.t<sec)mx=Math.max(mx,w.max_us);return mx;}
+function budget(){const w=S.windows[S.windows.length-1];if(w&&w.budget_us)return w.budget_us;const d=(S.status.deadlines||[])[0];return d?d.budget_us:null;}
+function task(){const w=S.windows[S.windows.length-1];if(w&&w.name)return w.name;const d=(S.status.deadlines||[]).find(d=>d.active!==false)||(S.status.deadlines||[])[0];return d?d.name:"task";}
+function causes(sec){const lim=now()-sec,out={};for(const c of S.cards){if((c.t_ready||0)<lim)continue;for(const [k,v] of Object.entries(c.kinds||{}))out[k]=(out[k]||0)+v;}return out;}
+function topCause(sec){const c=Object.entries(causes(sec)).sort((a,b)=>b[1]-a[1]);if(!c.length)return null;const tot=c.reduce((a,b)=>a+b[1],0);return {k:c[0][0],n:c[0][1],tot,share:c[0][1]/tot};}
+function latestOf(kind){for(let i=S.cards.length-1;i>=0;i--){const c=S.cards[i];if(!kind||c.dominant===kind)return c;}return null;}
+function status(){const [j,m]=sum(5);if(!j)return {s:"idle",rate:null};const r=m/j;return {s:r<.01?"ok":r<.05?"warn":"bad",rate:r};}
+
+function kpis(){
+  const st=status(),[j5,m5]=sum(5),[jp,mp]=sum(60,5),b=budget(),tc=topCause(60);
+  $("lamp").className="lamp "+(st.s==="idle"?"":st.s);$("lampicon").setAttribute("stroke",st.s==="warn"?"#0a0d13":"#fff");
+  $("lampicon").innerHTML=st.s==="ok"?'<path d="M5 12l5 5L19 7"/>':st.s==="idle"?'<path d="M8 12h8"/>':'<path d="M12 7v6M12 17h.01"/>';
+  $("k-status").textContent={ok:"Healthy",warn:"Degraded",bad:"Failing",idle:"Idle"}[st.s];
+  $("k-status").style.color={ok:C.ok,warn:C.warn,bad:"#ff6b57",idle:C.muted}[st.s];
+  $("k-status-s").textContent=`${task()} · ${b?fus(b)+" budget":"no deadline yet"}`;
+  const r=st.rate,rp=jp?mp/jp:null;
+  $("k-rate").innerHTML=r==null?"–":(100*r).toFixed(r<.01?2:1)+"<small>%</small>";
+  $("k-rate").style.color=r==null?C.muted:r<.01?C.fg:r<.05?C.warn:"#ff6b57";
+  $("k-rate-s").innerHTML=r==null?"no jobs":`${m5} of ${j5} jobs · <b>${rp==null?"–":(100*rp).toFixed(rp<.01?2:1)+"%"}</b> previous min`;
+  const mx=winMax(5);
+  $("k-lat").textContent=mx?fus(mx):"–";$("k-lat").style.color=mx&&b&&mx>b?"#ff6b57":C.fg;
+  $("k-lat-s").innerHTML=mx&&b?`<b>${(mx/b).toFixed(1)}×</b> the ${fus(b)} deadline`:"&nbsp;";
+  if(tc){$("k-cause").textContent=KT[tc.k];$("k-cause").style.color=INTERF.has(tc.k)?"#ff8a73":C.fg;$("k-cause-i").style.setProperty("--kc",kc(tc.k));$("k-cause-i").innerHTML=icon(tc.k);
+    const lc=latestOf(tc.k);$("k-cause-s").innerHTML=`<b>${Math.round(100*tc.share)}%</b> of ${tc.tot} misses${lc&&VIA[pick(lc).via]?" · "+VIA[pick(lc).via]:""}`;}
+  else{$("k-cause").textContent=S.cards.length?"none in last 60 s":"–";$("k-cause").style.color=C.muted;$("k-cause-i").style.removeProperty("--kc");$("k-cause-i").innerHTML="";$("k-cause-s").innerHTML="&nbsp;";}
+  const L=S.latency||{};$("k-ttd").innerHTML=L.median_s!=null?L.median_s.toFixed(2)+"<small>s</small>":"–";
+  $("k-ttd-s").innerHTML=L.median_s!=null?`median of ${L.n} · worst ${L.max_s.toFixed(2)} s`:"from the target's own clock";
+  let ins;
+  if(st.s==="idle")ins=S.connected?`Waiting for <b>${esc(task())}</b> to run`:"Waiting for the target";
+  else if(st.s==="ok")ins=`<b>${esc(task())}</b> meets its ${fus(b)} deadline — ${(100*r).toFixed(2)}% late`;
+  else{const lc=tc?latestOf(tc.k):null;ins=`<b>${esc(task())}</b>: <span style="color:#ff8a73">${(100*r).toFixed(1)}% of jobs late</span>`+(tc?` — ${KT[tc.k].toLowerCase()} ${lc&&INTERF.has(tc.k)&&VIA[pick(lc).via]?VIA[pick(lc).via]:""}`:"");}
+  $("insight").innerHTML=ins;
+  $("t-lat").innerHTML=`Job latency vs the ${fus(b)} deadline <span class="sub">${mx&&b?(mx>b?"worst "+fus(mx)+" in the last 5 s":"all jobs within budget in the last 5 s"):"line: worst job per 250 ms · dots: diagnosed misses"}</span>`;
+  sparks();
+}
+function spark(id,vals,col,ref){const cv=$(id);if(!cv)return;const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+  cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext("2d");x.scale(dpr,dpr);if(vals.length<2)return;
+  const mx=Math.max(...vals,ref||0,1e-9),n=vals.length;
+  if(ref){const y=H-2-(H-4)*ref/mx;x.strokeStyle="#ffffff33";x.setLineDash([3,3]);x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();x.setLineDash([]);}
+  x.beginPath();vals.forEach((v,i)=>{const px=W*i/(n-1),py=H-2-(H-4)*v/mx;i?x.lineTo(px,py):x.moveTo(px,py);});
+  x.strokeStyle=col;x.lineWidth=2;x.stroke();x.lineTo(W,H);x.lineTo(0,H);x.closePath();x.fillStyle=col+"22";x.fill();}
+function buckets(sec,n){const t=now(),w=sec/n,out=new Array(n).fill(null).map(()=>[]);return {out,put:(tt,v)=>{const i=Math.floor((t-tt)/w);if(i>=0&&i<n)out[n-1-i].push(v);}};}
+function sparks(){
+  const b1=buckets(120,40);for(const s of S.samples)b1.put(s.t,s);
+  spark("sp-rate",b1.out.map(a=>{let j=0,m=0;for(const s of a){j+=s.jobs;m+=s.misses;}return j?m/j:0;}),"#EE7733");
+  const b2=buckets(120,40);for(const w of S.windows)b2.put(w.t,w.max_us);
+  spark("sp-lat",b2.out.map(a=>a.length?Math.max(...a):0),"#0077BB",budget());
+  spark("sp-ttd",S.cards.filter(c=>c.latency_s!=null).slice(-30).map(c=>c.latency_s),"#009988");
+}
+
+const lat=$("lat");let markers=[];
+function drawLat(){
+  const dpr=devicePixelRatio||1,W=lat.clientWidth,H=lat.clientHeight;if(!W)return;
+  if(lat.width!==W*dpr||lat.height!==H*dpr){lat.width=W*dpr;lat.height=H*dpr;}
+  const x=lat.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+  const t=now(),span=120,L=58,R=14,T=26,B=24,w=W-L-R,h=H-T-B,b=budget()||1000;
+  const pts=[];for(const c of S.cards){const tm=c.t_miss||c.t_arrived;for(const p of c.pts||[])pts.push({t:tm+p[0],us:p[1],k:KINDS[p[2]]||"UNCLASSIFIED",c});}
+  let top=b*2.2;for(const ww of S.windows)if(t-ww.t<span)top=Math.max(top,ww.max_us);for(const p of pts)if(t-p.t<span)top=Math.max(top,p.us);
+  top=Math.min(top*1.08,b*6);
+  const X=tt=>L+w*(1-(t-tt)/span),Y=us=>T+h*(1-Math.min(us,top)/top);
+  x.font="12px Segoe UI, system-ui";x.fillStyle=C.muted;x.strokeStyle=C.grid;x.lineWidth=1;
+  const step=top>8000?2000:top>4000?1000:top>2000?500:200;
+  for(let v=0;v<=top;v+=step){const y=Y(v);x.beginPath();x.moveTo(L,y);x.lineTo(L+w,y);x.stroke();x.textAlign="right";x.fillText(v>=1000?(v/1000)+" ms":v+" µs",L-8,y+4);}
+  x.textAlign="center";for(let s=0;s<=span;s+=30)x.fillText(s===span?"now":"−"+(span-s)+" s",L+w*s/span,H-6);
+  x.fillStyle="rgba(204,51,17,.07)";x.fillRect(L,T,w,Y(b)-T);
+  for(const e of S.events){if(!["fault","fix","deploy"].includes(e.kind))continue;const xx=X(e.t);if(xx<L||xx>L+w)continue;
+    const col=e.kind==="fault"?C.bad:e.kind==="fix"?C.ok:C.ctx;x.strokeStyle=col;x.lineWidth=2;x.setLineDash([5,4]);x.beginPath();x.moveTo(xx,T-6);x.lineTo(xx,T+h);x.stroke();x.setLineDash([]);
+    const m=/build\s+([\d.]+)/.exec(e.text);const lab=(m?"v"+m[1]:e.kind)+(e.kind==="fault"?" ⚠":e.kind==="fix"?" ✓":"");
+    x.font="600 13px Segoe UI, system-ui";const tw=x.measureText(lab).width+14;const lx=Math.max(L,Math.min(xx-tw/2,L+w-tw));
+    x.fillStyle=col;x.beginPath();x.roundRect(lx,2,tw,20,6);x.fill();x.fillStyle=e.kind==="fix"?"#0a0d13":"#fff";x.textAlign="center";x.fillText(lab,lx+tw/2,17);}
+  const ws=S.windows.filter(ww=>t-ww.t<span+1);
+  if(ws.length>1){x.beginPath();ws.forEach((ww,i)=>{const px=X(ww.t),py=Y(ww.max_us);i?x.lineTo(px,py):x.moveTo(px,py);});
+    x.strokeStyle="#7f8aa0";x.lineWidth=1.6;x.stroke();
+    x.lineTo(X(ws[ws.length-1].t),T+h);x.lineTo(X(ws[0].t),T+h);x.closePath();const g=x.createLinearGradient(0,T,0,T+h);g.addColorStop(0,"rgba(0,119,187,.30)");g.addColorStop(1,"rgba(0,119,187,.02)");x.fillStyle=g;x.fill();
+    x.strokeStyle=C.bad;x.lineWidth=2.4;for(let i=1;i<ws.length;i++){if(ws[i].max_us>b||ws[i-1].max_us>b){x.beginPath();x.moveTo(X(ws[i-1].t),Y(ws[i-1].max_us));x.lineTo(X(ws[i].t),Y(ws[i].max_us));x.stroke();}}}
+  x.strokeStyle="#eef1f6";x.lineWidth=1.6;x.setLineDash([8,5]);x.beginPath();x.moveTo(L,Y(b));x.lineTo(L+w,Y(b));x.stroke();x.setLineDash([]);
+  x.font="600 13px Segoe UI, system-ui";x.textAlign="left";x.fillStyle="#eef1f6";x.fillText("deadline "+fus(b),L+6,Y(b)-6);
+  markers=[];for(const p of pts){if(t-p.t>span||p.t>t)continue;const px=X(p.t),py=Y(p.us);markers.push({px,py,p});
+    x.globalAlpha=.85;x.fillStyle=kc(p.k);if(INTERF.has(p.k)){x.fillRect(px-3.5,py-3.5,7,7);}else{x.beginPath();x.arc(px,py,3,0,7);x.fill();}x.globalAlpha=1;}
+}
+lat.addEventListener("mousemove",e=>{const r=lat.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  const m=markers.find(m=>Math.hypot(m.px-mx,m.py-my)<7);const tip=$("tip");
+  if(m){tip.style.display="block";tip.style.left=(e.clientX+12)+"px";tip.style.top=(e.clientY+12)+"px";tip.innerHTML=`<b style="color:${kc(m.p.k)}">${KT[m.p.k]}</b> · ${fus(m.p.us)} · ${hms(m.p.t)}`;lat.style.cursor="pointer";}
+  else{tip.style.display="none";lat.style.cursor="default";}});
+lat.addEventListener("mouseleave",()=>$("tip").style.display="none");
+lat.addEventListener("click",e=>{const r=lat.getBoundingClientRect();const m=markers.find(m=>Math.hypot(m.px-(e.clientX-r.left),m.py-(e.clientY-r.top))<8);if(m)openDrawer(m.p.c);});
+
+function donut(){
+  const c=Object.entries(causes(60)).sort((a,b)=>b[1]-a[1]),tot=c.reduce((a,b)=>a+b[1],0),svg=$("donut");
+  if(!tot){svg.innerHTML=`<circle cx="100" cy="100" r="70" fill="none" stroke="#1c2330" stroke-width="26"/><text x="100" y="98" text-anchor="middle" fill="#8d97aa" font-size="15">no misses</text><text x="100" y="118" text-anchor="middle" fill="#808a9e" font-size="12">last 60 s</text>`;
+    $("legend").innerHTML="";$("t-donut").innerHTML=`No diagnosed misses <span class="sub">last 60 s</span>`;return;}
+  const R=70,Cc=2*Math.PI*R;let off=0,h="";
+  for(const [k,v] of c){const len=Cc*v/tot;h+=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${kc(k)}" stroke-width="26" stroke-dasharray="${Math.max(len-1.5,0.5)} ${Cc}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;off+=len;}
+  const p=Math.round(100*c[0][1]/tot);
+  h+=`<text x="100" y="104" text-anchor="middle" fill="#eef1f6" font-size="38" font-weight="700">${p}%</text><text x="100" y="128" text-anchor="middle" fill="#8d97aa" font-size="13">${tot} misses</text>`;
+  svg.innerHTML=h;
+  $("legend").innerHTML=c.slice(0,6).map(([k,v],i)=>`<div class="lg ${i&&!INTERF.has(k)?"dimmed":""}" style="--kc:${kc(k)}"><i></i><span>${KT[k]}</span><b class="num">${Math.round(100*v/tot)}%</b></div>`).join("");
+  const lc=latestOf(c[0][0]);$("t-donut").innerHTML=`${KT[c[0][0]]} causes ${p}% of misses <span class="sub">${lc&&VIA[pick(lc).via]&&INTERF.has(c[0][0])?VIA[pick(lc).via]+" · ":""}last 60 s</span>`;
+}
+
+function chainSvg(m){
+  const nodes=[{name:m.root.thread||m.task,prio:m.root.priority}];const edges=[];
+  for(const n of m.chain||[]){if(["server_execution","self_execution","unaccounted"].includes(n.kind))continue;
+    edges.push({verb:{blocked_on_mutex:"waits on mutex",condvar_wait:"waits on condvar",sem_wait:"waits on semaphore",preempted_by:"preempted by",blocked_on_server:"waits for reply",queued_behind:"queued behind",send_wait:"waits to send",backlog:"backlog from",release_latency:"late release"}[n.kind]||n.verb||n.kind,us:n.us});
+    nodes.push({name:n.thread,prio:n.priority});}
+  if(nodes.length===1){nodes.push({name:m.kind==="RELEASE_LATENCY"?"platform":"own work",prio:null});edges.push({verb:m.kind==="RELEASE_LATENCY"?"late release":"runs",us:null});}
+  const N=Math.min(nodes.length,4),W=600,H=96,bw=(W-(N-1)*52)/N;let s="";
+  for(let i=0;i<N;i++){const n=nodes[i],x0=i*(bw+52),last=i===N-1,col=last&&INTERF.has(m.kind)?kc(m.kind):last?"#5c6578":"#2c3547";
+    const nm=String(n.name).split("/").pop();const short=nm.length>16?nm.slice(0,15)+"…":nm;
+    s+=`<rect x="${x0}" y="22" width="${bw}" height="52" rx="10" fill="${last?col+"33":"#1a2130"}" stroke="${col}" stroke-width="${last?2.2:1.4}"/>`+
+       `<text x="${x0+bw/2}" y="${n.prio!=null?45:53}" text-anchor="middle" fill="#eef1f6" font-size="15" font-weight="600">${esc(short)}</text>`+
+       (n.prio!=null?`<text x="${x0+bw/2}" y="64" text-anchor="middle" fill="#8d97aa" font-size="12">prio ${n.prio}</text>`:"");
+    if(i<N-1){const e=edges[i],ax=x0+bw+4,bx=x0+bw+48;s+=`<path d="M${ax} 48 H${bx-2}" stroke="#8d97aa" stroke-width="2" marker-end="url(#ah)"/>`+
+       `<text x="${(ax+bx)/2}" y="14" text-anchor="middle" fill="#8d97aa" font-size="12">${esc(e.verb)}</text>`+(e.us?`<text x="${(ax+bx)/2}" y="92" text-anchor="middle" fill="#cfd6e3" font-size="12" font-weight="600">${fus(e.us)}</text>`:"");}}
+  return `<svg class="chainsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d97aa"/></marker></defs>${s}</svg>`;
+}
+function pick(c){return (c.misses||[]).find(x=>x.kind===c.dominant)||c.headline||{};}
+function renderCard(){
+  const c=S.cards[S.cards.length-1];if(!c||!c.headline)return;const m=pick(c);
+  $("card").innerHTML=`<div class="rcc" id="rcc"><div class="top"><div class="cicon" style="--kc:${kc(m.kind)}">${icon(m.kind)}</div>
+    <div style="min-width:0"><div class="kind" style="color:${INTERF.has(m.kind)?"#ff8a73":C.fg}">${KT[m.kind]}${VIA[m.via]&&INTERF.has(m.kind)?` <span style="font-weight:500;color:#8d97aa;font-size:17px">${VIA[m.via]}</span>`:""}</div>
+    <div class="kmeta">${esc(m.task)} late by <b style="color:#ff8a73">${fus(m.over_us)}</b> · snapshot #${c.seq} · ${hms(c.t_ready)}</div></div>
+    <div class="lat"><div class="big num">${c.latency_s!=null?c.latency_s.toFixed(2)+" s":"–"}</div><div class="small">miss → diagnosis</div></div></div>
+    ${chainSvg(m)}<div class="fixchip">Fix · ${esc(m.short_fix||"open the report")}</div></div>`;
+  $("rcc").onclick=()=>openDrawer(c);keyOpen($("rcc"),c);
+  $("t-card").innerHTML=`Latest root cause <span class="sub">click for evidence, report and Perfetto</span>`;
+}
+
+function heat(){
+  const svg=$("heat"),W=svg.clientWidth||400,H=svg.clientHeight||200,t=now(),span=120,cols=24,acc={},tot={},role={};
+  for(const c of S.cards){const tm=c.t_miss||c.t_arrived;if(t-tm>span)continue;const col=Math.max(0,Math.min(cols-1,Math.floor((span-(t-tm))/span*cols)));
+    for(const m of c.misses||[])for(const n of m.chain||[]){if(!n.thread||n.thread==="?"||n.kind==="self_execution")continue;
+      const key=n.thread;acc[key]=acc[key]||new Array(cols).fill(0);acc[key][col]+=n.us;tot[key]=(tot[key]||0)+n.us;
+      role[key]=role[key]||{c:0,w:0};role[key][n.kind==="preempted_by"||n.kind==="backlog"?"c":"w"]+=n.us;}}
+  const rows=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]).slice(0,5);
+  if(!rows.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#8d97aa" font-size="15">no blamed threads in the last 2 min</text>`;$("t-heat").innerHTML=`Who took the time <span class="sub">2 min</span>`;return;}
+  const lw=128,rh=Math.min(34,(H-22)/rows.length),cw=(W-lw)/cols,mx=Math.max(...rows.flatMap(r=>acc[r]));let s="";
+  rows.forEach((r,i)=>{const name=r,rl=role[r].c>role[r].w?"culprit":"chain";const nm=name.split("/").pop();const y=i*rh;
+    s+=`<text x="0" y="${y+rh/2+5}" fill="${rl==="culprit"?"#eef1f6":"#b4bdcc"}" font-size="13" font-weight="${rl==="culprit"?600:400}">${esc(nm.length>15?nm.slice(0,14)+"…":nm)}</text>`;
+    acc[r].forEach((v,j)=>{const a=v?0.2+0.8*Math.sqrt(v/mx):0.06;const col=rl==="culprit"?"238,119,51":"0,119,187";
+      s+=`<rect x="${lw+j*cw+1}" y="${y+2}" width="${Math.max(cw-2,1)}" height="${rh-4}" rx="3" fill="rgba(${v?col:"140,150,170"},${a})"><title>${esc(nm)}: ${fus(v)}</title></rect>`;});});
+  s+=`<text x="${lw}" y="${H-4}" fill="#808a9e" font-size="12">−2 min</text><text x="${W}" y="${H-4}" text-anchor="end" fill="#808a9e" font-size="12">now</text>`;
+  svg.innerHTML=s;const top2=rows.slice(0,2).map(r=>r.split("/").pop());
+  $("t-heat").innerHTML=`${esc(top2.join(" and "))} take${top2.length>1?"":"s"} the time <span class="sub">orange: preempting · blue: waited on</span>`;
+}
+
+function addTile(c){const d=document.createElement("div");d.className="ht";d.style.setProperty("--kc",kc(c.dominant||"UNCLASSIFIED"));d.innerHTML=icon(c.dominant);
+  d.title=`#${c.seq} ${KT[c.dominant]||""}`;d.onclick=()=>openDrawer(c);keyOpen(d,c);const h=$("hist");h.prepend(d);while(h.children.length>36)h.lastChild.remove();
+  const n=S.cards.length,i=S.cards.filter(x=>INTERF.has(x.dominant)).length;$("t-hist").innerHTML=`${n} snapshots diagnosed <span class="sub">${i} with interference</span>`;}
+
+function openDrawer(c){const m=pick(c);
+  const ev=(m.evidence||[]).map(e=>`<li>${esc(e)}</li>`).join("");
+  $("dbody").innerHTML=`<div class="cicon" style="--kc:${kc(m.kind)};width:46px;height:46px;margin-bottom:12px">${icon(m.kind)}</div>
+   <h3>${KT[m.kind]||m.kind}${VIA[m.via]?" "+VIA[m.via]:""}</h3><div class="meta">snapshot #${c.seq} · ${hms(c.t_ready)} · ${m.confidence||""} confidence · ${c.n_misses} misses in this snapshot</div>
+   ${chainSvg(m)}<p>${esc(m.explanation)}</p>${ev?`<ul>${ev}</ul>`:""}<div class="fix"><b>Fix.</b> ${esc(m.fix_hint)}</div>
+   <div class="btns"><a class="btn pri" href="${c.report}" target="_blank" rel="noopener">Full report</a><button class="btn" id="pf">Open in Perfetto</button><a class="btn" href="/snap/${c.seq}/trace">Download trace</a></div>`;
+  $("pf").onclick=()=>perfetto(c);$("drawer").classList.add("on");$("scrim").classList.add("on");}
+function keyOpen(el,c){el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label",`Open details of snapshot ${c.seq}: ${KT[c.dominant]||""}`);
+  el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDrawer(c);}};}
+function closeDrawer(){$("drawer").classList.remove("on");$("scrim").classList.remove("on");}
+$("dx").onclick=closeDrawer;$("scrim").onclick=closeDrawer;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer();});
+async function perfetto(c){const url=c.perfetto,win=window.open("https://ui.perfetto.dev/#!/");
+  if(!win){const a=document.createElement("a");a.href=url;a.download=`ddoc-snap-${c.seq}.perfetto.json`;document.body.appendChild(a);a.click();a.remove();return;}
+  const buf=await (await fetch(url)).arrayBuffer();const ping=setInterval(()=>win.postMessage("PING","https://ui.perfetto.dev"),60);
+  const on=e=>{if(e.data!=="PONG")return;clearInterval(ping);removeEventListener("message",on);win.postMessage({perfetto:{buffer:buf,title:`Deadline Doctor snapshot #${c.seq}`,fileName:`ddoc-snap-${c.seq}.json`}},"https://ui.perfetto.dev");};
+  addEventListener("message",on);setTimeout(()=>clearInterval(ping),20000);}
+
+function setConn(){const l=$("live");if(S.replay){l.className="live replay";l.textContent="REPLAY";}else if(S.connected){l.className="live";l.textContent="LIVE";}else{l.className="live off";l.textContent="OFFLINE";}
+  $("cdot").className="dot "+(S.connected?"on":"bad");$("conn").textContent=S.connected?(S.label||"streaming"):"reconnecting";
+  $("f-src").textContent=`source: ddocd on ${S.label||"?"} via ddoc_stream${S.replay?" (replay of saved snapshots)":""}`;}
+function load(st){S=Object.assign(S,st);S.samples=st.samples||[];S.windows=st.windows||[];S.cards=st.cards||[];S.events=st.events||[];
+  $("hist").innerHTML="";S.cards.forEach(addTile);renderCard();setConn();refresh();}
+function refresh(){kpis();donut();heat();}
+const es=new EventSource("/events");
+es.addEventListener("state",e=>load(JSON.parse(e.data)));
+es.addEventListener("status",e=>{const s=JSON.parse(e.data);lastUpd=s.t;S.samples.push({t:s.t,jobs:s.jobs||0,misses:s.misses||0});if(S.samples.length>1500)S.samples.splice(0,300);
+  for(const w of s.win||[])S.windows.push(w);if(S.windows.length>1500)S.windows.splice(0,300);if(s.deadlines)S.status.deadlines=s.deadlines;});
+es.addEventListener("conn",e=>{S.connected=JSON.parse(e.data).connected;setConn();});
+es.addEventListener("event",e=>S.events.push(JSON.parse(e.data)));
+es.addEventListener("snapshot",e=>{const d=JSON.parse(e.data);S.cards.push(d.card);S.latency=d.latency||S.latency;addTile(d.card);renderCard();refresh();});
+es.onerror=()=>{S.connected=false;setConn();};
+setInterval(()=>{drawLat();$("f-upd").textContent="last updated "+(lastUpd?hms(lastUpd):"–");},250);
+setInterval(refresh,1000);addEventListener("resize",()=>{drawLat();refresh();});
+</script>
+</body>
+</html>

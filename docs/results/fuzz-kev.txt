@@ -1,0 +1,9 @@
+# Binary .kev fuzzing (150 damaged copies of a real QNX 8.0 snapshot through the SDP traceprinter and ddoc analyze), 2026-11-24
+kev fuzz: 150 cases: ok=68 clean_error=82 crash=0 hang=0
+      3 ddoc: error: traceprinter failed on /tmp/kevfuzz/fN.kev: TRACEPARSER: function call traceparser() failed, internal error code(15)
+      3 ddoc: error: traceprinter failed on /tmp/kevfuzz/fN.kev: TRACEPARSER: function call traceparser() failed, internal error code(15)
+      3 ddoc: error: traceprinter failed on /tmp/kevfuzz/fN.kev: TRACEPARSER: function call traceparser() failed, internal error code(15)
+      3 ddoc: error: traceprinter failed on /tmp/kevfuzz/fN.kev: TRACEPARSER: function call traceparser() failed, internal error code(15)
+      3 ddoc: error: traceprinter failed on /tmp/kevfuzz/fN.kev: TRACEPARSER: function call traceparser() failed, internal error code(15)
+
+[exited with code 0]

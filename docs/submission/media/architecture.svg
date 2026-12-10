@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <title>Deadline Doctor architecture</title>
+  <desc>On the QNX 8.0 target, a real-time app marks its jobs, the kernel trace records every thread, and the ddocd flight recorder keeps the latest trace; on a deadline miss it saves a snapshot. The snapshot streams over ssh to the host analyzer, which feeds a live dashboard, a report with a Perfetto timeline, and an MCP server for AI assistants.</desc>
+  <defs>
+    <marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#111"/>
+    </marker>
+    <marker id="hl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#8a8a8a"/>
+    </marker>
+    <style>
+      text{font-family:"Segoe UI", Helvetica, Arial, sans-serif}
+      .zone{fill:#f7f7f7;stroke:#d4d4d4;stroke-width:2}
+      .zl{fill:#6e6e6e;font-size:20px;font-weight:600;letter-spacing:3px}
+      .box{fill:#fff;stroke:#3a3a3a;stroke-width:2}
+      .t{fill:#111;font-size:32px;font-weight:600}
+      .s{fill:#6e6e6e;font-size:22px}
+      .c{fill:#6e6e6e;font-size:21px;font-family:Consolas, Menlo, monospace}
+      .el{fill:#111;font-size:21px;font-weight:600}
+      .main{stroke:#111;stroke-width:4;fill:none}
+      .side{stroke:#8a8a8a;stroke-width:3;fill:none}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#fff"/>
+
+  <rect class="zone" x="60" y="60" width="600" height="780" rx="16"/>
+  <text class="zl" x="100" y="112">QNX 8.0 TARGET</text>
+  <rect class="zone" x="760" y="60" width="780" height="780" rx="16"/>
+  <text class="zl" x="800" y="112">HOST</text>
+
+  <rect class="box" x="100" y="150" width="520" height="110" rx="10"/>
+  <text class="t" x="132" y="198">Real-time app</text>
+  <text class="c" x="132" y="234">libddoc</text>
+
+  <rect class="box" x="100" y="320" width="520" height="110" rx="10"/>
+  <text class="t" x="132" y="368">Kernel trace</text>
+  <text class="s" x="132" y="404">always on, every thread</text>
+
+  <rect class="box" x="100" y="490" width="520" height="110" rx="10" stroke-width="3"/>
+  <text class="t" x="132" y="538">Flight recorder</text>
+  <text class="c" x="132" y="574">ddocd  /dev/ddoc</text>
+
+  <rect class="box" x="100" y="660" width="520" height="110" rx="10" stroke-width="3"/>
+  <text class="t" x="132" y="708">Snapshot</text>
+  <text class="s" x="132" y="744">trace around the miss</text>
+
+  <path class="side" d="M360 262V316" marker-end="url(#hl)"/>
+  <path class="side" d="M360 432V486" marker-end="url(#hl)"/>
+  <path class="main" d="M360 602V654" marker-end="url(#hd)"/>
+  <text class="el" x="382" y="636">on miss</text>
+
+  <path class="main" d="M620 715H710V465H794" marker-end="url(#hd)"/>
+  <text class="el" x="722" y="596">ssh</text>
+
+  <rect x="800" y="390" width="300" height="150" rx="10" fill="#111"/>
+  <text x="832" y="452" fill="#fff" font-size="34" font-weight="600">Analyzer</text>
+  <text x="832" y="492" fill="#c8c8c8" font-size="22">root cause</text>
+
+  <path class="main" d="M1100 465H1140"/>
+  <path class="main" d="M1140 250V650"/>
+  <path class="main" d="M1140 250H1174" marker-end="url(#hd)"/>
+  <path class="main" d="M1140 465H1174" marker-end="url(#hd)"/>
+  <path class="main" d="M1140 650H1174" marker-end="url(#hd)"/>
+
+  <rect class="box" x="1180" y="200" width="320" height="100" rx="10"/>
+  <text class="t" x="1210" y="261">Live dashboard</text>
+  <rect class="box" x="1180" y="415" width="320" height="100" rx="10"/>
+  <text class="t" x="1210" y="476">Report, Perfetto</text>
+  <rect class="box" x="1180" y="600" width="320" height="100" rx="10"/>
+  <text class="t" x="1210" y="661">MCP for AI</text>
+</svg>

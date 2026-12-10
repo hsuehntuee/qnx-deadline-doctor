@@ -1,0 +1,14 @@
+{
+ "iterations": 3000,
+ "seconds": 101.4,
+ "status": {
+  "clean_error": 282,
+  "ok": 2718
+ },
+ "crash_signatures": {},
+ "crash_counts": {},
+ "max_case_seconds": 1.71,
+ "max_input_mb": 1.78,
+ "max_seconds_per_mb": 14.8,
+ "sources": 8
+}

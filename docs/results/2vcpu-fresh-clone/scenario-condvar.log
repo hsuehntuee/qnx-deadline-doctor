@@ -1,0 +1,104 @@
++ ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o Port=2222 -o BatchMode=yes -o ConnectTimeout=10 root@127.0.0.1 S=condvar; rm -rf /tmp/ddoc/$S; cd ddoc && ./run_demo.sh -s -t 10 -d /tmp/ddoc/$S $S
+run_demo: starting ddocd (snapshots in /tmp/ddoc/condvar, log /tmp/ddoc/condvar/ddocd.log)
+run_demo: scenario 'condvar' for 10 s
+hog: prio 30, 2 ms burst every 10 ms on CPU 0
+cv_offload: planner prio 60, period 1000 us, budget 800 us; path-worker prio 20, 200 us per request (handoff by condition variable)
+cv_planner: done: cycles=9990 misses=2505 (25.08%) max=9444us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":6258711},"snapshots":5,"snapshot_dir":"/tmp/ddoc/condvar","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":93,"failed_snapshots":0,"cycles_per_sec":2979580080,"cpus":2,"now_cycles":557937012309,"last_error":"","deadlines":[{"id":1,"name":"cv_planner","pid":6230041,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":2505,"max_us":9444,"last_us":447,"miss_notifications":98,"hist_log2_us":[0,0,0,0,0,0,0,0,6099,1578,1138,1094,77,4,0,0,0,0,0,0,0,0,0,0],"windows":[[8,3591,250,60],[9,2656,250,61],[10,7220,250,89],[11,2316,250,53],[12,3066,250,59],[13,4987,250,65],[14,2479,250,59],[15,2445,250,61],[16,2268,249,58],[17,2337,251,56],[18,2270,250,56],[19,2208,250,57],[20,4738,250,79],[21,4183,250,65],[22,4357,250,61],[23,2569,250,56],[24,2188,250,56],[25,3394,250,61],[26,2465,250,58],[27,2186,250,58],[28,2203,250,56],[29,9444,250,98],[30,2439,250,55],[31,2205,250,54],[32,2235,250,55],[33,2252,250,61],[34,2457,250,57],[35,2211,250,57],[36,2547,250,55],[37,2567,250,58],[38,2242,250,57],[39,8020,250,102]]}]}
+
+=== snapshots in /tmp/ddoc/condvar (5 new) ===
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/condvar/snap-1.json
+-rw-r--r--  1 root root 1145685 2026-11-24 17:31 /tmp/ddoc/condvar/snap-1.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/condvar/snap-2.json
+-rw-r--r--  1 root root 2600789 2026-11-24 17:31 /tmp/ddoc/condvar/snap-2.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:31 /tmp/ddoc/condvar/snap-3.json
+-rw-r--r--  1 root root 2576229 2026-11-24 17:31 /tmp/ddoc/condvar/snap-3.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:32 /tmp/ddoc/condvar/snap-4.json
+-rw-r--r--  1 root root 2513781 2026-11-24 17:32 /tmp/ddoc/condvar/snap-4.kev
+-rw-r--r--  1 root root     371 2026-11-24 17:32 /tmp/ddoc/condvar/snap-5.json
+-rw-r--r--  1 root root 2680853 2026-11-24 17:32 /tmp/ddoc/condvar/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/condvar
+RESULT scenario=condvar misses=2505 new_snapshots=5 ring=recording
+hog: exit after 1040 bursts
+run_demo: stopping ddocd
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc pull --target root@127.0.0.1:2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=~/.ssh/id_ed25519 --remote-dir /tmp/ddoc/condvar --dest /tmp/final/bringup-logs/20261125-012851/snaps/condvar
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-1.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-2.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-3.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-4.kev
+pulled /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-5.kev
+5 new snapshot(s) in /tmp/final/bringup-logs/20261125-012851/snaps/condvar
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc analyze /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-1.kev --html /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-1.html --perfetto /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-1.perfetto.json
+wrote /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-1.html
+wrote /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-1.perfetto.json (open at https://ui.perfetto.dev)
+Deadline Doctor - QNX deadline-miss analysis
+============================================
+Trace    : /tmp/final/bringup-logs/20261125-012851/snaps/condvar/snap-1.kev
+Span     : 394.360 ms, 2 CPU(s), 28252 events, 139 threads, 1266 IPC transactions
+Snapshot : seq 1  trigger=miss deadline=1 elapsed=2143 us  time=2026-11-24T17:31:53.881Z
+
+Deadlines
+  ID  NAME        THREAD                         BUDGET  JOBS  MISSES  MEAN    P99      MAX
+  1   cv_planner  cv_offload/planner[6230041:1]  800 us  25    8       886 us  2135 us  2135 us
+
+VERDICT: cv_planner missed its deadline: 2135 us elapsed vs 800 us budget. Top cause: UNCLASSIFIED (1335 us, 63% of the job).
+
+MISS (snapshot trigger): cv_planner on cv_offload/planner[6230041:1] prio 60
+----------------------------------------------------------------------------
+  job window : +92.053 ms .. +94.188 ms
+  elapsed    : 2135 us vs budget 800 us  -> 1335 us over
+
+  Findings (ranked by blamed time)
+   1. UNCLASSIFIED             1335 us   62.5% of job   confidence: low
+      No single cause dominates the overrun, or the trace lacks the state/COMM events needed to
+      attribute it.
+      fix: Capture a longer window (post_ms) and make sure THREAD, COMM, KER_CALL and INT
+      classes are traced in wide mode.
+
+  Blame tree (where the job's time went)
+    job cv_offload/planner[6230041:1] p60 ...........................   2135 us 100.0%
+    +- condvar_wait signalled by cv_offload/path-worker[6230041:2] ..   1974 us  92.5%
+    |  +- unaccounted ...............................................   1719 us  80.5%
+    |  `- server_execution cv_offload/path-worker p20 ...............    255 us  12.0%
+    +- self_execution cv_offload/planner p60 ........................    114 us   5.3%
+    +- release_latency (waiting for the timer pulse) ................     38 us   1.8%
+    +- unaccounted ..................................................      8 us   0.4%
+    `- blocked_on_mutex held by cv_offload/path-worker[6230041:2] ...      2 us   0.1%
+       `- server_execution cv_offload/path-worker p20 ...............      2 us   0.1%
+
+  Timeline +91.925 ms .. +94.317 ms   (1 column = 33.2 us)
+                                                   B                       D                                        X    
+  cv_offload/planner[6230041:1] p60            |.....#CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC#####CC|
+  cv_offload/path-worker[6230041:2] p20        |CCCCCC---------------------------------------------------########-------|
+  hog[6225944:1] p30                           |####-####################################################zzzzzzzzzzzzzzz|
+  ddocd/ddoc-resmgr[6148118:1] p60             |....................................................................--#R|
+  devb-eide/fsys_resmgr[65544:14] p10          |.......................................................................#|
+  procnto-smp-instr/clock_cpu_0[1:5] p254      |iiii-iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii|
+  procnto-smp-instr/proc_pool_thread[1:17] p60 |........................................................................|
+  ddocd/ddoc-recorder[6148118:2] p40           |CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCz|
+  B job begin  D deadline (begin+budget)  X miss reported
+  # running  - ready (preempted)  S send-blocked  R reply-blocked  . receive/other wait  z sleep  M mutex/sem  ' ' no data
+
+Other misses (7):
+    +94.671 ms  cv_planner       1625 us / 800 us  top: SLOW_SERVER 464 us
+    +94.985 ms  cv_planner        939 us / 800 us  top: SLOW_SERVER 833 us
+   +104.178 ms  cv_planner       2124 us / 800 us  top: UNCLASSIFIED 1324 us
+   +104.487 ms  cv_planner       1441 us / 800 us  top: SLOW_SERVER 404 us
+   +114.162 ms  cv_planner       2108 us / 800 us  top: RELEASE_LATENCY 115 us
+   +114.471 ms  cv_planner       1425 us / 800 us  top: RELEASE_LATENCY 1115 us
+   +114.893 ms  cv_planner        848 us / 800 us  top: RELEASE_LATENCY 425 us
+
+Warnings:
+  - 1 line(s) not understood (kept out of the analysis)
+  first unparsed lines:
+    35241: " (0x00000a30 0x00000000 0x00000000)
++ env PYTHONPATH=/tmp/final/host/src python3 -m ddoc check /tmp/final/bringup-logs/20261125-012851/snaps/condvar --expect PRIORITY_INVERSION
+snap-1.kev               8 misses  SLOW_SERVER 3, RELEASE_LATENCY 3, UNCLASSIFIED 2
+snap-2.kev              51 misses  PRIORITY_INVERSION 50, SLOW_SERVER 1
+snap-3.kev              51 misses  PRIORITY_INVERSION 51
+snap-4.kev              51 misses  PRIORITY_INVERSION 47, RELEASE_LATENCY 3, UNCLASSIFIED 1
+snap-5.kev              51 misses  PRIORITY_INVERSION 50, RELEASE_LATENCY 1
+expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 198/212 misses; trigger miss: UNCLASSIFIED; 5 snapshot(s))

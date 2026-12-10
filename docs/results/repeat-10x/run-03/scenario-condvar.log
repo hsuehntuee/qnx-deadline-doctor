@@ -1,0 +1,116 @@
++ ssh -i /home/user/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o Port=2222 -o Port=2222 -o BatchMode=yes -o ConnectTimeout=10 root@127.0.0.1 S=condvar; rm -rf /tmp/ddoc/$S; cd ddoc && ./run_demo.sh -s -t 10 -d /tmp/ddoc/$S $S
+run_demo: starting ddocd (snapshots in /tmp/ddoc/condvar, log /tmp/ddoc/condvar/ddocd.log)
+run_demo: scenario 'condvar' for 10 s
+hog: prio 30, 2 ms burst every 10 ms on CPU 0
+cv_offload: planner prio 60, period 1000 us, budget 800 us; path-worker prio 20, 200 us per request (handoff by condition variable)
+cv_planner: done: cycles=9990 misses=3195 (31.98%) max=13923us budget=800us
+
+=== cat /dev/ddoc ===
+{"armed":true,"ring":{"state":"recording","kbytes":8192,"logger_pid":19058711},"snapshots":5,"snapshot_dir":"/tmp/ddoc/condvar","last_snapshot":"snap-5.kev","post_ms":20,"cooldown_ms":2000,"triggers":5,"dropped_triggers":94,"failed_snapshots":0,"cycles_per_sec":3061435260,"cpus":2,"now_cycles":2303762097182,"last_error":"","deadlines":[{"id":1,"name":"cv_planner","pid":19021850,"tid":1,"budget_us":800,"active":false,"cycles":9990,"misses":3195,"max_us":13923,"last_us":414,"miss_notifications":99,"hist_log2_us":[0,0,0,0,0,0,0,0,5955,1681,1189,1065,66,34,0,0,0,0,0,0,0,0,0,0],"windows":[[9,2754,249,82],[10,8313,251,103],[11,2341,250,76],[12,2449,250,76],[13,2447,251,75],[14,4360,249,82],[15,2631,250,79],[16,2304,250,77],[17,2335,250,76],[18,2470,250,76],[19,3158,251,80],[20,8774,248,110],[21,2479,251,76],[22,2331,250,75],[23,2370,250,76],[24,2408,249,77],[25,3237,251,75],[26,2678,251,77],[27,2633,249,77],[28,2368,249,77],[29,2542,250,75],[30,13923,252,119],[31,2402,249,75],[32,3624,249,79],[33,2358,252,75],[34,2425,251,76],[35,3123,249,75],[36,2371,249,75],[37,3203,251,76],[38,2319,248,75],[39,2395,250,77],[40,414,1,0]]}]}
+
+=== snapshots in /tmp/ddoc/condvar (5 new) ===
+-rw-r--r--  1 root root     374 2026-12-10 12:58 /tmp/ddoc/condvar/snap-1.json
+-rw-r--r--  1 root root 1120981 2026-12-10 12:58 /tmp/ddoc/condvar/snap-1.kev
+-rw-r--r--  1 root root     374 2026-12-10 12:58 /tmp/ddoc/condvar/snap-2.json
+-rw-r--r--  1 root root 2536181 2026-12-10 12:58 /tmp/ddoc/condvar/snap-2.kev
+-rw-r--r--  1 root root     374 2026-12-10 12:58 /tmp/ddoc/condvar/snap-3.json
+-rw-r--r--  1 root root 2680693 2026-12-10 12:58 /tmp/ddoc/condvar/snap-3.kev
+-rw-r--r--  1 root root     373 2026-12-10 12:58 /tmp/ddoc/condvar/snap-4.json
+-rw-r--r--  1 root root 2677589 2026-12-10 12:58 /tmp/ddoc/condvar/snap-4.kev
+-rw-r--r--  1 root root     375 2026-12-10 12:58 /tmp/ddoc/condvar/snap-5.json
+-rw-r--r--  1 root root 2703813 2026-12-10 12:58 /tmp/ddoc/condvar/snap-5.kev
+
+Pull them to the host with:  ddoc pull --target root@<target-ip> --remote-dir /tmp/ddoc/condvar
+RESULT scenario=condvar misses=3195 new_snapshots=5 ring=recording
+hog: exit after 1044 bursts
+run_demo: stopping ddocd
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc pull --target root@127.0.0.1:2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentityFile=/home/user/.ssh/id_ed25519 --remote-dir /tmp/ddoc/condvar --dest /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar/snap-1.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar/snap-2.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar/snap-3.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar/snap-4.kev
+pulled /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar/snap-5.kev
+5 new snapshot(s) in /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc analyze /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar/snap-1.kev --html /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar/snap-1.html --perfetto /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar/snap-1.perfetto.json
+wrote /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar/snap-1.html
+wrote /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar/snap-1.perfetto.json (open at https://ui.perfetto.dev)
+Deadline Doctor - QNX deadline-miss analysis
+============================================
+Trace    : /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar/snap-1.kev
+Span     : 381.458 ms, 2 CPU(s), 27360 events, 140 threads, 1270 IPC transactions
+Snapshot : seq 1  trigger=miss deadline=1 elapsed=2246 us  time=2026-12-10T12:58:14.103Z
+
+Deadlines
+  ID  NAME        THREAD                          BUDGET  JOBS  MISSES  MEAN    P99      MAX
+  1   cv_planner  cv_offload/planner[19021850:1]  800 us  24    9       885 us  2285 us  2285 us
+
+VERDICT: cv_planner missed its deadline: 2237 us elapsed vs 800 us budget. Top cause: PRIORITY_INVERSION (1866 us, 83% of the job).
+         mutex owner inferred from the thread that released the mutex in 9 mutex wait(s): no SYNC_MUTEX_LOCK owner field for them (narrow-mode or synthetic trace, a condvar wait re-acquiring its mutex, or a lock call before the snapshot)
+
+MISS (snapshot trigger): cv_planner on cv_offload/planner[19021850:1] prio 60
+-----------------------------------------------------------------------------
+  job window : +81.148 ms .. +83.384 ms
+  elapsed    : 2237 us vs budget 800 us  -> 1437 us over
+
+  Findings (ranked by blamed time)
+   1. PRIORITY_INVERSION       1866 us   83.4% of job   confidence: high
+      cv_offload/planner (prio 60) waited on a condition variable for a signal from
+      cv_offload/path-worker, and that thread was preempted for 1866 us by hog (prio 30) - a
+      thread of LOWER priority than cv_offload/planner. A condvar has no owner, so QNX cannot
+      boost the thread that will signal it: priority inversion through a condition variable.
+      * hog (prio 30) ran for 1866 us while cv_offload/path-worker (prio 20), which
+        cv_offload/planner (prio 60) was waiting on, was READY
+      * cv_offload/planner (prio 60) waited on a condition variable for cv_offload/path-
+        worker, which ran at priority 20 (< 60) for 205 us: a condition variable has no
+        owner, so the kernel cannot boost the thread that will signal it
+      fix: A condition variable has no owner, so no priority inheritance can help: run the
+      thread that signals it at (or above) the waiter's priority, or hand the work over with a
+      QNX message instead (MsgSend - the server runs at the client's priority). Lowering the
+      medium-priority load only hides the problem.
+
+  Blame tree (where the job's time went)
+    job cv_offload/planner[19021850:1] p60 ...........................   2237 us 100.0%
+    +- condvar_wait signalled by cv_offload/path-worker[19021850:2] ..   2070 us  92.6%
+    |  +- preempted_by hog[19021848:1] p30 ...........................   1866 us  83.4%
+    |  `- server_execution cv_offload/path-worker p20 ................    204 us   9.1%
+    +- self_execution cv_offload/planner p60 .........................    118 us   5.3%
+    +- release_latency (waiting for the timer pulse) .................     39 us   1.7%
+    +- unaccounted ...................................................      8 us   0.3%
+    `- blocked_on_mutex held by cv_offload/path-worker[19021850:2] ...      1 us   0.1%
+       `- server_execution cv_offload/path-worker p20 ................      1 us   0.1%
+
+  Timeline +81.013 ms .. +83.518 ms   (1 column = 34.8 us)
+                                                   B                      D                                         X    
+  cv_offload/planner[19021850:1] p60           |.....#CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC#####CC|
+  cv_offload/path-worker[19021850:2] p20       |CCCCCC-----------------------------------------------------######-------|
+  hog[19021848:1] p30                          |z###--#####################################################zzzzzzzzzzzzz|
+  procnto-smp-instr/clock_cpu_0[1:5] p254      |#iii#iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii|
+  ddocd/ddoc-resmgr[18944022:1] p60            |....................................................................--#R|
+  procnto-smp-instr/proc_pool_thread[1:12] p60 |........................................................................|
+  devb-eide/fsys_resmgr[65544:14] p10          |.......................................................................#|
+  ddocd/ddoc-recorder[18944022:2] p40          |CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCz|
+  B job begin  D deadline (begin+budget)  X miss reported
+  # running  - ready (preempted)  S send-blocked  R reply-blocked  . receive/other wait  z sleep  M mutex/sem  ' ' no data
+
+Other misses (8):
+    +83.895 ms  cv_planner       1755 us / 800 us  top: PRIORITY_INVERSION 1375 us
+    +84.202 ms  cv_planner       1063 us / 800 us  top: PRIORITY_INVERSION 756 us
+    +93.406 ms  cv_planner       2260 us / 800 us  top: PRIORITY_INVERSION 1899 us
+    +93.720 ms  cv_planner       1580 us / 800 us  top: PRIORITY_INVERSION 1267 us
+    +94.118 ms  cv_planner        979 us / 800 us  top: PRIORITY_INVERSION 581 us
+   +103.432 ms  cv_planner       2285 us / 800 us  top: PRIORITY_INVERSION 1917 us
+   +103.740 ms  cv_planner       1601 us / 800 us  top: PRIORITY_INVERSION 1293 us
+   +104.176 ms  cv_planner       1037 us / 800 us  top: PRIORITY_INVERSION 601 us
+
+Warnings:
+  - 1 line(s) not understood (kept out of the analysis)
+  first unparsed lines:
+    34771: " (0x00000a30 0x00000000 0x00000000)
++ env PYTHONPATH=/mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/host/src python3 -m ddoc check /mnt/c/Users/user/Desktop/qnx-global-hackathon/qnx-deadline-doctor/bringup-logs/20261210-205830/snaps/condvar --expect PRIORITY_INVERSION
+snap-1.kev               9 misses  PRIORITY_INVERSION 9
+snap-2.kev              51 misses  PRIORITY_INVERSION 47, SLOW_SERVER 4
+snap-3.kev              51 misses  PRIORITY_INVERSION 51
+snap-4.kev              51 misses  PRIORITY_INVERSION 50, SLOW_SERVER 1
+snap-5.kev              51 misses  PRIORITY_INVERSION 50, RELEASE_LATENCY 1
+mutex owner inferred from the thread that released the mutex in 216 mutex wait(s): no SYNC_MUTEX_LOCK owner field for them (narrow-mode or synthetic trace, a condvar wait re-acquiring its mutex, or a lock call before the snapshot)
+expect PRIORITY_INVERSION: PASS (PRIORITY_INVERSION in 207/213 misses; 5 snapshot(s))

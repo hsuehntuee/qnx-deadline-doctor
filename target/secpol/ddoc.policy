@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: MIT
+# Deadline Doctor - security policy fragment for QNX SDP 8.0 (secpol language).
+#
+# Tested 2026-11-24 on QNX 8.0.0 (QEMU) in SECURE mode: an image built with
+#   mkqnximage --secpol=secure --policy=<system policy + this file + ddoc-demo.policy>
+# runs all eight demo scenarios with ddocd and the monitored task under these types, and
+# denies everything outside them.
+#
+# How it was derived: first with --secpol=open, where secpolgenerate records what each type
+# uses; then refined in secure mode, where anything not listed is refused.
+#
+# Launch:   on -T ddocd_t ddocd ...            (tracelogger inherits ddocd_t)
+#           on -T ddoc_task_t <your task> ...
+# The launcher's type (user_root_t for a root ssh login on an mkqnximage system) needs
+#   settypeid:ddocd_t,ddoc_task_t   and   channel_connect:ddocd_t   (cat/echo /dev/ddoc).
+
+type ddocd_t;        # ddocd: resource manager /dev/ddoc + kernel-trace flight recorder
+type ddoc_task_t;    # real-time tasks linked with libddoc
+
+# ddocd: owns /dev/ddoc and nothing else ...
+allow_attach ddocd_t {
+    /dev/ddoc
+};
+# ... runs the recorder (trace), starts tracelogger (spawn), and serves clients.
+# prot_exec / map_fixed: loading a dynamically linked program at all.
+# No signal / fork / wait: stopping and reaping its own child needs none of them.
+allow ddocd_t self:ability {
+    pathspace
+    public_channel
+    trace
+    spawn
+    prot_exec
+    map_fixed
+};
+
+# Instrumented tasks: SCHED_FIFO priorities, high-resolution timers for their releases, and a
+# connection to ddocd (devctl + miss pulses). Inserting libddoc's user trace events needs NO
+# ability: tested in secure mode on 2026-11-25 with `trace` removed, user events still recorded and
+# the condvar scenario diagnosed (142/161 misses). So the task type cannot control kernel tracing.
+# Add channel_connect to the types of the servers your task talks to.
+allow ddoc_task_t self:ability {
+    prot_exec
+    map_fixed
+    priority
+    high_resolution_timer
+    channel_connect:ddocd_t
+};
